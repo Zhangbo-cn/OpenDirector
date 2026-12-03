@@ -1,0 +1,80 @@
+{
+  "jobId": "3ef1954b-a018-5cb1-a115-87e6f56620b7",
+  "status": "succeeded",
+  "adopted": true,
+  "adoptionPolicy": "if_current",
+  "taskType": "text2audio",
+  "references": [
+    {
+      "role": "reference",
+      "name": "seed-scene.png"
+    }
+  ],
+  "inputRules": {
+    "profile": "seed-audio",
+    "maxPromptCharacters": 10000,
+    "referencesAllowed": true,
+    "allowedKinds": [
+      "image",
+      "audio"
+    ],
+    "maxImages": 1,
+    "maxVideos": 0,
+    "maxAudios": 6,
+    "imageBytes": 8388608,
+    "videoBytes": 52428800,
+    "requestBytes": 50331648,
+    "videoModes": [],
+    "imageOutputs": [],
+    "outputResolutions": [],
+    "referenceImageResolutions": null,
+    "videoCapabilities": null,
+    "audioTasks": [
+      "text2audio"
+    ],
+    "outputFormats": [
+      "mp3",
+      "wav"
+    ],
+    "sampleRates": [
+      8000,
+      16000,
+      24000,
+      32000,
+      44100,
+      48000
+    ]
+  },
+  "prompt": "“欢迎来到 OpenDirector 的声音实验室。”",
+  "asset": {
+    "name": "“欢迎来到 OpenDirector 的声音实验室。”.mp3",
+    "bytes": 70099,
+    "mime": "audio/mpeg",
+    "durationSeconds": 3.030204,
+    "sampleRate": 44100,
+    "channels": 2,
+    "fingerprint": "sha256:9034b4e9fa0018d316d5cc32595156b258dbdfc6b37979cf825ac6469133f3d3",
+    "provenance": {
+      "source": "generated",
+      "jobId": "8a8deb75-d290-5595-8061-6e3745380f45",
+      "toolTaskId": null,
+      "sourceItemId": null,
+      "editorDocumentId": null,
+      "editorRevision": null,
+      "sources": [
+        {
+          "assetId": "27097b2b-0d39-5eae-a8fd-2662676c5350",
+          "revision": 1,
+          "fingerprint": "sha256:ee4479e4d5fd249bb0e21a66746f506ef6172637959ec1a155cdcc06fd3e3681",
+          "kind": "audio"
+        }
+      ],
+      "inputFingerprint": "0f3fac8dd5c44141f8e2e570fe02f8eed4286dce7b89ac65c821c1b50e56a030",
+      "agentRunId": null,
+      "agentRuntime": null,
+      "modelSnapshot": null,
+      "prompt": null,
+      "importedFrom": null
+    }
+  }
+}

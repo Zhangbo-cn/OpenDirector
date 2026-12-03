@@ -1,0 +1,80 @@
+{
+  "jobId": "8a8deb75-d290-5595-8061-6e3745380f45",
+  "status": "succeeded",
+  "adopted": true,
+  "adoptionPolicy": "if_current",
+  "taskType": "text2audio",
+  "references": [
+    {
+      "role": "reference",
+      "name": "“大家好，这里是 OpenDirector 接入 Seed Audio 1.5 的真机验证。今天验证从提交到审听的完整流程。”.mp3"
+    }
+  ],
+  "inputRules": {
+    "profile": "seed-audio",
+    "maxPromptCharacters": 10000,
+    "referencesAllowed": true,
+    "allowedKinds": [
+      "image",
+      "audio"
+    ],
+    "maxImages": 1,
+    "maxVideos": 0,
+    "maxAudios": 6,
+    "imageBytes": 8388608,
+    "videoBytes": 52428800,
+    "requestBytes": 50331648,
+    "videoModes": [],
+    "imageOutputs": [],
+    "outputResolutions": [],
+    "referenceImageResolutions": null,
+    "videoCapabilities": null,
+    "audioTasks": [
+      "text2audio"
+    ],
+    "outputFormats": [
+      "mp3",
+      "wav"
+    ],
+    "sampleRates": [
+      8000,
+      16000,
+      24000,
+      32000,
+      44100,
+      48000
+    ]
+  },
+  "prompt": "“用刚才那段样音的音色朗读：欢迎回到声音实验室。”",
+  "asset": {
+    "name": "“用刚才那段样音的音色朗读：欢迎回到声音实验室。”.mp3",
+    "bytes": 49619,
+    "mime": "audio/mpeg",
+    "durationSeconds": 1.750204,
+    "sampleRate": 44100,
+    "channels": 2,
+    "fingerprint": "sha256:4fe5ed1a92abfe9c3a535928cafae12deb596925c8012237344f3ffabc652885",
+    "provenance": {
+      "source": "generated",
+      "jobId": "8a8deb75-d290-5595-8061-6e3745380f45",
+      "toolTaskId": null,
+      "sourceItemId": null,
+      "editorDocumentId": null,
+      "editorRevision": null,
+      "sources": [
+        {
+          "assetId": "27097b2b-0d39-5eae-a8fd-2662676c5350",
+          "revision": 1,
+          "fingerprint": "sha256:ee4479e4d5fd249bb0e21a66746f506ef6172637959ec1a155cdcc06fd3e3681",
+          "kind": "audio"
+        }
+      ],
+      "inputFingerprint": "0f3fac8dd5c44141f8e2e570fe02f8eed4286dce7b89ac65c821c1b50e56a030",
+      "agentRunId": null,
+      "agentRuntime": null,
+      "modelSnapshot": null,
+      "prompt": null,
+      "importedFrom": null
+    }
+  }
+}
