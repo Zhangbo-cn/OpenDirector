@@ -1,0 +1,25 @@
+{
+  "variant": "before",
+  "binary": "C:\\Users\\zhang-pc\\od458base\\apps\\desktop\\build\\win-unpacked\\OpenDirector.exe",
+  "steps": [
+    {
+      "name": "welcome import",
+      "ok": true
+    },
+    {
+      "name": "clipboard",
+      "ok": false,
+      "scripted": "NotAllowedError",
+      "afterScripted": "od-clipboard-sentinel-before",
+      "clicked": "NotAllowedError",
+      "afterClicked": "od-clipboard-sentinel-before"
+    },
+    {
+      "name": "fullscreen",
+      "ok": false,
+      "fullscreen": false,
+      "settlement": "none"
+    }
+  ],
+  "appLog": "\r\n\r\nDevTools listening on ws://127.0.0.1:9331/devtools/browser/31b5c154-90ea-4518-976e-af158e05853f\r\n"
+}
