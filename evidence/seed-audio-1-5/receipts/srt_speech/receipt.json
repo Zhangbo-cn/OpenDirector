@@ -1,0 +1,218 @@
+{
+  "scenario": "srt_speech",
+  "elapsedSeconds": 16.5,
+  "jobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "dubbing",
+    "targetLanguage": "en",
+    "subtitleAssetId": "9eab861d-175e-51ba-8a7e-8ee1503d52dc",
+    "outputKind": "video"
+  },
+  "adapterParameters": {
+    "taskType": "dubbing",
+    "output_format": "mp3",
+    "target_language": "en",
+    "subtitleAssetId": "9eab861d-175e-51ba-8a7e-8ee1503d52dc"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null,
+    "taskType": "dubbing",
+    "targetLanguage": "en",
+    "subtitleAssetId": "9eab861d-175e-51ba-8a7e-8ee1503d52dc"
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "video",
+      "assetId": "28c8003d-e562-564a-9586-b8ef440c8bef",
+      "revision": 1,
+      "fingerprint": "sha256:b8c9233e24586eac45bc63afac66ea1b0a44be1088ec887ce245c5f10afd26e8"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "video_url",
+          "role": "dubbing_video",
+          "video_url": {
+            "url": "https://<object-storage>/[redacted]"
+          }
+        }
+      ],
+      "dubbing_config": {
+        "target_language": "en",
+        "custom_subtitle": {
+          "url": "https://<object-storage>/[redacted]",
+          "format": "srt"
+        }
+      },
+      "include": [
+        "video_url",
+        "subtitles.srt",
+        "subtitles.jsonl",
+        "subtitles_source.srt",
+        "subtitles_source.jsonl"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "2a87b207-85f6-594f-b6fa-6302717e01be",
+      "name": "按字幕重配音，保持原视频画面与时间轴。.mp4",
+      "kind": "video",
+      "bytes": 125391,
+      "file": "primary.mp4",
+      "durationSeconds": 5.08,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 360
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.080000",
+          "size": "125391"
+        }
+      }
+    },
+    {
+      "role": "audio_track",
+      "variant": null,
+      "track": "composite:0",
+      "assetId": "c574f7ca-c70c-5da2-b4bd-5370d07d6f34",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-audio_track-composite-0.wav",
+      "kind": "audio",
+      "bytes": 905762,
+      "file": "audio_track-composite-0.wav",
+      "durationSeconds": 5.013333,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.013333",
+          "size": "905762"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_srt",
+      "track": null,
+      "assetId": "084f12a7-3264-559f-a046-c53e09f57925",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-target_srt.srt",
+      "kind": "text",
+      "bytes": 107,
+      "file": "subtitle-target_srt.srt",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "subrip",
+            "codec_type": "subtitle"
+          }
+        ],
+        "format": {
+          "size": "107"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_jsonl",
+      "track": null,
+      "assetId": "dd12dc6a-897a-5968-80d2-de122a72e3ac",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "bytes": 101,
+      "file": "subtitle-target_jsonl.jsonl",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff",
+      "probe": {
+        "error": "Command '['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,codec_type,width,height,sample_rate,channels', '-of', 'json', '/tmp/seed-evidence/scenarios/srt_speech/subtitle-target_jsonl.jsonl']' returned non-zero exit status 1."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "28c8003d-e562-564a-9586-b8ef440c8bef",
+      "name": "speech-clip5.mp4",
+      "kind": "video",
+      "jobId": null
+    },
+    {
+      "id": "9eab861d-175e-51ba-8a7e-8ee1503d52dc",
+      "name": "approved-speech-en.srt",
+      "kind": "text",
+      "jobId": null
+    },
+    {
+      "id": "c574f7ca-c70c-5da2-b4bd-5370d07d6f34",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-audio_track-composite-0.wav",
+      "kind": "audio",
+      "jobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff"
+    },
+    {
+      "id": "084f12a7-3264-559f-a046-c53e09f57925",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-target_srt.srt",
+      "kind": "text",
+      "jobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff"
+    },
+    {
+      "id": "dd12dc6a-897a-5968-80d2-de122a72e3ac",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "jobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff"
+    },
+    {
+      "id": "2a87b207-85f6-594f-b6fa-6302717e01be",
+      "name": "按字幕重配音，保持原视频画面与时间轴。.mp4",
+      "kind": "video",
+      "jobId": "447c1e69-1cc0-5f70-8699-9b26d164e6ff"
+    }
+  ]
+}

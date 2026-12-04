@@ -1,0 +1,170 @@
+{
+  "scenario": "separation",
+  "elapsedSeconds": 15.6,
+  "jobId": "d04ac920-2bd6-55f4-94fa-21de3e2ee4e5",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "separation"
+  },
+  "adapterParameters": {
+    "taskType": "separation",
+    "output_format": "mp3"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null,
+    "taskType": "separation"
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "audio",
+      "assetId": "b5a7af06-f0ba-5bec-af36-7384506ead73",
+      "revision": 1,
+      "fingerprint": "sha256:3e9cdd25d347a86055b2fe3930b001c99b2f9630c942867eb1cab273e380b041"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "text",
+          "text": "分离人声、音乐和音效，保留原声质感和时间轴。"
+        },
+        {
+          "type": "audio_url",
+          "role": "separate_audio",
+          "audio_url": {
+            "url": "data:audio/wav;base64,UklGRkaADQBXQVZFZm10IBAAAAABAAIARKwAABCxAg…<inline 1179774 bytes>"
+          }
+        }
+      ],
+      "output_format": "mp3"
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "2b4da130-8688-5bb5-8f04-44e78994dbe2",
+      "name": "分离人声、音乐和音效，保留原声质感和时间轴。.mp3",
+      "kind": "audio",
+      "bytes": 102282,
+      "file": "primary.mp3",
+      "durationSeconds": 5.041633,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "d04ac920-2bd6-55f4-94fa-21de3e2ee4e5",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.041633",
+          "size": "102282"
+        }
+      }
+    },
+    {
+      "role": "audio_track",
+      "variant": null,
+      "track": "sfx:0",
+      "assetId": "4ab0d579-c508-508b-9a72-c1958b13f26b",
+      "name": "分离人声、音乐和音效，保留原声质感和时间轴。-audio_track-sfx-0.mp3",
+      "kind": "audio",
+      "bytes": 102282,
+      "file": "audio_track-sfx-0.mp3",
+      "durationSeconds": 5.041633,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "d04ac920-2bd6-55f4-94fa-21de3e2ee4e5",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.041633",
+          "size": "102282"
+        }
+      }
+    },
+    {
+      "role": "audio_track",
+      "variant": null,
+      "track": "bgm:0",
+      "assetId": "cee9dd55-28a4-5bc3-93fc-b5c0c5ac9d61",
+      "name": "分离人声、音乐和音效，保留原声质感和时间轴。-audio_track-bgm-0.mp3",
+      "kind": "audio",
+      "bytes": 102282,
+      "file": "audio_track-bgm-0.mp3",
+      "durationSeconds": 5.041633,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "d04ac920-2bd6-55f4-94fa-21de3e2ee4e5",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.041633",
+          "size": "102282"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "b5a7af06-f0ba-5bec-af36-7384506ead73",
+      "name": "classroom.wav",
+      "kind": "audio",
+      "jobId": null
+    },
+    {
+      "id": "4ab0d579-c508-508b-9a72-c1958b13f26b",
+      "name": "分离人声、音乐和音效，保留原声质感和时间轴。-audio_track-sfx-0.mp3",
+      "kind": "audio",
+      "jobId": "d04ac920-2bd6-55f4-94fa-21de3e2ee4e5"
+    },
+    {
+      "id": "cee9dd55-28a4-5bc3-93fc-b5c0c5ac9d61",
+      "name": "分离人声、音乐和音效，保留原声质感和时间轴。-audio_track-bgm-0.mp3",
+      "kind": "audio",
+      "jobId": "d04ac920-2bd6-55f4-94fa-21de3e2ee4e5"
+    },
+    {
+      "id": "2b4da130-8688-5bb5-8f04-44e78994dbe2",
+      "name": "分离人声、音乐和音效，保留原声质感和时间轴。.mp3",
+      "kind": "audio",
+      "jobId": "d04ac920-2bd6-55f4-94fa-21de3e2ee4e5"
+    }
+  ]
+}

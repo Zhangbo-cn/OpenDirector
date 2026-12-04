@@ -1,0 +1,99 @@
+{
+  "scenario": "image_ref",
+  "elapsedSeconds": 17.5,
+  "jobId": "94eb3761-555e-5f85-a733-1a1453ef431a",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "text2audio"
+  },
+  "adapterParameters": {
+    "taskType": "text2audio",
+    "output_format": "mp3"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "image",
+      "assetId": "a24f9c01-ce1c-54b1-aa55-0563778e5b29",
+      "revision": 1,
+      "fingerprint": "sha256:ebe76424ea7865497194f1c0dac52a5539e89d794aa11efe71c056813e295568"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "text",
+          "text": "“欢迎来到 OpenDirector 的声音实验室。”请用温暖、清澈、略带好奇的女性声音，语速自然。"
+        },
+        {
+          "type": "image_url",
+          "role": "reference_image",
+          "image_url": {
+            "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwAAAAMACAIAAAAc45…<inline 7986 bytes>"
+          }
+        }
+      ],
+      "output_format": "mp3"
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "5c26929f-3ea4-563d-b7a1-9784df8b5726",
+      "name": "“欢迎来到 OpenDirector 的声音实验室。”请用温暖、清澈、略带好奇的女性声音，语速自然。.mp3",
+      "kind": "audio",
+      "bytes": 78040,
+      "file": "primary.mp3",
+      "durationSeconds": 3.526531,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "94eb3761-555e-5f85-a733-1a1453ef431a",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "3.526531",
+          "size": "78040"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "a24f9c01-ce1c-54b1-aa55-0563778e5b29",
+      "name": "seed-scene.png",
+      "kind": "image",
+      "jobId": null
+    },
+    {
+      "id": "5c26929f-3ea4-563d-b7a1-9784df8b5726",
+      "name": "“欢迎来到 OpenDirector 的声音实验室。”请用温暖、清澈、略带好奇的女性声音，语速自然。.mp3",
+      "kind": "audio",
+      "jobId": "94eb3761-555e-5f85-a733-1a1453ef431a"
+    }
+  ]
+}

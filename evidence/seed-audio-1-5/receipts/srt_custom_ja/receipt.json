@@ -1,0 +1,218 @@
+{
+  "scenario": "srt_custom_ja",
+  "elapsedSeconds": 18.1,
+  "jobId": "9277f077-ef38-587d-adeb-af8a23a22ca9",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "dubbing",
+    "targetLanguage": "ja",
+    "subtitleAssetId": "a27eda61-f9ca-5ad7-b6e8-af8cf9ba8b53",
+    "outputKind": "video"
+  },
+  "adapterParameters": {
+    "taskType": "dubbing",
+    "output_format": "mp3",
+    "target_language": "ja",
+    "subtitleAssetId": "a27eda61-f9ca-5ad7-b6e8-af8cf9ba8b53"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null,
+    "taskType": "dubbing",
+    "targetLanguage": "ja",
+    "subtitleAssetId": "a27eda61-f9ca-5ad7-b6e8-af8cf9ba8b53"
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "video",
+      "assetId": "83e0fcb5-5a16-5046-9e4f-a9eb370f647b",
+      "revision": 1,
+      "fingerprint": "sha256:b8c9233e24586eac45bc63afac66ea1b0a44be1088ec887ce245c5f10afd26e8"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "video_url",
+          "role": "dubbing_video",
+          "video_url": {
+            "url": "https://<object-storage>/[redacted]"
+          }
+        }
+      ],
+      "dubbing_config": {
+        "target_language": "ja",
+        "custom_subtitle": {
+          "url": "https://<object-storage>/[redacted]",
+          "format": "srt"
+        }
+      },
+      "include": [
+        "video_url",
+        "subtitles.srt",
+        "subtitles.jsonl",
+        "subtitles_source.srt",
+        "subtitles_source.jsonl"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "5f3a35f8-2c3f-5741-88b5-47d8de273dcd",
+      "name": "按审定字幕重配音。.mp4",
+      "kind": "video",
+      "bytes": 128446,
+      "file": "primary.mp4",
+      "durationSeconds": 5.08,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "9277f077-ef38-587d-adeb-af8a23a22ca9",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 360
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.080000",
+          "size": "128446"
+        }
+      }
+    },
+    {
+      "role": "audio_track",
+      "variant": null,
+      "track": "composite:0",
+      "assetId": "e091afb3-535d-50be-b443-df70441f0930",
+      "name": "按审定字幕重配音。-audio_track-composite-0.wav",
+      "kind": "audio",
+      "bytes": 905762,
+      "file": "audio_track-composite-0.wav",
+      "durationSeconds": 5.013333,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "9277f077-ef38-587d-adeb-af8a23a22ca9",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.013333",
+          "size": "905762"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_srt",
+      "track": null,
+      "assetId": "5a13be50-91fd-5e80-83a2-3d05dfb447fe",
+      "name": "按审定字幕重配音。-subtitle-target_srt.srt",
+      "kind": "text",
+      "bytes": 164,
+      "file": "subtitle-target_srt.srt",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "9277f077-ef38-587d-adeb-af8a23a22ca9",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "subrip",
+            "codec_type": "subtitle"
+          }
+        ],
+        "format": {
+          "size": "164"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_jsonl",
+      "track": null,
+      "assetId": "cf6412d7-b9ae-5c61-92e1-e23dcc099258",
+      "name": "按审定字幕重配音。-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "bytes": 158,
+      "file": "subtitle-target_jsonl.jsonl",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "9277f077-ef38-587d-adeb-af8a23a22ca9",
+      "probe": {
+        "error": "Command '['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,codec_type,width,height,sample_rate,channels', '-of', 'json', '/tmp/seed-evidence/scenarios/srt_custom_ja/subtitle-target_jsonl.jsonl']' returned non-zero exit status 1."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "83e0fcb5-5a16-5046-9e4f-a9eb370f647b",
+      "name": "speech-clip5.mp4",
+      "kind": "video",
+      "jobId": null
+    },
+    {
+      "id": "a27eda61-f9ca-5ad7-b6e8-af8cf9ba8b53",
+      "name": "approved-speech-ja.srt",
+      "kind": "text",
+      "jobId": null
+    },
+    {
+      "id": "e091afb3-535d-50be-b443-df70441f0930",
+      "name": "按审定字幕重配音。-audio_track-composite-0.wav",
+      "kind": "audio",
+      "jobId": "9277f077-ef38-587d-adeb-af8a23a22ca9"
+    },
+    {
+      "id": "5a13be50-91fd-5e80-83a2-3d05dfb447fe",
+      "name": "按审定字幕重配音。-subtitle-target_srt.srt",
+      "kind": "text",
+      "jobId": "9277f077-ef38-587d-adeb-af8a23a22ca9"
+    },
+    {
+      "id": "cf6412d7-b9ae-5c61-92e1-e23dcc099258",
+      "name": "按审定字幕重配音。-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "jobId": "9277f077-ef38-587d-adeb-af8a23a22ca9"
+    },
+    {
+      "id": "5f3a35f8-2c3f-5741-88b5-47d8de273dcd",
+      "name": "按审定字幕重配音。.mp4",
+      "kind": "video",
+      "jobId": "9277f077-ef38-587d-adeb-af8a23a22ca9"
+    }
+  ]
+}

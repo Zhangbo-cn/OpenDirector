@@ -1,0 +1,205 @@
+{
+  "scenario": "dubbing_zh_prompt1",
+  "elapsedSeconds": 33.0,
+  "jobId": "37707302-6f50-5953-9ec4-a2e495cc7fae",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "dubbing",
+    "targetLanguage": "zh",
+    "outputKind": "video"
+  },
+  "adapterParameters": {
+    "taskType": "dubbing",
+    "output_format": "mp3",
+    "target_language": "zh"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null,
+    "taskType": "dubbing",
+    "targetLanguage": "zh"
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "video",
+      "assetId": "ed03cb14-d2a0-5a8e-bf4e-76882576181a",
+      "revision": 1,
+      "fingerprint": "sha256:5c3a222b4f626b875d3d4f8c90ab3fe0e924a17cb5dd8776b4a006c977e69d91"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "video_url",
+          "role": "dubbing_video",
+          "video_url": {
+            "url": "https://<object-storage>/[redacted]"
+          }
+        }
+      ],
+      "dubbing_config": {
+        "target_language": "zh"
+      },
+      "include": [
+        "video_url",
+        "subtitles.srt",
+        "subtitles.jsonl",
+        "subtitles_source.srt",
+        "subtitles_source.jsonl"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "e891f92c-80da-582f-8ef9-080a70667a35",
+      "name": "全局设定： 总时长 19.8s，与视频画面严格同步。整体采用明亮、干爽、清透的室内小课堂近场立体声声场，带有极轻微的木质讲台与黑板近距离自然反射，无空旷大厅回声.mp4",
+      "kind": "video",
+      "bytes": 9285647,
+      "file": "primary.mp4",
+      "durationSeconds": 19.876009,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "37707302-6f50-5953-9ec4-a2e495cc7fae",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.876009",
+          "size": "9285647"
+        }
+      }
+    },
+    {
+      "role": "audio_track",
+      "variant": null,
+      "track": "composite:0",
+      "assetId": "2213a2b2-6805-5d46-8c38-6296c913cd17",
+      "name": "全局设定： 总时长 19.8s，与视频画面严格同步。整体采用明亮、干爽、清透的室内小课堂近场立体声声场，带有极轻微的木质讲台与黑板近距离自然反射，无空旷大厅回声-audio_track-composite-0.wav",
+      "kind": "audio",
+      "bytes": 3509894,
+      "file": "audio_track-composite-0.wav",
+      "durationSeconds": 19.775986,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "37707302-6f50-5953-9ec4-a2e495cc7fae",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.775986",
+          "size": "3509894"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_srt",
+      "track": null,
+      "assetId": "fbf08a0b-27b0-5ff9-9300-3cfda0bfc270",
+      "name": "全局设定： 总时长 19.8s，与视频画面严格同步。整体采用明亮、干爽、清透的室内小课堂近场立体声声场，带有极轻微的木质讲台与黑板近距离自然反射，无空旷大厅回声-subtitle-target_srt.srt",
+      "kind": "text",
+      "bytes": 435,
+      "file": "subtitle-target_srt.srt",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "37707302-6f50-5953-9ec4-a2e495cc7fae",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "subrip",
+            "codec_type": "subtitle"
+          }
+        ],
+        "format": {
+          "size": "435"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_jsonl",
+      "track": null,
+      "assetId": "def6abfb-4110-5824-a6b8-6788c12dd6fd",
+      "name": "全局设定： 总时长 19.8s，与视频画面严格同步。整体采用明亮、干爽、清透的室内小课堂近场立体声声场，带有极轻微的木质讲台与黑板近距离自然反射，无空旷大厅回声-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "bytes": 440,
+      "file": "subtitle-target_jsonl.jsonl",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "37707302-6f50-5953-9ec4-a2e495cc7fae",
+      "probe": {
+        "error": "Command '['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,codec_type,width,height,sample_rate,channels', '-of', 'json', '/tmp/seed-evidence/scenarios/dubbing_zh_prompt1/subtitle-target_jsonl.jsonl']' returned non-zero exit status 1."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "ed03cb14-d2a0-5a8e-bf4e-76882576181a",
+      "name": "video-intact.mp4",
+      "kind": "video",
+      "jobId": null
+    },
+    {
+      "id": "2213a2b2-6805-5d46-8c38-6296c913cd17",
+      "name": "全局设定： 总时长 19.8s，与视频画面严格同步。整体采用明亮、干爽、清透的室内小课堂近场立体声声场，带有极轻微的木质讲台与黑板近距离自然反射，无空旷大厅回声-audio_track-composite-0.wav",
+      "kind": "audio",
+      "jobId": "37707302-6f50-5953-9ec4-a2e495cc7fae"
+    },
+    {
+      "id": "fbf08a0b-27b0-5ff9-9300-3cfda0bfc270",
+      "name": "全局设定： 总时长 19.8s，与视频画面严格同步。整体采用明亮、干爽、清透的室内小课堂近场立体声声场，带有极轻微的木质讲台与黑板近距离自然反射，无空旷大厅回声-subtitle-target_srt.srt",
+      "kind": "text",
+      "jobId": "37707302-6f50-5953-9ec4-a2e495cc7fae"
+    },
+    {
+      "id": "def6abfb-4110-5824-a6b8-6788c12dd6fd",
+      "name": "全局设定： 总时长 19.8s，与视频画面严格同步。整体采用明亮、干爽、清透的室内小课堂近场立体声声场，带有极轻微的木质讲台与黑板近距离自然反射，无空旷大厅回声-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "jobId": "37707302-6f50-5953-9ec4-a2e495cc7fae"
+    },
+    {
+      "id": "e891f92c-80da-582f-8ef9-080a70667a35",
+      "name": "全局设定： 总时长 19.8s，与视频画面严格同步。整体采用明亮、干爽、清透的室内小课堂近场立体声声场，带有极轻微的木质讲台与黑板近距离自然反射，无空旷大厅回声.mp4",
+      "kind": "video",
+      "jobId": "37707302-6f50-5953-9ec4-a2e495cc7fae"
+    }
+  ]
+}

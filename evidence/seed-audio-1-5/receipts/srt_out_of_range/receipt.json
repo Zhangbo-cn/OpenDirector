@@ -1,0 +1,59 @@
+{
+  "scenario": "srt_out_of_range",
+  "elapsedSeconds": 0.4,
+  "jobId": "1463f7d0-2ccd-50a3-9c09-27fe328e1a6f",
+  "status": "failed",
+  "phase": "submit",
+  "errorDetails": "category='input' stage='submit' message='字幕时间轴超出视频时长，请改用与该视频对应的 SRT。' suggestion='请调整提示词、参数或参考素材后重新提交。' providerCode=None requestId=None httpStatus=None providerStatus=None",
+  "adopted": false,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "dubbing",
+    "targetLanguage": "en",
+    "subtitleAssetId": "b53bb8f8-2931-58a5-9428-4d20f9cb78ec",
+    "outputKind": "video"
+  },
+  "adapterParameters": {
+    "taskType": "dubbing",
+    "output_format": "mp3",
+    "target_language": "en",
+    "subtitleAssetId": "b53bb8f8-2931-58a5-9428-4d20f9cb78ec"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null,
+    "taskType": "dubbing",
+    "targetLanguage": "en",
+    "subtitleAssetId": "b53bb8f8-2931-58a5-9428-4d20f9cb78ec"
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "video",
+      "assetId": "41033fca-04b9-541b-a06e-a01a9f0f9893",
+      "revision": 1,
+      "fingerprint": "sha256:b8c9233e24586eac45bc63afac66ea1b0a44be1088ec887ce245c5f10afd26e8"
+    }
+  ],
+  "requests": [],
+  "results": [],
+  "assets": [
+    {
+      "id": "41033fca-04b9-541b-a06e-a01a9f0f9893",
+      "name": "speech-clip5.mp4",
+      "kind": "video",
+      "jobId": null
+    },
+    {
+      "id": "b53bb8f8-2931-58a5-9428-4d20f9cb78ec",
+      "name": "approved-en.srt",
+      "kind": "text",
+      "jobId": null
+    }
+  ]
+}

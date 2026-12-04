@@ -1,0 +1,127 @@
+{
+  "projectId": "03052168-c90e-4bd7-a714-a95e2ab961ea",
+  "jobs": 10,
+  "results": 13,
+  "assets": 16,
+  "failedJobs": 3,
+  "versions": [
+    {
+      "role": "primary",
+      "track": null,
+      "targetLanguage": "en",
+      "asset": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”.mp4"
+    },
+    {
+      "role": "audio_track",
+      "track": "composite:0",
+      "targetLanguage": "en",
+      "asset": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-audio_track-composite-0.wav"
+    },
+    {
+      "role": "primary",
+      "track": null,
+      "targetLanguage": null,
+      "asset": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”.mp4"
+    },
+    {
+      "role": "audio_track",
+      "track": "composite:0",
+      "targetLanguage": null,
+      "asset": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-audio_track-composite-0.mp3"
+    }
+  ],
+  "artifacts": [
+    {
+      "role": "subtitle",
+      "track": null,
+      "targetLanguage": "en",
+      "asset": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-subtitle-source_jsonl.jsonl"
+    },
+    {
+      "role": "subtitle",
+      "track": null,
+      "targetLanguage": "en",
+      "asset": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-subtitle-source_srt.srt"
+    },
+    {
+      "role": "subtitle",
+      "track": null,
+      "targetLanguage": "en",
+      "asset": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-subtitle-target_jsonl.jsonl"
+    },
+    {
+      "role": "subtitle",
+      "track": null,
+      "targetLanguage": "en",
+      "asset": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-subtitle-target_srt.srt"
+    }
+  ],
+  "currentResultId": null,
+  "generatedProvenance": [
+    {
+      "kind": "audio",
+      "name": "“大家好，这里是 OpenDirector 接入 Seed Audio 1.5 的真机验证。今天验证从提交到审听的完整流程。”.mp3",
+      "jobId": "136a2ca0-805b-5526-be65-a8a3054ae937"
+    },
+    {
+      "kind": "audio",
+      "name": "“欢迎回到 OpenDirector 的声音实验室。”随后是一段轻快的马林巴背景音乐，室内安静，偶有翻页声。.mp3",
+      "jobId": "12108e40-ae9d-5304-9090-695cf20cb663"
+    },
+    {
+      "kind": "audio",
+      "name": "“看着这张图，用温暖的女声说一句欢迎。”.mp3",
+      "jobId": "55f275dd-ae27-55e1-a575-f362b1864f1f"
+    },
+    {
+      "kind": "audio",
+      "name": "“欢迎来到 OpenDirector 的声音实验室。”.mp3",
+      "jobId": "3ef1954b-a018-5cb1-a115-87e6f56620b7"
+    },
+    {
+      "kind": "audio",
+      "name": "“用刚才那段样音的音色朗读：欢迎回到声音实验室。”.mp3",
+      "jobId": "8a8deb75-d290-5595-8061-6e3745380f45"
+    },
+    {
+      "kind": "audio",
+      "name": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-audio_track-composite-0.mp3",
+      "jobId": "df45a0c0-5e4b-5dd9-869a-6f0f1e5133c1"
+    },
+    {
+      "kind": "video",
+      "name": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”.mp4",
+      "jobId": "df45a0c0-5e4b-5dd9-869a-6f0f1e5133c1"
+    },
+    {
+      "kind": "audio",
+      "name": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-audio_track-composite-0.wav",
+      "jobId": "dc446487-dbe5-5b3a-b08c-003bf0574c0a"
+    },
+    {
+      "kind": "text",
+      "name": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-subtitle-target_srt.srt",
+      "jobId": "dc446487-dbe5-5b3a-b08c-003bf0574c0a"
+    },
+    {
+      "kind": "text",
+      "name": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-subtitle-target_jsonl.jsonl",
+      "jobId": "dc446487-dbe5-5b3a-b08c-003bf0574c0a"
+    },
+    {
+      "kind": "text",
+      "name": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-subtitle-source_srt.srt",
+      "jobId": "dc446487-dbe5-5b3a-b08c-003bf0574c0a"
+    },
+    {
+      "kind": "text",
+      "name": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”-subtitle-source_jsonl.jsonl",
+      "jobId": "dc446487-dbe5-5b3a-b08c-003bf0574c0a"
+    },
+    {
+      "kind": "video",
+      "name": "用视频里人物的声音，朗读以下旁白：“大家好，欢迎来到 OpenDirector 的课堂。今天我们学习怎样用 Seed Audio 1.5 给视频重新配音。”.mp4",
+      "jobId": "dc446487-dbe5-5b3a-b08c-003bf0574c0a"
+    }
+  ]
+}

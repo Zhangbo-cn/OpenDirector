@@ -1,0 +1,260 @@
+{
+  "scenario": "dubbing_ko",
+  "elapsedSeconds": 36.4,
+  "jobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "dubbing",
+    "targetLanguage": "ko",
+    "outputKind": "video"
+  },
+  "adapterParameters": {
+    "taskType": "dubbing",
+    "output_format": "mp3",
+    "target_language": "ko"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null,
+    "taskType": "dubbing",
+    "targetLanguage": "ko"
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "video",
+      "assetId": "cdbde0b4-8164-53be-a92f-c05ce6379e65",
+      "revision": 1,
+      "fingerprint": "sha256:5c3a222b4f626b875d3d4f8c90ab3fe0e924a17cb5dd8776b4a006c977e69d91"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "video_url",
+          "role": "dubbing_video",
+          "video_url": {
+            "url": "https://<object-storage>/[redacted]"
+          }
+        }
+      ],
+      "dubbing_config": {
+        "target_language": "ko"
+      },
+      "include": [
+        "video_url",
+        "subtitles.srt",
+        "subtitles.jsonl",
+        "subtitles_source.srt",
+        "subtitles_source.jsonl"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "928cb4ef-ad5b-5d8c-865c-2ebc83510aff",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_.mp4",
+      "kind": "video",
+      "bytes": 9483404,
+      "file": "primary.mp4",
+      "durationSeconds": 19.876009,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.876009",
+          "size": "9483404"
+        }
+      }
+    },
+    {
+      "role": "audio_track",
+      "variant": null,
+      "track": "composite:0",
+      "assetId": "e1a7898a-ef6d-5ce1-8294-4c3876170cfe",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-audio_track-composite-0.wav",
+      "kind": "audio",
+      "bytes": 3509894,
+      "file": "audio_track-composite-0.wav",
+      "durationSeconds": 19.775986,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.775986",
+          "size": "3509894"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_srt",
+      "track": null,
+      "assetId": "e632b3c0-a8de-52cf-9f6b-b725d32cd138",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-subtitle-target_srt.srt",
+      "kind": "text",
+      "bytes": 493,
+      "file": "subtitle-target_srt.srt",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "subrip",
+            "codec_type": "subtitle"
+          }
+        ],
+        "format": {
+          "size": "493"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_jsonl",
+      "track": null,
+      "assetId": "b8976193-e4a4-5f19-80c8-e8cbcf1151e3",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "bytes": 498,
+      "file": "subtitle-target_jsonl.jsonl",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6",
+      "probe": {
+        "error": "Command '['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,codec_type,width,height,sample_rate,channels', '-of', 'json', '/tmp/seed-evidence/scenarios/dubbing_ko/subtitle-target_jsonl.jsonl']' returned non-zero exit status 1."
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "source_srt",
+      "track": null,
+      "assetId": "8e2fdace-f81d-5550-90ca-210992604bf4",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-subtitle-source_srt.srt",
+      "kind": "text",
+      "bytes": 435,
+      "file": "subtitle-source_srt.srt",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "subrip",
+            "codec_type": "subtitle"
+          }
+        ],
+        "format": {
+          "size": "435"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "source_jsonl",
+      "track": null,
+      "assetId": "110fdb19-8fdc-532f-92ce-9adea94e0f42",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-subtitle-source_jsonl.jsonl",
+      "kind": "text",
+      "bytes": 440,
+      "file": "subtitle-source_jsonl.jsonl",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6",
+      "probe": {
+        "error": "Command '['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,codec_type,width,height,sample_rate,channels', '-of', 'json', '/tmp/seed-evidence/scenarios/dubbing_ko/subtitle-source_jsonl.jsonl']' returned non-zero exit status 1."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "cdbde0b4-8164-53be-a92f-c05ce6379e65",
+      "name": "video-intact.mp4",
+      "kind": "video",
+      "jobId": null
+    },
+    {
+      "id": "e1a7898a-ef6d-5ce1-8294-4c3876170cfe",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-audio_track-composite-0.wav",
+      "kind": "audio",
+      "jobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6"
+    },
+    {
+      "id": "e632b3c0-a8de-52cf-9f6b-b725d32cd138",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-subtitle-target_srt.srt",
+      "kind": "text",
+      "jobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6"
+    },
+    {
+      "id": "b8976193-e4a4-5f19-80c8-e8cbcf1151e3",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "jobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6"
+    },
+    {
+      "id": "8e2fdace-f81d-5550-90ca-210992604bf4",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-subtitle-source_srt.srt",
+      "kind": "text",
+      "jobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6"
+    },
+    {
+      "id": "110fdb19-8fdc-532f-92ce-9adea94e0f42",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_-subtitle-source_jsonl.jsonl",
+      "kind": "text",
+      "jobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6"
+    },
+    {
+      "id": "928cb4ef-ad5b-5d8c-865c-2ebc83510aff",
+      "name": "保持视频中的音色和情绪，将视频里的语音翻译为英文_.mp4",
+      "kind": "video",
+      "jobId": "6eb80eb3-877b-5439-a6aa-ae361a1198e6"
+    }
+  ]
+}

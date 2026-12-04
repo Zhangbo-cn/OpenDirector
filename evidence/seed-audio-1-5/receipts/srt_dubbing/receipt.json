@@ -1,0 +1,273 @@
+{
+  "scenario": "srt_dubbing",
+  "elapsedSeconds": 36.0,
+  "jobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "dubbing",
+    "targetLanguage": "en",
+    "subtitleAssetId": "df4c3647-4acd-553a-a704-e88cff69a66e",
+    "outputKind": "video"
+  },
+  "adapterParameters": {
+    "taskType": "dubbing",
+    "output_format": "mp3",
+    "target_language": "en",
+    "subtitleAssetId": "df4c3647-4acd-553a-a704-e88cff69a66e"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null,
+    "taskType": "dubbing",
+    "targetLanguage": "en",
+    "subtitleAssetId": "df4c3647-4acd-553a-a704-e88cff69a66e"
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "video",
+      "assetId": "ce0d6058-0a37-5691-90dd-3e6f8f93ebf0",
+      "revision": 1,
+      "fingerprint": "sha256:5c3a222b4f626b875d3d4f8c90ab3fe0e924a17cb5dd8776b4a006c977e69d91"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "video_url",
+          "role": "dubbing_video",
+          "video_url": {
+            "url": "https://<object-storage>/[redacted]"
+          }
+        }
+      ],
+      "dubbing_config": {
+        "target_language": "en",
+        "custom_subtitle": {
+          "url": "https://<object-storage>/[redacted]",
+          "format": "srt"
+        }
+      },
+      "include": [
+        "video_url",
+        "subtitles.srt",
+        "subtitles.jsonl",
+        "subtitles_source.srt",
+        "subtitles_source.jsonl"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "95f44ae2-4903-5e6d-90e2-3c607d6cc1ab",
+      "name": "按字幕重配音，保持原视频画面与时间轴。.mp4",
+      "kind": "video",
+      "bytes": 9483575,
+      "file": "primary.mp4",
+      "durationSeconds": 19.876009,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.876009",
+          "size": "9483575"
+        }
+      }
+    },
+    {
+      "role": "audio_track",
+      "variant": null,
+      "track": "composite:0",
+      "assetId": "ab04fd82-c2e4-5918-a176-5a1d7f18ea1b",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-audio_track-composite-0.wav",
+      "kind": "audio",
+      "bytes": 3509894,
+      "file": "audio_track-composite-0.wav",
+      "durationSeconds": 19.775986,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.775986",
+          "size": "3509894"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_srt",
+      "track": null,
+      "assetId": "05dd24a1-fad7-593d-b558-c4ca94f6c045",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-target_srt.srt",
+      "kind": "text",
+      "bytes": 468,
+      "file": "subtitle-target_srt.srt",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "subrip",
+            "codec_type": "subtitle"
+          }
+        ],
+        "format": {
+          "size": "468"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "target_jsonl",
+      "track": null,
+      "assetId": "d64c74d1-06e0-5e64-9e80-9079b9fdc4ca",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "bytes": 467,
+      "file": "subtitle-target_jsonl.jsonl",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7",
+      "probe": {
+        "error": "Command '['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,codec_type,width,height,sample_rate,channels', '-of', 'json', '/tmp/seed-evidence/scenarios/srt_dubbing/subtitle-target_jsonl.jsonl']' returned non-zero exit status 1."
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "source_srt",
+      "track": null,
+      "assetId": "623476ff-2a63-5ac7-94c2-406aa3568b44",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-source_srt.srt",
+      "kind": "text",
+      "bytes": 435,
+      "file": "subtitle-source_srt.srt",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "subrip",
+            "codec_type": "subtitle"
+          }
+        ],
+        "format": {
+          "size": "435"
+        }
+      }
+    },
+    {
+      "role": "subtitle",
+      "variant": "source_jsonl",
+      "track": null,
+      "assetId": "944a0f0a-8d57-50cb-9fdb-5fcf6beb9e82",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-source_jsonl.jsonl",
+      "kind": "text",
+      "bytes": 440,
+      "file": "subtitle-source_jsonl.jsonl",
+      "durationSeconds": null,
+      "sampleRate": null,
+      "channels": null,
+      "provenanceJobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7",
+      "probe": {
+        "error": "Command '['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,codec_type,width,height,sample_rate,channels', '-of', 'json', '/tmp/seed-evidence/scenarios/srt_dubbing/subtitle-source_jsonl.jsonl']' returned non-zero exit status 1."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "ce0d6058-0a37-5691-90dd-3e6f8f93ebf0",
+      "name": "video-intact.mp4",
+      "kind": "video",
+      "jobId": null
+    },
+    {
+      "id": "df4c3647-4acd-553a-a704-e88cff69a66e",
+      "name": "approved-en.srt",
+      "kind": "text",
+      "jobId": null
+    },
+    {
+      "id": "ab04fd82-c2e4-5918-a176-5a1d7f18ea1b",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-audio_track-composite-0.wav",
+      "kind": "audio",
+      "jobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7"
+    },
+    {
+      "id": "05dd24a1-fad7-593d-b558-c4ca94f6c045",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-target_srt.srt",
+      "kind": "text",
+      "jobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7"
+    },
+    {
+      "id": "d64c74d1-06e0-5e64-9e80-9079b9fdc4ca",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-target_jsonl.jsonl",
+      "kind": "text",
+      "jobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7"
+    },
+    {
+      "id": "623476ff-2a63-5ac7-94c2-406aa3568b44",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-source_srt.srt",
+      "kind": "text",
+      "jobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7"
+    },
+    {
+      "id": "944a0f0a-8d57-50cb-9fdb-5fcf6beb9e82",
+      "name": "按字幕重配音，保持原视频画面与时间轴。-subtitle-source_jsonl.jsonl",
+      "kind": "text",
+      "jobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7"
+    },
+    {
+      "id": "95f44ae2-4903-5e6d-90e2-3c607d6cc1ab",
+      "name": "按字幕重配音，保持原视频画面与时间轴。.mp4",
+      "kind": "video",
+      "jobId": "d26f895b-1da8-5cd4-b22c-85691b0ed1b7"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "scenario": "text2audio_wav",
+  "elapsedSeconds": 11.9,
+  "jobId": "d61e3c87-67e9-5fed-9997-e4a63cb81a93",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "wav",
+    "sampleRate": 44100,
+    "taskType": "text2audio"
+  },
+  "adapterParameters": {
+    "taskType": "text2audio",
+    "output_format": "wav",
+    "sample_rate": 44100
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null,
+    "outputFormat": "wav",
+    "sampleRate": 44100
+  },
+  "inputReferences": [],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "text",
+          "text": "“欢迎来到 OpenDirector 的声音实验室，今天验证 WAV 输出。”"
+        }
+      ],
+      "output_format": "wav",
+      "audio_config": {
+        "sample_rate": 44100
+      }
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "7581be53-c5ab-56f4-b682-bc09499d52b6",
+      "name": "“欢迎来到 OpenDirector 的声音实验室，今天验证 WAV 输出。”.wav",
+      "kind": "audio",
+      "bytes": 684082,
+      "file": "primary.wav",
+      "durationSeconds": 3.756644,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "d61e3c87-67e9-5fed-9997-e4a63cb81a93",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "3.756644",
+          "size": "684082"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "7581be53-c5ab-56f4-b682-bc09499d52b6",
+      "name": "“欢迎来到 OpenDirector 的声音实验室，今天验证 WAV 输出。”.wav",
+      "kind": "audio",
+      "jobId": "d61e3c87-67e9-5fed-9997-e4a63cb81a93"
+    }
+  ]
+}

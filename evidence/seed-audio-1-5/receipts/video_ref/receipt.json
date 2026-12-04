@@ -1,0 +1,99 @@
+{
+  "scenario": "video_ref",
+  "elapsedSeconds": 13.6,
+  "jobId": "ba26f67d-7262-5349-9fc2-dd735a1ea606",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "text2audio"
+  },
+  "adapterParameters": {
+    "taskType": "text2audio",
+    "output_format": "mp3"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "video",
+      "assetId": "9eacecd0-8537-5791-99c5-a6245326f795",
+      "revision": 1,
+      "fingerprint": "sha256:3e1dd7c3693a9a65e9815d934cd678f5bfccf6508fdc0f3ac8907cda73bb4216"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "text",
+          "text": "[0.0s:2.5s] 画面中的人物语气明快地说：“欢迎来到 OpenDirector 的声音实验室。”[2.5s:5.0s] 保持安静，只保留轻微的环境声。"
+        },
+        {
+          "type": "video_url",
+          "role": "reference_video",
+          "video_url": {
+            "url": "https://<object-storage>/[redacted]"
+          }
+        }
+      ],
+      "output_format": "mp3"
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "bf7ef2f4-0c9b-5094-a5f0-fb88cffd179d",
+      "name": "[0.0s_2.5s] 画面中的人物语气明快地说：“欢迎来到 OpenDirector 的声音实验室。”[2.5s_5.0s] 保持安静，只保留轻微的环境声。.mp3",
+      "kind": "audio",
+      "bytes": 102282,
+      "file": "primary.mp3",
+      "durationSeconds": 5.041633,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "ba26f67d-7262-5349-9fc2-dd735a1ea606",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.041633",
+          "size": "102282"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "9eacecd0-8537-5791-99c5-a6245326f795",
+      "name": "probe-clip5.mp4",
+      "kind": "video",
+      "jobId": null
+    },
+    {
+      "id": "bf7ef2f4-0c9b-5094-a5f0-fb88cffd179d",
+      "name": "[0.0s_2.5s] 画面中的人物语气明快地说：“欢迎来到 OpenDirector 的声音实验室。”[2.5s_5.0s] 保持安静，只保留轻微的环境声。.mp3",
+      "kind": "audio",
+      "jobId": "ba26f67d-7262-5349-9fc2-dd735a1ea606"
+    }
+  ]
+}

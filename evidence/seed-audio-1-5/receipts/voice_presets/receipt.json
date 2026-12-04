@@ -1,0 +1,42 @@
+{
+  "scenario": "voice_presets",
+  "model": "doubao-seed-audio-1-5-261128",
+  "presets": [
+    {
+      "voice": "zh_female_vv_uranus_bigtts",
+      "status": 200,
+      "audios": 1,
+      "providerCode": null
+    },
+    {
+      "voice": "zh_female_xiaohe_uranus_bigtts",
+      "status": 200,
+      "audios": 1,
+      "providerCode": null
+    },
+    {
+      "voice": "zh_male_m191_uranus_bigtts",
+      "status": 200,
+      "audios": 1,
+      "providerCode": null
+    },
+    {
+      "voice": "zh_male_liufei_uranus_bigtts",
+      "status": 200,
+      "audios": 1,
+      "providerCode": null
+    },
+    {
+      "voice": "zh_female_shuangkuaisisi_uranus_bigtts",
+      "status": 200,
+      "audios": 1,
+      "providerCode": null
+    },
+    {
+      "voice": "zh_female_tianmeitaozi_uranus_bigtts",
+      "status": 200,
+      "audios": 1,
+      "providerCode": null
+    }
+  ]
+}

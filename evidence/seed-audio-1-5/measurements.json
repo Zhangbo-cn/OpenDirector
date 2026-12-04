@@ -1,0 +1,269 @@
+{
+  "recordedOn": "2026-12-05",
+  "codeCommit": "67d99a27",
+  "provider": "doubao-seed-audio-1-5-261128",
+  "endpoint": "https://ark.cn-beijing.volces.com/api/v3",
+  "method": "Each receipt is a generation.submit through the business service. Media was probed with ffprobe, hashed with SHA-256, measured with ffmpeg volumedetect and ssim.",
+  "source": {
+    "sha256": "5c3a222b4f626b875d3d4f8c90ab3fe0e924a17cb5dd8776b4a006c977e69d91",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "19.776000",
+        "size": "11628901"
+      }
+    }
+  },
+  "outputs": {
+    "prompt1Primary": {
+      "file": "video_prompt1/primary.mp4",
+      "sha256": "5e7f16b2c0f9e27ee05d7f6fef76d4b1b9f7d4f2159d056f5213e88860758abc",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.766667",
+          "size": "11780355"
+        }
+      },
+      "publishedAs": "media/prompt1-primary.mp4"
+    },
+    "prompt1Composite": {
+      "publishedAs": "media/prompt1-composite.mp3",
+      "sha256": "dc0a662a9bfab7f2da7d7d497ea6c0572bcf1b1bec79f67d056405ac318ed47c",
+      "bytes": 338737,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.800816",
+          "size": "338737"
+        }
+      }
+    },
+    "translationPrimary": {
+      "file": "dubbing_translation/primary.mp4",
+      "sha256": "d26736ed324ca5a082c84a45de6ea5a4184fb0ca196329ad2861626ffd760377",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.876009",
+          "size": "9465143"
+        }
+      },
+      "publishedAs": "media/dubbing-translation-primary.mp4"
+    },
+    "translationComposite": {
+      "publishedAs": "media/dubbing-translation-composite.wav",
+      "sha256": "869e271dbef397038a54a096c4f8406dcdd24d32aca693097e627d94bcdd87a5",
+      "bytes": 3509894,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.775986",
+          "size": "3509894"
+        }
+      }
+    }
+  },
+  "volume": {
+    "command": "ffmpeg -hide_banner -ss <start> -i media/prompt1-primary.mp4 -map 0:a:0 -af volumedetect -f null -",
+    "tailFromSeconds": 19.2,
+    "tail": {
+      "meanVolumeDb": -66.1,
+      "maxVolumeDb": -47.9
+    },
+    "full": {
+      "meanVolumeDb": -20.9,
+      "maxVolumeDb": -3.4
+    }
+  },
+  "ssim": {
+    "command": "ffmpeg -i media/source-classroom.mp4 -i <output> -filter_complex \"[0:v]scale=640:-2,setsar=1[a];[1:v]scale=640:-2,setsar=1[b];[a][b]ssim\" -an -f null -",
+    "translation": {
+      "all": 0.98225,
+      "y": 0.977124
+    },
+    "prompt1": {
+      "all": 1.0,
+      "y": 1.0,
+      "note": "picture stream copied; every compared frame is identical"
+    }
+  },
+  "separation": {
+    "audio_track-bgm-0.mp3": {
+      "sha256": "da6c43fd4faed00ae92470f915663f034aca84f4b9ce36becd19d475697e1f33",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.800816",
+          "size": "338737"
+        }
+      }
+    },
+    "audio_track-composite-0.mp3": {
+      "sha256": "da1508480f3b22c51d1f51f2ef983ee52431a0f2b0ebb301239f6fe03ed4c3f6",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.826939",
+          "size": "308704"
+        }
+      }
+    },
+    "audio_track-sfx-0.mp3": {
+      "sha256": "e27bdac8d59b648cc8340f164ba3359f4f554317dde21fd776dd8141daf9d3f0",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.800816",
+          "size": "338737"
+        }
+      }
+    },
+    "primary-speaker-0.mp3": {
+      "sha256": "4be1cae1ee0c9cc9e9ddb706ae2703b38bbbeeef70668ee224e5c55716203752",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "19.800816",
+          "size": "338737"
+        }
+      }
+    }
+  },
+  "subtitles": {
+    "translation:subtitle-target_srt.srt": {
+      "cues": 6,
+      "last_cue_end": 19.775,
+      "sha256": "6767a86bfa879767d1cedf328256338f69a4501ce5ef15bac6f91a2b8873b49d"
+    },
+    "translation:subtitle-source_srt.srt": {
+      "cues": 6,
+      "last_cue_end": 19.775,
+      "sha256": "c6f403ea55b679517fbbbc2111282fb79678415125bf11b7974ead8deef3fadb"
+    },
+    "ja:subtitle-target_srt.srt": {
+      "cues": 6,
+      "last_cue_end": 19.775,
+      "sha256": "6f4f819f3e626086c392ce6a078704043a8c2eedcd84f63e14f9ae077b5187f4"
+    },
+    "ko:subtitle-target_srt.srt": {
+      "cues": 6,
+      "last_cue_end": 19.775,
+      "sha256": "aa6e8d8fd8153cbeb52476ac880a8fcfd910eec06ea5de6d426e1eee8bb5e2e5"
+    }
+  },
+  "auditedSrt": {
+    "input_sha256": "76a4ca872afed01b29647749b4d1ce65ed115289117a66f4d9ff02078c25bb2a",
+    "target_sha256": "f91e854742c924d85e9c801c165a1b82bfc28410e6bcfaf34f108933a5cceb08",
+    "input_bytes": 466,
+    "target_bytes": 466,
+    "identical_after_trailing_whitespace": true,
+    "inputBytesRaw": 467,
+    "targetBytesRaw": 468,
+    "input": {
+      "sha256": "76a4ca872afed01b29647749b4d1ce65ed115289117a66f4d9ff02078c25bb2a",
+      "publishedAs": "receipts/srt_dubbing/audited-input.srt"
+    },
+    "target": {
+      "sha256": "f91e854742c924d85e9c801c165a1b82bfc28410e6bcfaf34f108933a5cceb08",
+      "publishedAs": "receipts/srt_dubbing/subtitle-target_srt.srt"
+    }
+  },
+  "reopen": {
+    "publishedAs": "reopen.json",
+    "jobs": 10,
+    "results": 13,
+    "assets": 16,
+    "failedJobs": 3,
+    "versions": 4,
+    "artifacts": 4
+  }
+}

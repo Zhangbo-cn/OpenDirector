@@ -1,0 +1,78 @@
+{
+  "scenario": "text2audio_mp3",
+  "elapsedSeconds": 12.8,
+  "jobId": "cda35200-dc30-5cea-bd01-14dd10fdd9c7",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "text2audio"
+  },
+  "adapterParameters": {
+    "taskType": "text2audio",
+    "output_format": "mp3"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null
+  },
+  "inputReferences": [],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "text",
+          "text": "“欢迎来到 OpenDirector 的声音实验室。”"
+        }
+      ],
+      "output_format": "mp3"
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "e37f8364-6542-57f5-94e6-fe53e3c508e0",
+      "name": "“欢迎来到 OpenDirector 的声音实验室。”.mp3",
+      "kind": "audio",
+      "bytes": 60068,
+      "file": "primary.mp3",
+      "durationSeconds": 2.403265,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "cda35200-dc30-5cea-bd01-14dd10fdd9c7",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "2.403265",
+          "size": "60068"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "e37f8364-6542-57f5-94e6-fe53e3c508e0",
+      "name": "“欢迎来到 OpenDirector 的声音实验室。”.mp3",
+      "kind": "audio",
+      "jobId": "cda35200-dc30-5cea-bd01-14dd10fdd9c7"
+    }
+  ]
+}

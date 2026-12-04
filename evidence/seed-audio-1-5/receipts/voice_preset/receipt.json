@@ -1,0 +1,86 @@
+{
+  "scenario": "voice_preset",
+  "elapsedSeconds": 8.9,
+  "jobId": "19813419-0bdf-52bb-85e0-67a99d71224a",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": "zh_female_vv_uranus_bigtts",
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "text2audio"
+  },
+  "adapterParameters": {
+    "taskType": "text2audio",
+    "output_format": "mp3",
+    "voice": "zh_female_vv_uranus_bigtts"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": "zh_female_vv_uranus_bigtts"
+  },
+  "inputReferences": [],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "text",
+          "text": "“固定音色复用验证：同一预置音色朗读这句台词。”"
+        },
+        {
+          "type": "audio_url",
+          "role": "reference_audio",
+          "audio_url": {
+            "url": "speaker://zh_female_vv_uranus_bigtts"
+          }
+        }
+      ],
+      "output_format": "mp3"
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "db1fe87c-3d46-53d5-835f-142453fe7da1",
+      "name": "“固定音色复用验证：同一预置音色朗读这句台词。”.mp3",
+      "kind": "audio",
+      "bytes": 110223,
+      "file": "primary.mp3",
+      "durationSeconds": 5.537959,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "19813419-0bdf-52bb-85e0-67a99d71224a",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.537959",
+          "size": "110223"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "db1fe87c-3d46-53d5-835f-142453fe7da1",
+      "name": "“固定音色复用验证：同一预置音色朗读这句台词。”.mp3",
+      "kind": "audio",
+      "jobId": "19813419-0bdf-52bb-85e0-67a99d71224a"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "scenario": "video_audio_ref",
+  "elapsedSeconds": 22.2,
+  "jobId": "5d50dd11-25f2-5a41-85a9-f483b748c675",
+  "status": "succeeded",
+  "phase": "complete",
+  "errorDetails": null,
+  "adopted": true,
+  "execution": {
+    "kind": "audio",
+    "voice": null,
+    "speaker": null,
+    "format": "mp3",
+    "sampleRate": null,
+    "taskType": "text2audio"
+  },
+  "adapterParameters": {
+    "taskType": "text2audio",
+    "output_format": "mp3"
+  },
+  "parameters": {
+    "creationType": "audio",
+    "mode": "unified",
+    "voice": null
+  },
+  "inputReferences": [
+    {
+      "role": "reference",
+      "kind": "video",
+      "assetId": "a8df54db-d654-55f5-9d3f-ca2f7b42c45c",
+      "revision": 1,
+      "fingerprint": "sha256:3e1dd7c3693a9a65e9815d934cd678f5bfccf6508fdc0f3ac8907cda73bb4216"
+    },
+    {
+      "role": "reference",
+      "kind": "audio",
+      "assetId": "4af72b93-7cd2-5c9c-b740-f38ba799c1fd",
+      "revision": 1,
+      "fingerprint": "sha256:aac4984607b61bed8c10f8e873fe0ef27c0f537099cac6d7608e033eee16ea7d"
+    }
+  ],
+  "requests": [
+    {
+      "model": "doubao-seed-audio-1-5-261128",
+      "content": [
+        {
+          "type": "text",
+          "text": "用参考音色朗读：“欢迎来到声音实验室。”语速与画面节奏保持一致，画面中段停顿。"
+        },
+        {
+          "type": "audio_url",
+          "role": "reference_audio",
+          "audio_url": {
+            "url": "data:audio/wav;base64,UklGRuZZAQBXQVZFZm10IBAAAAABAAEAgD4AAAB9AA…<inline 118102 bytes>"
+          }
+        },
+        {
+          "type": "video_url",
+          "role": "reference_video",
+          "video_url": {
+            "url": "https://<object-storage>/[redacted]"
+          }
+        }
+      ],
+      "output_format": "mp3"
+    }
+  ],
+  "results": [
+    {
+      "role": "primary",
+      "variant": null,
+      "track": null,
+      "assetId": "664d4b34-1746-5563-bc3b-f4073f056181",
+      "name": "用参考音色朗读：“欢迎来到声音实验室。”语速与画面节奏保持一致，画面中段停顿。.mp3",
+      "kind": "audio",
+      "bytes": 102282,
+      "file": "primary.mp3",
+      "durationSeconds": 5.041633,
+      "sampleRate": 44100,
+      "channels": 2,
+      "provenanceJobId": "5d50dd11-25f2-5a41-85a9-f483b748c675",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "mp3",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ],
+        "format": {
+          "duration": "5.041633",
+          "size": "102282"
+        }
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "a8df54db-d654-55f5-9d3f-ca2f7b42c45c",
+      "name": "probe-clip5.mp4",
+      "kind": "video",
+      "jobId": null
+    },
+    {
+      "id": "4af72b93-7cd2-5c9c-b740-f38ba799c1fd",
+      "name": "speech.wav",
+      "kind": "audio",
+      "jobId": null
+    },
+    {
+      "id": "664d4b34-1746-5563-bc3b-f4073f056181",
+      "name": "用参考音色朗读：“欢迎来到声音实验室。”语速与画面节奏保持一致，画面中段停顿。.mp3",
+      "kind": "audio",
+      "jobId": "5d50dd11-25f2-5a41-85a9-f483b748c675"
+    }
+  ]
+}

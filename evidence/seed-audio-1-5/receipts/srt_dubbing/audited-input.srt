@@ -1,0 +1,23 @@
+1
+00:00:00,500 --> 00:00:02,000
+Hello, I'm Whale Girl!
+
+2
+00:00:02,600 --> 00:00:06,000
+Today I'll help you understand the million-dollar Riemann hypothesis in seconds!
+
+3
+00:00:07,100 --> 00:00:08,900
+Primes may seem chaotic and random,
+
+4
+00:00:09,500 --> 00:00:12,600
+but the secret is all hidden on the one-half line!
+
+5
+00:00:13,700 --> 00:00:16,500
+If we can prove all zeros lie on this line,
+
+6
+00:00:17,000 --> 00:00:19,200
+the million-dollar prize is yours!
