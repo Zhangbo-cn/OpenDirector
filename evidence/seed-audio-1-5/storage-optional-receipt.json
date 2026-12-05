@@ -1,0 +1,48 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "fakeKey": true,
+  "captures": [
+    {
+      "locale": "zh-CN",
+      "collapsed": {
+        "detailsOpen": false,
+        "storageInputsVisible": false,
+        "summaryText": "对象存储 可选 · 仅视频参考/重配音需要",
+        "apiKeyFilled": true,
+        "saveEnabled": true
+      },
+      "expanded": {
+        "detailsOpen": true,
+        "fieldCount": 4,
+        "inputsVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "note": "视频参考、重配音和翻译会把素材上传到该账号可读取的对象存储；四项要么都填，要么都留空。只用文生音频无需填写。"
+      }
+    },
+    {
+      "locale": "en-US",
+      "collapsed": {
+        "detailsOpen": false,
+        "storageInputsVisible": false,
+        "summaryText": "Object storage Optional · video references and dubbing only",
+        "apiKeyFilled": true,
+        "saveEnabled": true
+      },
+      "expanded": {
+        "detailsOpen": true,
+        "fieldCount": 4,
+        "inputsVisible": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "note": "Video references, dubbing and translation upload the source to object storage your account can read; fill all four or leave all four empty. Speech-only generation needs none."
+      }
+    }
+  ]
+}
