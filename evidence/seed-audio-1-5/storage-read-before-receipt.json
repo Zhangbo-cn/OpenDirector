@@ -1,0 +1,47 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "fakeKey": true,
+  "storageGetDelayMs": 4000,
+  "heldRequests": 2,
+  "videoStart": 1796445340368,
+  "markers": [
+    {
+      "name": "storage-get-held#1",
+      "t": 1796445345063
+    },
+    {
+      "name": "storage-get-held#2",
+      "t": 1796445345064
+    },
+    {
+      "name": "typed-during-load",
+      "t": 1796445346871
+    },
+    {
+      "name": "input-overwritten",
+      "t": 1796445351780
+    }
+  ],
+  "during": {
+    "disabled": false,
+    "values": [
+      "",
+      "",
+      "typed-bucket",
+      ""
+    ]
+  },
+  "after": {
+    "disabled": false,
+    "values": [
+      "",
+      "",
+      "opendirector-demo-bucket",
+      "cn-beijing"
+    ]
+  },
+  "assertions": {
+    "editableWhileLoading": true,
+    "inputDiscardedWhenReadResolves": true
+  }
+}

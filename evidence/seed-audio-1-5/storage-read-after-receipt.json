@@ -1,0 +1,137 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "fakeKey": true,
+  "storageGetDelayMs": 4000,
+  "heldRequests": 2,
+  "videoStart": 1796445250675,
+  "markers": [
+    {
+      "name": "app-ready",
+      "t": 1796445254142
+    },
+    {
+      "name": "storage-get-held#1",
+      "t": 1796445255713
+    },
+    {
+      "name": "storage-get-held#2",
+      "t": 1796445255715
+    },
+    {
+      "name": "form-open-loading",
+      "t": 1796445256336
+    },
+    {
+      "name": "typing-rejected",
+      "t": 1796445257862
+    },
+    {
+      "name": "load-resolved",
+      "t": 1796445260236
+    },
+    {
+      "name": "edited-after-load",
+      "t": 1796445261949
+    },
+    {
+      "name": "done",
+      "t": 1796445263354
+    }
+  ],
+  "during": {
+    "busy": "true",
+    "disabled": true,
+    "values": [
+      {
+        "value": "",
+        "effectiveDisabled": true
+      },
+      {
+        "value": "",
+        "effectiveDisabled": true
+      },
+      {
+        "value": "",
+        "effectiveDisabled": true
+      },
+      {
+        "value": "",
+        "effectiveDisabled": true
+      }
+    ]
+  },
+  "afterType": {
+    "busy": "true",
+    "disabled": true,
+    "values": [
+      {
+        "value": "",
+        "effectiveDisabled": true
+      },
+      {
+        "value": "",
+        "effectiveDisabled": true
+      },
+      {
+        "value": "",
+        "effectiveDisabled": true
+      },
+      {
+        "value": "",
+        "effectiveDisabled": true
+      }
+    ]
+  },
+  "loaded": {
+    "busy": "false",
+    "disabled": false,
+    "values": [
+      {
+        "value": "",
+        "effectiveDisabled": false
+      },
+      {
+        "value": "",
+        "effectiveDisabled": false
+      },
+      {
+        "value": "opendirector-demo-bucket",
+        "effectiveDisabled": false
+      },
+      {
+        "value": "cn-beijing",
+        "effectiveDisabled": false
+      }
+    ]
+  },
+  "edited": {
+    "busy": "false",
+    "disabled": false,
+    "values": [
+      {
+        "value": "",
+        "effectiveDisabled": false
+      },
+      {
+        "value": "",
+        "effectiveDisabled": false
+      },
+      {
+        "value": "demo-bucket-edited",
+        "effectiveDisabled": false
+      },
+      {
+        "value": "cn-beijing",
+        "effectiveDisabled": false
+      }
+    ]
+  },
+  "assertions": {
+    "busyWhileLoading": true,
+    "disabledWhileLoading": true,
+    "typingRejectedWhileLoading": true,
+    "enabledAfterLoad": true,
+    "prefilledAfterLoad": true,
+    "editableAfterLoad": true
+  }
+}
