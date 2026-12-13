@@ -1,0 +1,11 @@
+{
+  "projectId": "373da34d-a811-47ad-bfbf-12cbb5926d4b",
+  "after": "harness -> language model -> creation mode",
+  "runtime": "opencode",
+  "modelSelections": {
+    "agent": "9846c9d8-3807-496c-961a-fd2e6c012381"
+  },
+  "harnessModels": {
+    "opencode": "9846c9d8-3807-496c-961a-fd2e6c012381"
+  }
+}
