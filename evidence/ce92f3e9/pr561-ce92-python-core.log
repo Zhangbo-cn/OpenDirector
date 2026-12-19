@@ -1,0 +1,359 @@
+........................................................................ [  1%]
+.........ssssssssssssssssss.s............................sssssssssssssss [  3%]
+ssssssssssssssssssssssssssssssssssssssssss.............................. [  5%]
+..............................s....s..ss................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+.............................................................s.......... [ 13%]
+................s....................................................... [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+......................................................................ss [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........sssssssssssssss............................s.................... [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................s.F.F..........F.....................F.......... [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_existing_manifest_does_not_skip_frozen_sync_and_repairs_drift ______
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-515/test_existing_manifest_does_no0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76b93b1c1fa0>
+
+    def test_existing_manifest_does_not_skip_frozen_sync_and_repairs_drift(tmp_path, monkeypatch):
+        backend = backend_at(tmp_path, monkeypatch)
+        spec = load_catalog()['runtime']
+        backend.runtime.mkdir()
+        (backend.runtime / 'bin').mkdir()
+        (backend.runtime / 'bin/python').touch()
+        marker = backend.runtime / 'manifest.json'
+        marker.write_text(json.dumps(spec))
+        commands = []
+    
+        async def run(arguments, **options):
+            commands.append((list(map(str, arguments)), options))
+    
+        monkeypatch.setattr(backend, '_run', run)
+>       asyncio.run(backend.prepare(spec))
+
+tests/python/providers/test_local_runtime_install.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/local_inference.py:218: in prepare
+    await self.prepare_runtime(spec, RUNTIME_PROJECT, on_progress)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <opendirector.infrastructure.local_inference.LocalInferenceBackend object at 0x76b93b1c1ee0>
+spec = {'id': 'omni-metal-035-main-bd7b9d8-uv-3', 'python': '3.12', 'uvVersion': '0.11.16', 'versions': {'httpx': '0.29.0', 'vllm': '0.35.0+cpu', 'vllm-omni': '0.35.0.dev0+gbd7b9d8.cpu', 'vllm-metal': '0.35.0', ...}, ...}
+project = PosixPath('/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/domain/local-omni-runtime')
+on_progress = <function LocalInferenceBackend.<lambda> at 0x76b93d324ea0>
+managed_python = False
+
+    async def prepare_runtime(self, spec: RuntimeSpec, project: Path, on_progress: Progress, *,
+                              managed_python: bool = False) -> None:
+        marker = self.runtime / 'manifest.json'
+        if spec != self.spec or self.runtime.is_symlink():
+            raise local_error('local_model_runtime')
+        prepared = self.runtime_intact()
+        try:
+            if version('uv') != spec['uvVersion']:
+                raise local_error('local_model_runtime')
+        except PackageNotFoundError:
+>           raise local_error('local_model_runtime') from None
+E           opendirector.domain.projects.ProjectError: 推理环境准备失败，请查看本地模型日志后重试。
+
+packages/core/src/opendirector/infrastructure/local_inference.py:230: ProjectError
+________________ test_failed_sync_never_writes_a_ready_manifest ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-515/test_failed_sync_never_writes_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76b922bb26f0>
+
+    def test_failed_sync_never_writes_a_ready_manifest(tmp_path, monkeypatch):
+        backend = backend_at(tmp_path, monkeypatch)
+    
+        async def failed(*_, **__):
+            backend.runtime.mkdir()
+            raise RuntimeError('Package artifact unavailable')
+    
+        monkeypatch.setattr(backend, '_run', failed)
+        with pytest.raises(RuntimeError, match='artifact unavailable'):
+>           asyncio.run(backend.prepare(load_catalog()['runtime']))
+
+tests/python/providers/test_local_runtime_install.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/local_inference.py:218: in prepare
+    await self.prepare_runtime(spec, RUNTIME_PROJECT, on_progress)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <opendirector.infrastructure.local_inference.LocalInferenceBackend object at 0x76b922bb0d40>
+spec = {'id': 'omni-metal-035-main-bd7b9d8-uv-3', 'python': '3.12', 'uvVersion': '0.11.16', 'versions': {'httpx': '0.29.0', 'vllm': '0.35.0+cpu', 'vllm-omni': '0.35.0.dev0+gbd7b9d8.cpu', 'vllm-metal': '0.35.0', ...}, ...}
+project = PosixPath('/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/domain/local-omni-runtime')
+on_progress = <function LocalInferenceBackend.<lambda> at 0x76b93d324ea0>
+managed_python = False
+
+    async def prepare_runtime(self, spec: RuntimeSpec, project: Path, on_progress: Progress, *,
+                              managed_python: bool = False) -> None:
+        marker = self.runtime / 'manifest.json'
+        if spec != self.spec or self.runtime.is_symlink():
+            raise local_error('local_model_runtime')
+        prepared = self.runtime_intact()
+        try:
+            if version('uv') != spec['uvVersion']:
+                raise local_error('local_model_runtime')
+        except PackageNotFoundError:
+>           raise local_error('local_model_runtime') from None
+E           opendirector.domain.projects.ProjectError: 推理环境准备失败，请查看本地模型日志后重试。
+
+packages/core/src/opendirector/infrastructure/local_inference.py:230: ProjectError
+_______ test_cache_miss_routes_frozen_downloads_and_recovers_one_source ________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-515/test_cache_miss_routes_frozen_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76b9395ca450>
+
+    def test_cache_miss_routes_frozen_downloads_and_recovers_one_source(tmp_path, monkeypatch):
+    
+        backend = backend_at(tmp_path, monkeypatch)
+        (tmp_path / 'logs').mkdir()
+        backend.runtime.mkdir()
+        log = tmp_path / 'logs/runtime.log'
+        config = tmp_path / 'download-sources.toml'
+        config.write_text('[policy]\nmode="custom"\n[sources.pypi]\nmirrors=["https://mirror.test/packages/"]')
+        project = local_inference.RUNTIME_PROJECT
+        original = (project / 'uv.lock').read_text()
+        attempts = []
+    
+        async def probe(client, url, timeout):
+            assert url.startswith('https://mirror.test/packages/') and url.endswith('.whl')
+            return 0.1
+    
+        async def run(args, **options):
+            if 'sync' not in args:
+                return
+            directory = args[args.index('--project') + 1]
+            assert '--frozen' in args
+            attempts.append(directory)
+            if '--offline' in args:
+                with log.open('a') as output:
+                    output.write('Network connectivity is disabled')
+                raise RuntimeError
+            if directory != project:
+                routed = (directory / 'uv.lock').read_text()
+                assert routed != original
+                assert routed.replace('https://mirror.test/packages/', sources.ORIGINS['pypi']) == original
+                with log.open('a') as output:
+                    output.write('Failed to fetch https://mirror.test/packages/missing.whl')
+                raise RuntimeError
+    
+        monkeypatch.setattr(sources, 'probe', probe)
+        monkeypatch.setattr(backend, '_run', run)
+>       asyncio.run(backend.prepare(load_catalog()['runtime']))
+
+tests/python/providers/test_local_runtime_install.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/local_inference.py:218: in prepare
+    await self.prepare_runtime(spec, RUNTIME_PROJECT, on_progress)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <opendirector.infrastructure.local_inference.LocalInferenceBackend object at 0x76b9395ca6f0>
+spec = {'id': 'omni-metal-035-main-bd7b9d8-uv-3', 'python': '3.12', 'uvVersion': '0.11.16', 'versions': {'httpx': '0.29.0', 'vllm': '0.35.0+cpu', 'vllm-omni': '0.35.0.dev0+gbd7b9d8.cpu', 'vllm-metal': '0.35.0', ...}, ...}
+project = PosixPath('/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/domain/local-omni-runtime')
+on_progress = <function LocalInferenceBackend.<lambda> at 0x76b93d324ea0>
+managed_python = False
+
+    async def prepare_runtime(self, spec: RuntimeSpec, project: Path, on_progress: Progress, *,
+                              managed_python: bool = False) -> None:
+        marker = self.runtime / 'manifest.json'
+        if spec != self.spec or self.runtime.is_symlink():
+            raise local_error('local_model_runtime')
+        prepared = self.runtime_intact()
+        try:
+            if version('uv') != spec['uvVersion']:
+                raise local_error('local_model_runtime')
+        except PackageNotFoundError:
+>           raise local_error('local_model_runtime') from None
+E           opendirector.domain.projects.ProjectError: 推理环境准备失败，请查看本地模型日志后重试。
+
+packages/core/src/opendirector/infrastructure/local_inference.py:230: ProjectError
+__________ test_shared_worker_missing_httpx_requires_targeted_repair ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-515/test_shared_worker_missing_htt0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76b93ab95130>
+
+    def test_shared_worker_missing_httpx_requires_targeted_repair(tmp_path, monkeypatch):
+        backend = backend_at(tmp_path, monkeypatch)
+        backend.python.parent.mkdir(parents=True)
+        backend.python.touch(mode=0o700)
+        (backend.runtime / 'manifest.json').write_text(json.dumps(backend.spec))
+        for name in backend.spec['versions']:
+            path = backend.site_packages / name.replace('-', '_') / '__init__.py'
+            path.parent.mkdir(parents=True)
+            path.touch()
+        metal = backend.site_packages / 'vllm_metal/pytorch_backend'
+        (metal / 'models').mkdir(parents=True)
+        (metal / 'models/yue2.py').write_bytes(local_inference.WORKER.with_name('metal_yue2.py').read_bytes())
+        (metal / 'omni.py').touch()
+        (backend.site_packages / 'mlx/core.cpython-312-darwin.so').touch()
+        assert backend.runtime_intact()
+        package = backend.site_packages / 'httpx/__init__.py'
+        package.unlink()
+        assert not backend.runtime_intact()
+        calls = []
+    
+        async def run(args, **options):
+            calls.append(args)
+            if 'sync' in args:
+                assert args[-3:] == ['--reinstall-package', 'httpx', '--offline']
+                package.touch()
+    
+        monkeypatch.setattr(backend, '_run', run)
+>       asyncio.run(backend.prepare(backend.spec))
+
+tests/python/providers/test_local_runtime_install.py:558: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/local_inference.py:218: in prepare
+    await self.prepare_runtime(spec, RUNTIME_PROJECT, on_progress)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <opendirector.infrastructure.local_inference.LocalInferenceBackend object at 0x76b93ab945c0>
+spec = {'id': 'omni-metal-035-main-bd7b9d8-uv-3', 'python': '3.12', 'uvVersion': '0.11.16', 'versions': {'httpx': '0.29.0', 'vllm': '0.35.0+cpu', 'vllm-omni': '0.35.0.dev0+gbd7b9d8.cpu', 'vllm-metal': '0.35.0', ...}, ...}
+project = PosixPath('/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/domain/local-omni-runtime')
+on_progress = <function LocalInferenceBackend.<lambda> at 0x76b93d324ea0>
+managed_python = False
+
+    async def prepare_runtime(self, spec: RuntimeSpec, project: Path, on_progress: Progress, *,
+                              managed_python: bool = False) -> None:
+        marker = self.runtime / 'manifest.json'
+        if spec != self.spec or self.runtime.is_symlink():
+            raise local_error('local_model_runtime')
+        prepared = self.runtime_intact()
+        try:
+            if version('uv') != spec['uvVersion']:
+                raise local_error('local_model_runtime')
+        except PackageNotFoundError:
+>           raise local_error('local_model_runtime') from None
+E           opendirector.domain.projects.ProjectError: 推理环境准备失败，请查看本地模型日志后重试。
+
+packages/core/src/opendirector/infrastructure/local_inference.py:230: ProjectError
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/agent/test_owner_rights.py:112: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:134: requires Windows security descriptors
+SKIPPED [3] tests/python/agent/test_owner_rights.py:151: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:167: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:177: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:192: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:215: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:236: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:262: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:284: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:297: requires Windows security descriptors
+SKIPPED [2] tests/python/agent/test_owner_rights.py:314: requires Windows security descriptors
+SKIPPED [3] tests/python/agent/test_owner_rights.py:338: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:355: requires native Windows ACL inheritance
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:59: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/python/agent/test_owner_rights_lifecycle.py:74: requires native Windows ACL and oplock APIs
+SKIPPED [4] tests/python/agent/test_owner_rights_lifecycle.py:101: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:165: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/python/agent/test_owner_rights_lifecycle.py:197: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:209: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:244: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/python/agent/test_owner_rights_lifecycle.py:306: requires native Windows ACL and oplock APIs
+SKIPPED [8] tests/python/agent/test_owner_rights_lifecycle.py:346: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/python/agent/test_owner_rights_lifecycle.py:458: requires native Windows ACL and oplock APIs
+SKIPPED [12] tests/python/agent/test_owner_rights_lifecycle.py:533: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:731: requires native Windows ACL and oplock APIs
+SKIPPED [11] tests/python/agent/test_owner_rights_lifecycle.py:776: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/python/agent/test_owner_rights_resume.py:28: requires native Windows ACL and file identity APIs
+SKIPPED [3] tests/python/agent/test_owner_rights_resume.py:58: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_resume.py:80: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_resume.py:102: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/python/agent/test_windows_git_control_pipe.py:47: Windows desktop control pipe
+SKIPPED [1] tests/python/agent/test_windows_powershell.py:19: Windows PowerShell test
+SKIPPED [1] tests/python/agent/test_windows_powershell.py:71: Windows PowerShell test
+SKIPPED [1] tests/python/agent/test_windows_powershell.py:90: Windows process tree test
+SKIPPED [1] tests/python/canvas/test_local_h3.py:288: could not import 'aiohttp': No module named 'aiohttp'
+SKIPPED [1] tests/python/canvas/test_local_h3_gpu.py:12: requires an installed local H3 runtime and weights
+SKIPPED [2] tests/python/creation/test_generation_recovery.py:623: opt-in large disk fixture
+SKIPPED [12] tests/python/desktop/test_execution_files.py:112: Windows file namespace
+SKIPPED [1] tests/python/desktop/test_execution_files.py:126: Windows junctions need no symlink privilege
+SKIPPED [1] tests/python/desktop/test_execution_files.py:146: Windows handle sharing
+SKIPPED [1] tests/python/desktop/test_execution_files.py:169: Windows handle sharing
+SKIPPED [1] tests/python/desktop/test_launcher.py:126: Windows console entry point
+SKIPPED [1] tests/python/providers/test_local_model_space.py:48: Uses a mounted macOS APFS disk image
+FAILED tests/python/providers/test_local_runtime_install.py::test_existing_manifest_does_not_skip_frozen_sync_and_repairs_drift
+FAILED tests/python/providers/test_local_runtime_install.py::test_failed_sync_never_writes_a_ready_manifest
+FAILED tests/python/providers/test_local_runtime_install.py::test_cache_miss_routes_frozen_downloads_and_recovers_one_source
+FAILED tests/python/providers/test_local_runtime_install.py::test_shared_worker_missing_httpx_requires_targeted_repair
+4 failed, 3641 passed, 101 skipped in 1158.03s (0:19:18)
+PYTEST_EXIT:1

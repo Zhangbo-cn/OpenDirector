@@ -1,0 +1,153 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 23%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 46%]
+.......................sssssssssssssssss..............................ss [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 74%]
+...............ss...........ss.......................................... [ 78%]
+...........................................................F............ [ 83%]
+........................................................................ [ 88%]
+........................................sssssss......................... [ 92%]
+....................ssss................................................ [ 97%]
+....................................s....                                [100%]
+=================================== FAILURES ===================================
+______________ test_cuda_empty_host_retry_start_and_registration _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-514/test_cuda_empty_host_retry_sta0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dfc6abdf050>
+
+    def test_cuda_empty_host_retry_start_and_registration(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv('HF_HUB_CACHE', str(tmp_path / 'hub'))
+        monkeypatch.setattr(local_hardware, 'nvidia_gpus', lambda: ())
+        backend = CudaInferenceBackend(tmp_path)
+        monkeypatch.setattr(backend, 'device', lambda: {'supported': True, 'platform': 'Linux', 'arch': 'x86_64'})
+        monkeypatch.setattr(backend, 'disk_space', lambda: {'runtimeFreeBytes': 60 << 30, 'weightsFreeBytes': 80 << 30})
+        monkeypatch.setattr(backend, 'check_gpu_memory', lambda minimum: None)
+        recipe = next(r for r in backend.catalog['models'] if r['operation'] == 'music')
+        attempts = []
+        downloads = []
+        launched = []
+    
+        async def run(args: list[str | Path], *, log_id: str, env: dict[str, str] | None = None,
+                      on_progress: Progress | None = None, timeout: int | None = None) -> None:
+            if 'sync' in args:
+                assert '--frozen' in args and args[args.index('--python') + 1] == '3.12' and CUDA_PROJECT in args
+                assert env['UV_PYTHON_DOWNLOADS'] == 'automatic'
+                assert Path(env['UV_PROJECT_ENVIRONMENT']).is_relative_to(backend.root)
+                assert Path(env['UV_PYTHON_INSTALL_DIR']).is_relative_to(backend.root)
+                attempts.append(log_id)
+                if len(attempts) == 1:
+                    raise RuntimeError('interrupted install')
+                backend.python.parent.mkdir(parents=True)
+                backend.python.touch(mode=0o700)
+                (backend.runtime / 'bin/vllm').touch()
+                for name in backend.missing_packages():
+                    package = backend.runtime / 'lib/python3.12/site-packages' / name.replace('-', '_')
+                    package.mkdir(parents=True)
+                    (package / '__init__.py').touch()
+            elif 'verify' in args:
+                assert args[0] == backend.python
+            else:
+                assert 'download' in args and 'HF_HUB_OFFLINE' not in backend.environment()
+                assert args[5:7] == [recipe['modelId'], recipe['revision']]
+                assert json.loads(args[7]) == recipe['dependencies']
+                downloads.append(log_id)
+                for item in [recipe, *recipe['dependencies']]:
+                    snapshot = backend.snapshot_directory(item)
+                    snapshot.mkdir(parents=True, exist_ok=True)
+                    for name in item['requiredFiles']:
+                        (snapshot / name).write_bytes(b'fixture')
+                on_progress(dict(artifact=recipe['modelId'], snapshot=str(backend.snapshot_directory(recipe).resolve()),
+                                 revision=recipe['revision']))
+    
+        async def spawn(item: ModelRecipe, args: list[str], env: dict[str, str], port: int,
+                        token: str, image_adapter: None) -> FakeProcess:
+            assert env['HF_HUB_OFFLINE'] == '1'
+            assert item['modelId'] == recipe['modelId']
+            launched.append(item['id'])
+            return FakeProcess()
+    
+        monkeypatch.setattr(backend, '_run', run)
+        monkeypatch.setattr(backend, 'spawn_worker', spawn)
+        monkeypatch.setattr(backend, 'ready', AsyncMock())
+        route = f"/api/local-models/recipes/{recipe['id']}/actions"
+        with application(tmp_path, backend) as (client, service, _):
+            assert not backend.runtime.exists()
+            response = client.post(route, json={'action': 'deploy'})
+            key = response.json()['deployment']['id']
+            assert wait_state(client, key, 'failed')['errorCode'] == 'local_model_runtime'
+            assert not downloads and not launched and not service.record(key)['registered']
+            assert client.post(route, json={'action': 'deploy'}).is_success
+>           wait_state(client, key, 'ready')
+
+tests/python/providers/test_local_models.py:1463: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <starlette.testclient.TestClient object at 0x7dfc69f26d50>
+deployment_id = '48af4415-3b23-457b-a43b-cf83a165fea1', state = 'ready'
+
+    def wait_state(client, deployment_id, state):
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            values = client.get('/api/local-models').json()['deployments']
+            value = next(item for item in values if item['id'] == deployment_id)
+            if value['state'] == state:
+                return value
+            time.sleep(.01)
+>       pytest.fail(f'Deployment did not reach {state}: {value}')
+E       Failed: Deployment did not reach ready: {'id': '48af4415-3b23-457b-a43b-cf83a165fea1', 'recipeId': 'yue2-3b-cuda', 'configId': '6d955ebf-ba3d-532c-ba05-a476029299fb', 'state': 'failed', 'errorCode': 'local_model_runtime', 'progress': None, 'installed': False, 'revision': None, 'totalBytes': None, 'accelerated': None}
+
+tests/python/providers/test_local_models.py:157: Failed
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.application.providers.local_models:local_models.py:246 Managed local model deployment failed (yue2-3b-cuda)
+Traceback (most recent call last):
+  File "/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/application/providers/local_models.py", line 193, in _deploy
+    await self._ensure_runtime(record, logs)
+  File "/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/application/providers/local_models.py", line 177, in _ensure_runtime
+    await self.backend.prepare(self.catalog['runtime'],
+  File "/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/infrastructure/cuda_inference.py", line 133, in prepare
+    await self.prepare_runtime(spec, CUDA_PROJECT, on_progress, managed_python=True)
+  File "/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/infrastructure/local_inference.py", line 230, in prepare_runtime
+    raise local_error('local_model_runtime') from None
+opendirector.domain.projects.ProjectError: 推理环境准备失败，请查看本地模型日志后重试。
+ERROR    opendirector.application.providers.local_models:local_models.py:246 Managed local model deployment failed (yue2-3b-cuda)
+Traceback (most recent call last):
+  File "/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/application/providers/local_models.py", line 193, in _deploy
+    await self._ensure_runtime(record, logs)
+  File "/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/application/providers/local_models.py", line 177, in _ensure_runtime
+    await self.backend.prepare(self.catalog['runtime'],
+  File "/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/infrastructure/cuda_inference.py", line 133, in prepare
+    await self.prepare_runtime(spec, CUDA_PROJECT, on_progress, managed_python=True)
+  File "/home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/packages/core/src/opendirector/infrastructure/local_inference.py", line 230, in prepare_runtime
+    raise local_error('local_model_runtime') from None
+opendirector.domain.projects.ProjectError: 推理环境准备失败，请查看本地模型日志后重试。
+=========================== short test summary info ============================
+SKIPPED [6] tests/python/agent/test_agent_visual_gate.py:243: run with the pinned Harness CLIs installed
+SKIPPED [2] tests/python/agent/test_agent_visual_gate.py:321: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [9] tests/python/agent/test_agent_visual_gate.py:426: Opt in by naming this runtime in OPENDIRECTOR_VISUAL_GATE
+SKIPPED [1] tests/python/agent/test_agent_work_retention.py:753: Windows directory symlinks are tested on Windows
+SKIPPED [1] tests/python/agent/test_agent_work_retention.py:777: NTFS junctions exist only on Windows
+SKIPPED [1] tests/python/agent/test_deepseek_engine.py:25: requires installed dsh CLI
+SKIPPED [1] tests/python/agent/test_deepseek_engine.py:161: requires the native Windows ACL SDK
+SKIPPED [1] tests/python/agent/test_jiuwenswarm_engine.py:20: requires installed JiuwenSwarm Process CLI
+SKIPPED [1] tests/python/agent/test_jiuwenswarm_media.py:87: requires installed JiuwenSwarm and FFmpeg
+SKIPPED [2] tests/python/agent/test_native_runtime.py:559: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [2] tests/python/agent/test_native_runtime.py:636: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [2] tests/python/agent/test_native_runtime.py:727: Set OPENDIRECTOR_REAL_WINDOWS_PIPELINE=1 to qualify OpenCode on Windows PowerShell 5.1
+SKIPPED [1] tests/python/agent/test_native_runtime.py:901: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [3] tests/python/agent/test_bundled_pi.py:50: requires npm ci --prefix apps/desktop
+SKIPPED [1] tests/python/agent/test_bundled_pi.py:130: requires npm ci --prefix apps/desktop
+SKIPPED [1] tests/python/agent/test_workbuddy_runtime.py:143: Windows npm shim layout
+FAILED tests/python/providers/test_local_models.py::test_cuda_empty_host_retry_start_and_registration
+1 failed, 1517 passed, 35 skipped in 742.64s (0:12:22)
+PYTEST_EXIT:1
