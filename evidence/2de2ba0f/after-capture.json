@@ -1,0 +1,23 @@
+{
+  "label": "after",
+  "base": "http://127.0.0.1:5193",
+  "api": "http://127.0.0.1:8043",
+  "history": {
+    "label": "Version history, 2 versions",
+    "modelUnavailable": false,
+    "text": "Audio 1 · Version history\n2 versions (including current)\nCurrent version\n12/19/2026, 10:58 AM\nLegacy keyless voice sample.\nModel\nMOSS-TTS-Nano\nSettings\nText to speech\nVoice\nCustom voice: sample\n\nThis version uses a fixed voice: Custom voice: sample.\n\n12/19/2026, 10:52 AM\nLegacy keyless voice sample.\nModel\nMOSS-TTS-Nano\nSettings\nText to speech\nVoice\nCustom voice: sample\n\nThis version uses a fixed voice: Custom voice: sample.\n\nRestores this node only. References follow the source's current content; upstream and downstream nodes are unchanged and nothing is generated.\nApply to current node"
+  },
+  "voice": {
+    "pickerText": "Sample voice",
+    "pressed": [
+      "Sample voice"
+    ],
+    "missing": 0,
+    "missingHint": false
+  },
+  "versionModelAvailable": [
+    true,
+    true
+  ],
+  "errors": []
+}

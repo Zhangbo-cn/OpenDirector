@@ -1,0 +1,25 @@
+{
+  "oldResultId": "1ab9a459-b0dd-5a1b-aa6e-0b0181d1d31f",
+  "appliedResultId": "aaf4ad5a-8f73-5d44-b7b2-03e95a7cba3f",
+  "appliedAssetId": "4e93a24c-86a4-5e2b-9c2a-311b141849e1",
+  "currentResultIdAfterGenerate": "a0a0936f-d567-5996-96eb-c130c56bbeaa",
+  "voiceSelection": {
+    "connectionId": "8a2ce28ea1bef81edc8d1acd0e5b1f709a2063eedb61bd5542a0c1dc5281f4d3",
+    "voiceId": "sample",
+    "name": "Sample voice",
+    "source": "uploaded",
+    "hasReferenceAudio": true,
+    "embeddingDim": null,
+    "refText": "Hello world."
+  },
+  "jobId": "fd6d55d7-5010-5537-bbab-3f648391e5db",
+  "frozenConnectionId": "4e493e486aab6966d34d1d55deeedad267ea539fcdacd56f3ef09194145229e4",
+  "resultAssetId": "88806632-faab-5849-9a4e-a187ef967f5f",
+  "audioInfo": {
+    "currentTime": 0.3,
+    "duration": 0.3,
+    "error": null,
+    "paused": true
+  },
+  "errors": []
+}

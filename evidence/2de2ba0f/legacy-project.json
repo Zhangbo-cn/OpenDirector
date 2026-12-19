@@ -1,0 +1,48 @@
+{
+  "id": "4986a76c-6ad2-4140-8e93-81dde96f0778",
+  "configId": "ce559972-613a-471f-b916-15d578c36500",
+  "legacyConnectionId": "8a2ce28ea1bef81edc8d1acd0e5b1f709a2063eedb61bd5542a0c1dc5281f4d3",
+  "connectionId": "8a2ce28ea1bef81edc8d1acd0e5b1f709a2063eedb61bd5542a0c1dc5281f4d3",
+  "voiceSelection": {
+    "connectionId": "8a2ce28ea1bef81edc8d1acd0e5b1f709a2063eedb61bd5542a0c1dc5281f4d3",
+    "voiceId": "sample",
+    "name": "Sample voice",
+    "source": "uploaded",
+    "hasReferenceAudio": true,
+    "embeddingDim": null,
+    "refText": "Hello world."
+  },
+  "itemId": "1f530e11-a2ab-4c4a-8d1d-6393ab257f09",
+  "jobId": "2ab80bed-895b-51c6-8f79-3293d16e5bcc",
+  "frozenVoiceLibrary": {
+    "provider": "vllm_omni",
+    "connectionId": "8a2ce28ea1bef81edc8d1acd0e5b1f709a2063eedb61bd5542a0c1dc5281f4d3",
+    "requiresTranscript": false,
+    "acceptsTranscript": true,
+    "requiresReferenceAudio": true,
+    "supportsUploadedVoices": true,
+    "referenceEmbeddingDimension": null,
+    "canDelete": true,
+    "maxBytes": 10485760,
+    "formats": [
+      "wav",
+      "mp3",
+      "flac",
+      "ogg",
+      "aac",
+      "webm",
+      "m4a",
+      "mp4"
+    ],
+    "minSeconds": 1,
+    "maxSeconds": 30
+  },
+  "resultAssetId": "91c3f2df-2e75-55eb-a536-db06072c1100",
+  "audioInfo": {
+    "currentTime": 0.3,
+    "duration": 0.3,
+    "error": null,
+    "src": "blob:http://127.0.0.1:5191/401ea0ab-b5be-411f-8873-3e70b861c07e"
+  },
+  "errors": []
+}
