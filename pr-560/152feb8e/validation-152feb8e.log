@@ -1,0 +1,32 @@
+PR #560 local validation at head 152feb8e5c8fe0c9f9ddbc72738237014e687dcf
+base 24078d91be9d79c3b1bdb26f9744488a8c1d7417
+tree b762fba574140b0e2f6a497ae04f1bdc37a18070
+
+Browser (isolated creation fixture at http://127.0.0.1:8021, Vite dev server at http://127.0.0.1:5181, BROWSER_PATH=/usr/bin/google-chrome):
+- node tests/browser/canvas/first_run.mjs
+  Browser first-run workspace selection, model setup, cancellation and retry passed
+- node tests/browser/canvas/first_run_added_models.mjs
+  First-run multi-model guidance and edit path passed
+- node tests/browser/canvas/first_run_harness_without_model.mjs
+  passed (exit 0, no stdout)
+
+Static checks:
+- npm run check:i18n
+  i18n: 4910 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
+- npm run check:browser-manifest
+  Browser manifest OK: 134 entries, gate=49 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11
+- npm run check:browser-locale
+  browser locale: 126 page(s), 0 problem(s), 135 script(s)
+
+Frontend:
+- npm run build
+  tsc clean; vite build completed in 8.51s
+- npm test
+  tests 1358; pass 1357; fail 1; cancelled 0; skipped 0
+  The single failure is tests/web/ci/browserHost.test.ts:106, expecting the sanitized PATH node lookup to be null while this environment resolves /usr/bin/node. The file is untouched by this PR and the failure was also present before the rebase.
+
+Not run locally on this head:
+- Full Python pytest suite (the PR has no Python changes; the same base was covered by the PR #561 rebase run with 6106 passed, 140 skipped, 5 unrelated uv-metadata environment failures).
+- Other browser lanes and production preview (Release checks cover those).
+
+Evidence screenshots were captured on this exact head with the isolated fixture and Vite dev server using model-double routes for /api/model-configs and /api/model-configs/discover.
