@@ -1,0 +1,177 @@
+## tsc
+exit: 0
+
+$ npx tsc --noEmit
+
+
+## i18n
+exit: 0
+
+$ npm run check:i18n
+
+> opendirector@0.1.8 check:i18n
+> node scripts/check-i18n.mjs
+
+i18n: 4935 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
+
+
+## browser manifest
+exit: 0
+
+$ npm run check:browser-manifest
+
+> opendirector@0.1.8 check:browser-manifest
+> node scripts/check-browser-manifest.mjs
+
+Browser manifest OK: 134 entries, gate=49 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11
+
+
+## browser locale
+exit: 0
+
+$ npm run check:browser-locale
+
+> opendirector@0.1.8 check:browser-locale
+> node scripts/check-browser-locale.mjs
+
+browser locale: 129 page(s), 0 problem(s), 135 script(s)
+
+
+## build
+exit: 0
+
+$ npm run build
+
+> opendirector@0.1.8 build
+> npm run check:brands && tsc --noEmit && vite build
+
+
+> opendirector@0.1.8 check:brands
+> node scripts/check-brand-assets.ts
+
+Checked 31 provider presets and 41 project badges
+vite v6.4.4 building for production...
+transforming...
+✓ 1087 modules transformed.
+rendering chunks...
+computing gzip size...
+../../dist/assets/vllm-color-Cl2t7Zc5.svg                    0.29 kB │ gzip:   0.23 kB
+../../dist/assets/kimi-color-DVf8-9HA.svg                    0.78 kB │ gzip:   0.48 kB
+../../dist/assets/breezeblue-Bj-FRzCz.webp                   0.94 kB
+../../dist/assets/bytedance-color-B7_SkU6P.svg               0.95 kB │ gzip:   0.52 kB
+../../dist/assets/qwen-color-DRBJ5ZcH.svg                    1.02 kB │ gzip:   0.43 kB
+../../dist/assets/motion-templates/LICENSE                   1.08 kB
+../../dist/assets/minimax-color-Biqm0yXu.svg                 1.57 kB │ gzip:   0.69 kB
+../../dist/index.html                                        1.93 kB │ gzip:   0.89 kB
+../../dist/assets/deepseek-color-CKGEh-yG.svg                2.17 kB │ gzip:   1.13 kB
+../../dist/assets/kling-color-Z5SiEMvJ.svg                   2.25 kB │ gzip:   0.85 kB
+../../dist/NOTICE                                            2.42 kB
+../../dist/assets/qwen-SUO_Q6xO.webp                         2.83 kB
+../../dist/assets/m-a-p-BtguPXSp.webp                        3.14 kB
+../../dist/assets/zhipu-color-BfIB4p8x.svg                   3.60 kB │ gzip:   1.43 kB
+../../dist/assets/minimaxai-DGx1gdvT.webp                    4.19 kB
+../../dist/assets/jiuwenswarm-CLYP6aTi.svg                   6.81 kB │ gzip:   2.93 kB
+../../dist/assets/wan-ai-DOqVBRzM.webp                       6.93 kB
+../../dist/assets/openmoss-team-BzLBzssH.webp                9.08 kB
+../../dist/LICENSE                                          11.36 kB
+../../dist/THIRD_PARTY_LICENSES.txt                        152.80 kB │ gzip:  15.94 kB
+../../dist/assets/canvas-en-US-BfXRv5Dk.webp               152.97 kB
+../../dist/assets/canvas-zh-CN-CRMsmBME.webp               153.55 kB
+../../dist/assets/motion-templates/three.min.js            743.28 kB
+../../dist/assets/open_director_logo-VLFVt7VI.png          815.38 kB
+../../dist/assets/open_director_logo_anim-CvdEwcN7.gif   1,590.06 kB
+../../dist/assets/DirectorStage-w6RYoqyL.css                 4.02 kB │ gzip:   1.23 kB
+../../dist/assets/index-Bo7AgbAK.css                         8.04 kB │ gzip:   2.27 kB
+../../dist/assets/mermaid-GHXKKRXX-BHCPjAHo.css            501.23 kB │ gzip:  90.60 kB
+../../dist/assets/__vite-browser-external-ke9ZaMpT.js        0.13 kB │ gzip:   0.14 kB
+../../dist/assets/highlighted-body-OFNGDK62-BQNHjGqw.js      0.48 kB │ gzip:   0.34 kB
+../../dist/assets/mp4Export-BQI2lC5Y.js                      2.31 kB │ gzip:   1.16 kB
+../../dist/assets/timelineRender-zUbtu6vk.js                 4.33 kB │ gzip:   1.93 kB
+../../dist/assets/custom-coder-OfRxdyEd.js                 160.56 kB │ gzip:  43.94 kB
+../../dist/assets/index-Cf_Nw5CH.js                        250.78 kB │ gzip:  62.19 kB
+../../dist/assets/id3-L12M2Vd5.js                          348.68 kB │ gzip:  90.42 kB
+../../dist/assets/DirectorStage-CqmT3eiP.js                575.28 kB │ gzip: 144.99 kB
+../../dist/assets/mediabunny-aac-encoder-Cp5JJ3bi.js       992.43 kB │ gzip: 256.90 kB
+../../dist/assets/index-Dmyt_ks2.js                      1,231.70 kB │ gzip: 359.30 kB
+../../dist/assets/mermaid-GHXKKRXX-Bfq2wSv1.js           2,242.87 kB │ gzip: 674.71 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 8.98s
+
+
+## npm test
+exit: 1 (pre-existing tests/web/ci/browserHost.test.ts:129 /usr/bin/node vs null; 1364 tests, 1363 passed, 1 failed)
+
+ not create an extra undo entry (0.161891ms)
+✔ media trimming and playback speed do not move absolute text intervals (0.698686ms)
+✔ keeps explicit blank lines and wraps Chinese at glyph boundaries (5.54385ms)
+✔ wraps whole English words before splitting an overwide word (1.48931ms)
+✔ mixed text never splits combining characters or emoji graphemes (0.83924ms)
+✔ aligns within output-coordinate width and pads backgrounds (1.123214ms)
+✔ reports overflow without shrinking or dropping text (0.496054ms)
+ℹ tests 1364
+ℹ suites 1
+ℹ pass 1363
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11436.310922
+
+✖ failing tests:
+
+test at tests/web/ci/browserHost.test.ts:106:1
+✖ installed server env removes source imports, ambient Node PATH and agent credentials (78.43064ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/usr/bin/node'
+  - null
+  
+      at TestContext.<anonymous> (file:///home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/tests/web/ci/browserHost.test.ts:129:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/usr/bin/node',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+## model_select_all
+exit: 0
+
+$ BROWSER_PATH=/usr/bin/google-chrome CREATION_WEB_URL=http://127.0.0.1:5184 CREATION_API_URL=http://127.0.0.1:8032 node tests/browser/providers/model_select_all.mjs
+{"wizardWindow":{"overflowY":"auto","maxHeight":"340px","clientHeight":338,"scrollHeight":1719}}
+{"passed":true,"checks":["discovery selects every returned model for a new service","a stale bundled selection does not survive discovery","the picker keeps a visible, keyboard-focusable search box and bulk select-all button","bulk selection applies to the visible rows only","selected models stay one line until their capability details are expanded","a long model list scrolls inside a bounded window","the first-run wizard model list scrolls inside a bounded window","each selected model exposes its service capability toggle and editable input modality controls","the first-run wizard exposes the labelled capability toggle and modality controls","an edited selection survives refresh","clearing every checkbox asks for a selection","one save writes one service with every enabled model","both languages label the capability row"]}
+
+
+## provider_settings
+exit: 0
+
+$ node tests/browser/providers/provider_settings.mjs
+{"passed":true,"checks":["provider presets","provider logos","native video preset load feedback without discovery","official capability card","independent model modalities","save without inference","explicit connection reuse","cancel without mutation"]}
+
+
+## capability_discovery
+exit: 0
+
+$ node tests/browser/providers/capability_discovery.mjs
+{"passed":true,"queries":26,"openConflicts":[],"renewalFailures":[],"screenshots":[],"checks":["draft isolation","stale draft response","credential identity refresh","failed catalogue reread clears obsolete denial","late response after credential save","no query on typing","save unsupported configuration","zero-job rejection","real UI submission and saved media","pause expiration","immutable history","draft card reason before and after the window","saved card reason past the window","composer selector reason before and after the window","Chinese legacy fallback"]}
+
+
+## model_connection
+exit: 0
+
+$ node tests/browser/model_connection.mjs
+Multimodal connection saved two modalities, then retried only the rejected one
+

@@ -1,0 +1,20 @@
+{
+  "url": "https://github.com/ThinkFlowLab/OpenDirector/pull/561#issuecomment-7865406508",
+  "before": {
+    "readyState": 0,
+    "duration": null,
+    "paused": true,
+    "controls": true,
+    "error": null,
+    "src": "https://private-user-images.githubusercontent.com/60600082/749384597-e630b68e-7bae-4a2b-849d-0d92924d9d53.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTc2NzY1ODcsIm5iZiI6MTc5NzY3NjI4NywicGF0aCI6Ii82MDYwMDA4Mi83NDkzODQ1OTctZTYzMGI2OGUtN2JhZS00YTJiLTg0OWQtMGQ5MjkyNGQ5ZDUzLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMTklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjE5VDEwMzEyN1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWIwMDQ0ZDc4MGQ4MTE5NzNlOTBjNDRmNzIwN2Q0MmE1OWI5N2NjM2YwZWU2MmE4MTE3MThiNmNhM2Q0MTZlYzQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.wjWyBlbjdS3mrGhAA-0Ab34xxRaCuM7BYczoIcbylno"
+  },
+  "played": {
+    "start": 0.010685,
+    "end": 1.510964,
+    "paused": false,
+    "readyState": 4,
+    "duration": 24.4,
+    "controls": true,
+    "error": null
+  }
+}
