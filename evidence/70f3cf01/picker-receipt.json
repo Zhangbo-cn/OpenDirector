@@ -1,0 +1,36 @@
+{
+  "candidate": "70f3cf01e8d024ae5f0b99e29646fec40e64f0c2",
+  "tree": "601cda8952abda54f12cb881c9c6004d8d3eefa9",
+  "base": "24078d91be9d79c3b1bdb26f9744488a8c1d7417",
+  "originMain": "717edb351dd412aeec150c73b62940a0c76b48b3",
+  "mergeTree": "6a3ec68aea6935afd27f61dd9e0e18b4b05f6b14",
+  "recordedAt": "2026-12-19T10:16:22.976Z",
+  "baseUrl": "http://127.0.0.1:5184",
+  "discovery": "route mock on /api/model-configs/discover with 40 synthetic IDs; fixture stores no provider credentials",
+  "wizardProject": "051f88db-4161-41d1-953b-25c028250ba3",
+  "settingsProject": "93b65f64-ad76-4faf-8042-25b339d44e1d",
+  "checks": {
+    "wizard": {
+      "wizardMetrics": {
+        "overflowY": "auto",
+        "maxHeight": "340px",
+        "clientHeight": 338,
+        "scrollHeight": 1719
+      },
+      "wizardScrolled": 520,
+      "modalityToggled": true
+    },
+    "settings": {
+      "settingsMetrics": {
+        "overflowY": "auto",
+        "maxHeight": "340px",
+        "clientHeight": 338,
+        "scrollHeight": 1719
+      },
+      "settingsScrolled": 620,
+      "modalityToggled": true
+    }
+  },
+  "errors": [],
+  "video": "/tmp/pr561-evidence/70f3cf01/picker-70f3cf01.webm"
+}
