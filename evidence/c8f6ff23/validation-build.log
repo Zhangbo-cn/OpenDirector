@@ -9,7 +9,7 @@
 Checked 31 provider presets and 41 project badges
 vite v6.4.4 building for production...
 transforming...
-✓ 1086 modules transformed.
+✓ 1087 modules transformed.
 rendering chunks...
 computing gzip size...
 ../../dist/assets/vllm-color-Cl2t7Zc5.svg                    0.29 kB │ gzip:   0.23 kB
@@ -41,19 +41,19 @@ computing gzip size...
 ../../dist/assets/index-Bo7AgbAK.css                         8.04 kB │ gzip:   2.27 kB
 ../../dist/assets/mermaid-GHXKKRXX-COeUuirV.css            499.13 kB │ gzip:  90.33 kB
 ../../dist/assets/__vite-browser-external-ke9ZaMpT.js        0.13 kB │ gzip:   0.14 kB
-../../dist/assets/highlighted-body-OFNGDK62-Dk1LDuZK.js      0.48 kB │ gzip:   0.34 kB
-../../dist/assets/mp4Export-DyjS7VCB.js                      2.31 kB │ gzip:   1.17 kB
-../../dist/assets/timelineRender-lOlH7xAN.js                 4.33 kB │ gzip:   1.93 kB
+../../dist/assets/highlighted-body-OFNGDK62-BQtf6xDb.js      0.48 kB │ gzip:   0.33 kB
+../../dist/assets/mp4Export-CEJG_rsV.js                      2.31 kB │ gzip:   1.17 kB
+../../dist/assets/timelineRender-80FWd9_J.js                 4.33 kB │ gzip:   1.93 kB
 ../../dist/assets/custom-coder-OfRxdyEd.js                 160.56 kB │ gzip:  43.94 kB
 ../../dist/assets/index-Cf_Nw5CH.js                        250.78 kB │ gzip:  62.19 kB
 ../../dist/assets/id3-L12M2Vd5.js                          348.68 kB │ gzip:  90.42 kB
-../../dist/assets/DirectorStage-C_nQmV1f.js                575.28 kB │ gzip: 144.99 kB
-../../dist/assets/mediabunny-aac-encoder-PxcUxnW7.js       992.43 kB │ gzip: 256.90 kB
-../../dist/assets/index-BmoLZW84.js                      1,228.05 kB │ gzip: 358.22 kB
-../../dist/assets/mermaid-GHXKKRXX-Bmx7DvoD.js           2,225.07 kB │ gzip: 670.36 kB
+../../dist/assets/DirectorStage-CWnDS9XM.js                575.28 kB │ gzip: 144.99 kB
+../../dist/assets/mediabunny-aac-encoder-_AE5TApy.js       992.43 kB │ gzip: 256.90 kB
+../../dist/assets/index-BwwkDnBw.js                      1,228.05 kB │ gzip: 358.22 kB
+../../dist/assets/mermaid-GHXKKRXX-D3GaTkhj.js           2,225.19 kB │ gzip: 670.37 kB
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 9.24s
+✓ built in 11.50s
