@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the service capability toggle is a visible row control
+
+'' !== '服务能力'
+
+    at file:///home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/tests/browser/providers/model_select_all.mjs:234:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: '服务能力',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

@@ -1,0 +1,16 @@
+{"wizardWindow":{"overflowY":"hidden","maxHeight":"none","clientHeight":2039,"scrollHeight":2039}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the wizard model list has its own vertical scroll
+    at file:///tmp/wizard_failing_before.mjs:40:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'hidden',
+  expected: /auto|scroll/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

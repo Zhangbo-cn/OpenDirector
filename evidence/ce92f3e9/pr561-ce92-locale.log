@@ -1,0 +1,5 @@
+
+> opendirector@0.1.8 check:browser-locale
+> node scripts/check-browser-locale.mjs
+
+browser locale: 129 page(s), 0 problem(s), 135 script(s)

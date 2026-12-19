@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the model list has its own vertical scroll
+    at file:///home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/tests/browser/providers/model_select_all.mjs:222:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'hidden',
+  expected: /auto|scroll/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
