@@ -1,0 +1,62 @@
+{
+  "candidate": {
+    "base": "24078d91be9d79c3b1bdb26f9744488a8c1d7417",
+    "head": "41879e7ef4cc573e49dc4642b988c4bd645949d9",
+    "tree": "b762fba574140b0e2f6a497ae04f1bdc37a18070"
+  },
+  "baseUrl": "http://127.0.0.1:5181",
+  "projects": {
+    "A": "cc4d459e-ea7a-45d6-89b1-d7052876099f",
+    "B": "7a909874-8ea8-4eb4-88af-43a71d2fa1b2"
+  },
+  "discoveredModels": [
+    "first-run-added-a-cc4d459e",
+    "first-run-added-b-cc4d459e"
+  ],
+  "keptModel": "first-run-kept-cc4d459e",
+  "configuredIds": [
+    "dc27914c-961d-4080-a0bd-c62960336ace",
+    "949876c2-9802-4ad2-86b2-e44fcfff8330",
+    "f8a5fef0-696e-4a0f-a517-8a0e38563be9"
+  ],
+  "assertions": {
+    "multimodel": {
+      "hint": "Added 2 language models. Pick one to continue to step 2.",
+      "markers": 2,
+      "focusedId": "dc27914c-961d-4080-a0bd-c62960336ace",
+      "firstAddedModel": "first-run-added-a-cc4d459e",
+      "secondAddedModel": "first-run-added-b-cc4d459e",
+      "advanced": true,
+      "assistantAfterPick": {
+        "messages": [],
+        "conversationId": "ebe46834-2d14-5505-b564-286a70336499",
+        "draft": "",
+        "draftContent": null,
+        "assets": [],
+        "runtime": "default",
+        "runtimeModel": null,
+        "harnessModels": {},
+        "thinking": "auto",
+        "builtinModelThinking": {},
+        "modelSelections": {
+          "agent": "dc27914c-961d-4080-a0bd-c62960336ace"
+        },
+        "skills": []
+      }
+    },
+    "keptHarness": {
+      "runtimeBeforeLanguageSave": "codex",
+      "runtimeAfterLanguageSave": "codex",
+      "agentAfterLanguageSave": "f8a5fef0-696e-4a0f-a517-8a0e38563be9",
+      "savedModelId": "f8a5fef0-696e-4a0f-a517-8a0e38563be9",
+      "modeText": "OpenDirector\nInterface language\n中文\nEnglish\n✓\nConnect an LLM\n2\nCreation mode\nChoose how to create\n\nSelected assistant: Codex\n\nCreation mode\nCreate with chat\nStart with an idea. No video experience needed. Set up image, video, or audio models as you chat.\nCreate on canvas\nFor creators with video experience. Choose how to start and set up an image or video model for your first canvas.\nBack"
+    },
+    "chat": {
+      "footnote": "Codex",
+      "chatText": "New conversation\nNew\nStart from an idea\n\nShape your next work with OpenDirector.\nDescribe a story, or type @ to add image, video, audio and text references.\n\n​\nUpload reference\n@\ndc27914c-961d-4080-a0bd-c62960336ace\nUse skills\nMultimodal\nCodex",
+      "reloadedFootnote": "Codex"
+    }
+  },
+  "pageErrors": [],
+  "videoSource": "/tmp/pr560-video-41879e7e/page@d110cdd6fc2bb8869696bbd24eb2670d.webm"
+}
