@@ -1,0 +1,68 @@
+{
+  "url": "https://github.com/ThinkFlowLab/OpenDirector/pull/561",
+  "imageCount": 5,
+  "images": [
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/70f3cf01/zh-CN-selected.png",
+      "complete": true,
+      "naturalWidth": 1500,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/70f3cf01/zh-CN-capabilities.png",
+      "complete": true,
+      "naturalWidth": 1202,
+      "naturalHeight": 526
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/70f3cf01/zh-CN-wizard-selected.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/70f3cf01/zh-CN-wizard-capabilities.png",
+      "complete": true,
+      "naturalWidth": 638,
+      "naturalHeight": 527
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/70f3cf01/en-US-selected.png",
+      "complete": true,
+      "naturalWidth": 1500,
+      "naturalHeight": 1000
+    }
+  ],
+  "videos": [
+    {
+      "src": "https://private-user-images.githubusercontent.com/60600082/749384597-e630b68e-7bae-4a2b-849d-0d92924d9d53.mp4",
+      "controls": true,
+      "duration": null,
+      "readyState": 0,
+      "error": null,
+      "played": {
+        "currentTime": 1.212302,
+        "paused": false,
+        "readyState": 4,
+        "duration": 24.4,
+        "controls": true,
+        "error": null
+      }
+    },
+    {
+      "src": "https://private-user-images.githubusercontent.com/60600082/749384597-e630b68e-7bae-4a2b-849d-0d92924d9d53.mp4",
+      "controls": true,
+      "duration": null,
+      "readyState": 0,
+      "error": null,
+      "played": {
+        "currentTime": 1.210561,
+        "paused": false,
+        "readyState": 4,
+        "duration": 24.4,
+        "controls": true,
+        "error": null
+      }
+    }
+  ]
+}
