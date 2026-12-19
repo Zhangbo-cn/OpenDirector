@@ -1,0 +1,7 @@
+command: node /tmp/verify_pr561_rendered_body_v15b.mjs (Chromium + Playwright, host-resolver pinned to reachable GitHub IPs)
+exit: 0
+url: https://github.com/ThinkFlowLab/OpenDirector/pull/561
+body under verification: v15 (live PR body after the verification-record edit; PR head still cdcb97cb)
+images: 5 evidence/70f3cf01 images complete=true with natural dimensions zh-CN-selected.png 1500x1000, zh-CN-capabilities.png 1202x526, zh-CN-wizard-selected.png 1440x1000, zh-CN-wizard-capabilities.png 638x527, en-US-selected.png 1500x1000
+video: inline attachment e630b68e-7bae-4a2b-849d-0d92924d9d53 controls=true, readyState after play=4, duration=24.4, error=None, playback currentTime=1.200969, paused=false
+signed URLs scrubbed from JSON evidence
