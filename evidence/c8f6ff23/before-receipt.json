@@ -1,0 +1,30 @@
+{
+  "baseCommit": "717edb351dd412aeec150c73b62940a0c76b48b3",
+  "projectId": "b44b5ef2-7085-4bd5-a11b-f81d3bd9acbe",
+  "checks": {
+    "compactingLabelDuringProgress": 0,
+    "replyingDuringProgress": 0,
+    "compactingLabelDuringFailure": 0,
+    "alertAfterFailure": 1,
+    "inlineFailureAfterReload": 0,
+    "alertAfterReload": 0
+  },
+  "stored": {
+    "id": "f58c80d5-3a20-54e3-a52e-83fdcc496070",
+    "role": "assistant",
+    "text": "Inspecting this turn’s storyboard draft.",
+    "status": "interrupted",
+    "model": "fixture-agent",
+    "modelIsCliDefault": false,
+    "runtime": "default",
+    "thinking": "auto",
+    "tools": [],
+    "sources": [],
+    "error": "Pi failed to compact the conversation context repeatedly, so this turn was stopped. Start a new conversation or switch to a model with larger context and output limits, then try again.",
+    "errorCode": "pi_compaction_failed",
+    "startedAt": "2026-12-19T09:55:55.605Z",
+    "finishedAt": "2026-12-19T09:56:01.686Z",
+    "durationMs": 6041
+  },
+  "capturedAt": "2026-12-19T17:59:04+0800"
+}

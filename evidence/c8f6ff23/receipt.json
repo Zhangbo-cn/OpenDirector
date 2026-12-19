@@ -1,0 +1,72 @@
+{
+  "candidate": "0868c439f692b4470a644b1ea3f90ab9b53b1075",
+  "fixture": "tests/browser/creation_server.py --assistant-fixture with scripted compaction events (no real model)",
+  "base": "http://127.0.0.1:5198",
+  "projectId": "675762ec-dd6b-4d17-9037-e52c6f41f001",
+  "assertions": {
+    "progressEnShown": true,
+    "progressClearedAfterCompletionEn": true,
+    "successPersistedAfterReloadEn": true,
+    "failureEnShown": true,
+    "failurePersistedAfterReloadEn": true,
+    "failureCode": "pi_compaction_failed",
+    "failureShownInZhAfterLocaleSwitch": true,
+    "progressZhShown": true,
+    "progressClearedAfterCompletionZh": true,
+    "initialConversation": "b33b3fb7-e435-5782-9c02-502d6693ef0b"
+  },
+  "conversations": {
+    "success": {
+      "conversationId": "b33b3fb7-e435-5782-9c02-502d6693ef0b",
+      "messages": [
+        {
+          "id": "dbe21d7d-dd81-4806-89fd-141885895de1",
+          "role": "user",
+          "status": "complete",
+          "text": "Compaction progress evidence",
+          "error": null,
+          "errorCode": null
+        },
+        {
+          "id": "67489422-e2ce-5264-893e-212f3226a0ca",
+          "role": "assistant",
+          "status": "complete",
+          "text": "Inspecting this turn’s storyboard draft.\n\nStoryboard draft updated.",
+          "error": null,
+          "errorCode": null
+        }
+      ]
+    },
+    "failure": {
+      "conversationId": "d2814567-f58f-4cf8-a00a-c6a932339190",
+      "messages": [
+        {
+          "id": "8275ea0e-5201-496e-ad19-898b176ecf84",
+          "role": "user",
+          "status": "complete",
+          "text": "Compaction failure evidence",
+          "error": null,
+          "errorCode": null
+        },
+        {
+          "id": "385a6aae-0a72-5fee-a266-c9161fff404e",
+          "role": "assistant",
+          "status": "interrupted",
+          "text": "Inspecting this turn’s storyboard draft.",
+          "error": "Pi failed to compact the conversation context repeatedly, so this turn was stopped. Start a new conversation or switch to a model with larger context and output limits, then try again.",
+          "errorCode": "pi_compaction_failed"
+        }
+      ]
+    },
+    "failureZh": {
+      "conversationId": "d2814567-f58f-4cf8-a00a-c6a932339190",
+      "text": "Pi 多次压缩上下文失败，已停止本轮。请新建对话，或切换到上下文和输出上限更大的模型后重试。"
+    }
+  },
+  "pageErrors": [],
+  "video": "/tmp/od709-followup-evidence/compaction-workflow.mp4",
+  "candidateTree": "cc85de37aea67521e059145fa32c390f373cce62",
+  "baseCommit": "717edb351dd412aeec150c73b62940a0c76b48b3",
+  "videoFormat": "H.264 MP4, 1440x1000, 36.56s, decoded without errors",
+  "capturedAt": "2026-12-19T19:41:54+08:00"
+}

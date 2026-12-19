@@ -1,0 +1,74 @@
+✖ rewrites a bounded fresh summary through streamSimple and preserves file operations (2.015665ms)
+✔ explains a character budget derived from the output token limit (0.577377ms)
+✖ clips oversized summaries and file lists to the derived character budget (6.709168ms)
+✖ bounds CJK prompt inputs by the model context window (0.649397ms)
+✔ falls back to Pi compaction for missing model, errors, truncation, or empty text (0.461334ms)
+✖ uses the smaller model output limit when below the cap (3.674944ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.284359
+
+✖ failing tests:
+
+test at tests/web/agent/piCompaction.test.ts:78:1
+✖ rewrites a bounded fresh summary through streamSimple and preserves file operations (2.015665ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/od709-old-head/tests/web/agent/piCompaction.test.ts:96:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/web/agent/piCompaction.test.ts:137:1
+✖ clips oversized summaries and file lists to the derived character budget (6.709168ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result)
+  
+      at TestContext.<anonymous> (file:///tmp/od709-old-head/tests/web/agent/piCompaction.test.ts:149:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/web/agent/piCompaction.test.ts:173:1
+✖ bounds CJK prompt inputs by the model context window (0.649397ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(result)
+  
+      at TestContext.<anonymous> (file:///tmp/od709-old-head/tests/web/agent/piCompaction.test.ts:187:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/web/agent/piCompaction.test.ts:234:1
+✖ uses the smaller model output limit when below the cap (3.674944ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'options')
+      at TestContext.<anonymous> (file:///tmp/od709-old-head/tests/web/agent/piCompaction.test.ts:243:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
