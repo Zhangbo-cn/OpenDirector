@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: reopening after a parent edit uses the edited address
++ actual - expected
+
++ 'http://127.0.0.1:12345/resume/736e0e6c'
+- 'http://127.0.0.1:12345/resume-edited/736e0e6c'
+
+    at file:///home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/tests/browser/model_connection.mjs:466:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'http://127.0.0.1:12345/resume/736e0e6c',
+  expected: 'http://127.0.0.1:12345/resume-edited/736e0e6c',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
