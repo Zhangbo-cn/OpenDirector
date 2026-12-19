@@ -1,0 +1,5 @@
+
+> opendirector@0.1.8 check:brands
+> node scripts/check-brand-assets.ts
+
+Checked 31 provider presets and 41 project badges

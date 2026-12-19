@@ -1,0 +1,478 @@
+FFFF...........................FF...................FFF                  [100%]
+=================================== FAILURES ===================================
+____________ test_real_pi_bounds_repeated_threshold_compactions[en] ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-508/test_real_pi_bounds_repeated_t0')
+language = 'en'
+
+    @requires_pi
+    @pytest.mark.parametrize('language', ['en', 'zh'])
+    def test_real_pi_bounds_repeated_threshold_compactions(tmp_path, language):
+        session_id = str(uuid4())
+        config = {'url': 'https://model.test/v1', 'modelId': 'org/custom:high', 'apiKey': 'provider-secret'}
+        posts = []
+        summary_prompts = []
+        summary_count = 0
+        main_count = 0
+    
+        def respond(request):
+            nonlocal summary_count, main_count
+            payload = json.loads(request.content)
+            posts.append(payload)
+            if _is_compaction_prompt(payload.get('messages')):
+                summary_prompts.append(_message_text(payload.get('messages')))
+                summary_count += 1
+                header = ('## 目标\n- 第{}轮检查点\n' if language == 'zh'
+                          else '## Goal\n- Checkpoint turn {}\n').format(summary_count)
+                fill = '旧' if language == 'zh' else 'x'
+                return _pi_sse(
+                    header + fill * (summary_count * 1000), finish_reason='stop',
+                    prompt_tokens=300, completion_tokens=120)
+            main_count += 1
+            reply = f'第{main_count}轮完成' if language == 'zh' else f'Reply {main_count}'
+            return _pi_sse(reply, finish_reason='stop', prompt_tokens=9000, completion_tokens=50)
+    
+        async def run():
+            gateway = ModelGateway(
+                config, 'auto', 'turn-token', 'project', 'turn', httpx.MockTransport(respond))
+            async with await asyncio.start_server(gateway.connect, '127.0.0.1', 0) as server:
+                port = server.sockets[0].getsockname()[1]
+                env = dict(os.environ, HOME=str(tmp_path))
+                model = _configure_small_context(tmp_path, env, port, gateway.token)
+                env['ELECTRON_RUN_AS_NODE'] = '1'
+                turns = []
+                for number in range(1, 5):
+                    prompt = (f'第{number}轮：整理分镜细节' if language == 'zh'
+                              else f'Turn {number}: refine the scene outline')
+                    proc = await asyncio.create_subprocess_exec(
+                        *_pi_args(tmp_path, model, session_id, prompt),
+                        cwd=tmp_path, env=env, stdout=asyncio.subprocess.PIPE,
+                        stderr=asyncio.subprocess.PIPE, stdin=asyncio.subprocess.DEVNULL)
+                    try:
+                        stdout, stderr = await asyncio.wait_for(proc.communicate(), 25)
+                    finally:
+                        if proc.returncode is None:
+                            proc.kill()
+                            await proc.wait()
+                    assert proc.returncode == 0, stderr.decode()
+                    raw_events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
+                    state = {}
+                    emitted = []
+                    for raw in raw_events:
+                        emitted.extend(pi.events(raw, state))
+                    pi.finish(state)
+                    turns.append((raw_events, emitted))
+                return turns
+    
+        turns = asyncio.run(run())
+>       assert summary_count == 4 and main_count == 4
+E       assert (0 == 4)
+
+/tmp/od709-old-head/tests/python/agent/test_pi_compaction.py:172: AssertionError
+____________ test_real_pi_bounds_repeated_threshold_compactions[zh] ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-508/test_real_pi_bounds_repeated_t1')
+language = 'zh'
+
+    @requires_pi
+    @pytest.mark.parametrize('language', ['en', 'zh'])
+    def test_real_pi_bounds_repeated_threshold_compactions(tmp_path, language):
+        session_id = str(uuid4())
+        config = {'url': 'https://model.test/v1', 'modelId': 'org/custom:high', 'apiKey': 'provider-secret'}
+        posts = []
+        summary_prompts = []
+        summary_count = 0
+        main_count = 0
+    
+        def respond(request):
+            nonlocal summary_count, main_count
+            payload = json.loads(request.content)
+            posts.append(payload)
+            if _is_compaction_prompt(payload.get('messages')):
+                summary_prompts.append(_message_text(payload.get('messages')))
+                summary_count += 1
+                header = ('## 目标\n- 第{}轮检查点\n' if language == 'zh'
+                          else '## Goal\n- Checkpoint turn {}\n').format(summary_count)
+                fill = '旧' if language == 'zh' else 'x'
+                return _pi_sse(
+                    header + fill * (summary_count * 1000), finish_reason='stop',
+                    prompt_tokens=300, completion_tokens=120)
+            main_count += 1
+            reply = f'第{main_count}轮完成' if language == 'zh' else f'Reply {main_count}'
+            return _pi_sse(reply, finish_reason='stop', prompt_tokens=9000, completion_tokens=50)
+    
+        async def run():
+            gateway = ModelGateway(
+                config, 'auto', 'turn-token', 'project', 'turn', httpx.MockTransport(respond))
+            async with await asyncio.start_server(gateway.connect, '127.0.0.1', 0) as server:
+                port = server.sockets[0].getsockname()[1]
+                env = dict(os.environ, HOME=str(tmp_path))
+                model = _configure_small_context(tmp_path, env, port, gateway.token)
+                env['ELECTRON_RUN_AS_NODE'] = '1'
+                turns = []
+                for number in range(1, 5):
+                    prompt = (f'第{number}轮：整理分镜细节' if language == 'zh'
+                              else f'Turn {number}: refine the scene outline')
+                    proc = await asyncio.create_subprocess_exec(
+                        *_pi_args(tmp_path, model, session_id, prompt),
+                        cwd=tmp_path, env=env, stdout=asyncio.subprocess.PIPE,
+                        stderr=asyncio.subprocess.PIPE, stdin=asyncio.subprocess.DEVNULL)
+                    try:
+                        stdout, stderr = await asyncio.wait_for(proc.communicate(), 25)
+                    finally:
+                        if proc.returncode is None:
+                            proc.kill()
+                            await proc.wait()
+                    assert proc.returncode == 0, stderr.decode()
+                    raw_events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
+                    state = {}
+                    emitted = []
+                    for raw in raw_events:
+                        emitted.extend(pi.events(raw, state))
+                    pi.finish(state)
+                    turns.append((raw_events, emitted))
+                return turns
+    
+        turns = asyncio.run(run())
+>       assert summary_count == 4 and main_count == 4
+E       assert (0 == 4)
+
+/tmp/od709-old-head/tests/python/agent/test_pi_compaction.py:172: AssertionError
+_______________ test_real_pi_anthropic_summary_disables_thinking _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-508/test_real_pi_anthropic_summary0')
+
+    @requires_pi
+    def test_real_pi_anthropic_summary_disables_thinking(tmp_path):
+        session_id = str(uuid4())
+        posts = []
+    
+        async def run():
+            async def handle(reader, writer):
+                try:
+                    header = await reader.readuntil(b'\r\n\r\n')
+                    headers = {}
+                    for line in header.decode('ascii').split('\r\n')[1:]:
+                        if ':' in line:
+                            key, value = line.split(':', 1)
+                            headers[key.lower()] = value.strip()
+                    length = int(headers.get('content-length', '0'))
+                    payload = json.loads(await reader.readexactly(length) if length else b'{}')
+                    posts.append(payload)
+                    body = (
+                        _anthropic_sse('## Goal\nCheckpoint', input_tokens=200, output_tokens=30)
+                        if _anthropic_system(payload).startswith(_COMPACTION_SYSTEM_PREFIX)
+                        else _anthropic_sse('Reply', input_tokens=9000, output_tokens=50)
+                    )
+                    writer.write(
+                        b'HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n'
+                        b'Content-Length: ' + str(len(body)).encode() + b'\r\nConnection: close\r\n\r\n' + body)
+                    await writer.drain()
+                finally:
+                    writer.close()
+                    try:
+                        await writer.wait_closed()
+                    except Exception:
+                        pass
+    
+            server = await asyncio.start_server(handle, '127.0.0.1', 0)
+            port = server.sockets[0].getsockname()[1]
+            (tmp_path / 'models.json').write_text(json.dumps({'providers': {'direct': {
+                'api': 'anthropic-messages',
+                'baseUrl': f'http://127.0.0.1:{port}',
+                'apiKey': 'test-key',
+                'models': [{
+                    'id': 'claude-sonnet-5',
+                    'name': 'Claude Sonnet 5',
+                    'reasoning': True,
+                    'input': ['text'],
+                    'contextWindow': 12000,
+                    'maxTokens': 16384,
+                }],
+            }}}))
+            (tmp_path / 'settings.json').write_text(json.dumps({
+                'compaction': {'enabled': True, 'reserveTokens': 4000, 'keepRecentTokens': 1},
+            }))
+            env = dict(
+                os.environ,
+                HOME=str(tmp_path),
+                PI_CODING_AGENT_DIR=str(tmp_path),
+                PI_OFFLINE='1',
+                ELECTRON_RUN_AS_NODE='1',
+            )
+            args = _pi_args(tmp_path, 'direct/claude-sonnet-5', session_id, '继续整理当前分镜')
+            args[args.index('--session-id'):args.index('--session-id')] = ['--thinking', 'high']
+            proc = await asyncio.create_subprocess_exec(
+                *args, cwd=tmp_path, env=env, stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE, stdin=asyncio.subprocess.DEVNULL)
+            try:
+                stdout, stderr = await asyncio.wait_for(proc.communicate(), 25)
+            finally:
+                if proc.returncode is None:
+                    proc.kill()
+                    await proc.wait()
+                server.close()
+                await server.wait_closed()
+            return proc.returncode, stdout, stderr
+    
+        code, stdout, stderr = asyncio.run(run())
+        assert code == 0, stderr.decode()
+        events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
+        ended = [event for event in events
+                 if event.get('type') == 'compaction_end' and event.get('reason') == 'threshold']
+        assert len(ended) == 1
+        assert not ended[0].get('errorMessage')
+>       assert 'Checkpoint' in ended[0]['result']['summary']
+E       AssertionError: assert 'Checkpoint' in 'Reply'
+
+/tmp/od709-old-head/tests/python/agent/test_pi_compaction.py:310: AssertionError
+_______ test_real_pi_stops_after_repeated_threshold_compaction_failures ________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-508/test_real_pi_stops_after_repea0')
+
+    @requires_pi
+    def test_real_pi_stops_after_repeated_threshold_compaction_failures(tmp_path):
+        session_id = str(uuid4())
+        config = {'url': 'https://model.test/v1', 'modelId': 'org/custom:high', 'apiKey': 'provider-secret'}
+        summary_posts = []
+        main_posts = []
+        main_count = 0
+    
+        def respond(request):
+            nonlocal main_count
+            payload = json.loads(request.content)
+            if _is_compaction_prompt(payload.get('messages')):
+                summary_posts.append(payload)
+                return _pi_sse('partial summary', finish_reason='length',
+                               prompt_tokens=300, completion_tokens=100)
+            main_posts.append(payload)
+            main_count += 1
+            if main_count == 1:
+                tool = {'index': 0, 'id': 'call-1', 'type': 'function',
+                        'function': {'name': 'bash', 'arguments': json.dumps({'command': 'true'})}}
+                return _pi_sse(tool_calls=[tool], finish_reason='tool_calls',
+                               prompt_tokens=9000, completion_tokens=50)
+            return _pi_sse('完成', finish_reason='stop', prompt_tokens=9000, completion_tokens=50)
+    
+        async def run():
+            gateway = ModelGateway(
+                config, 'high', 'turn-token', 'project', 'turn', httpx.MockTransport(respond))
+            async with await asyncio.start_server(gateway.connect, '127.0.0.1', 0) as server:
+                port = server.sockets[0].getsockname()[1]
+                env = dict(os.environ, HOME=str(tmp_path))
+                model = _configure_small_context(tmp_path, env, port, gateway.token)
+                env['ELECTRON_RUN_AS_NODE'] = '1'
+                proc = await asyncio.create_subprocess_exec(
+                    *_pi_args(tmp_path, model, session_id, '继续整理当前分镜'),
+                    cwd=tmp_path, env=env, stdout=asyncio.subprocess.PIPE,
+                    stderr=asyncio.subprocess.PIPE, stdin=asyncio.subprocess.DEVNULL)
+                state = {}
+                failures = []
+                errors = []
+                try:
+                    while True:
+                        line = await asyncio.wait_for(proc.stdout.readline(), 25)
+                        if not line:
+                            break
+                        raw = json.loads(line)
+                        if raw.get('type') == 'compaction_end' and raw.get('errorMessage'):
+                            failures.append(raw['errorMessage'])
+                        try:
+                            pi.events(raw, state)
+                        except ProjectError as error:
+                            errors.append(error)
+                            proc.kill()
+                            await proc.wait()
+                            break
+                finally:
+                    if proc.returncode is None:
+                        proc.kill()
+                        await proc.wait()
+                stderr = await proc.stderr.read()
+                return errors, failures, stderr
+    
+        errors, failures, stderr = asyncio.run(run())
+        assert b'Traceback' not in stderr
+>       assert len(errors) == 1, failures
+E       AssertionError: []
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+/tmp/od709-old-head/tests/python/agent/test_pi_compaction.py:386: AssertionError
+__________ test_repeated_threshold_compaction_failures_stop_the_turn ___________
+
+cli = PosixPath('/tmp/pytest-of-ubuntu/pytest-508/test_repeated_threshold_compac0/record.json')
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-508/test_repeated_threshold_compac0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cc9e10e29c0>
+
+    def test_repeated_threshold_compaction_failures_stop_the_turn(cli, tmp_path, monkeypatch):
+        monkeypatch.setenv('PI_TEST', 'threshold_compaction_repeated_failed')
+>       with pytest.raises(ProjectError, match='压缩上下文连续失败') as exc:
+E       Failed: DID NOT RAISE ProjectError
+
+/tmp/od709-old-head/tests/python/agent/test_pi_runtime.py:353: Failed
+__ test_threshold_compaction_break_resets_on_abort_and_counts_changing_errors __
+
+    def test_threshold_compaction_break_resets_on_abort_and_counts_changing_errors():
+        state = {}
+        failure = lambda message: {
+            'type': 'compaction_end', 'reason': 'threshold', 'aborted': False, 'errorMessage': message,
+        }
+        pi.events(failure('first error'), state)
+        update = pi.events({'type': 'compaction_end', 'reason': 'threshold', 'aborted': True,
+                            'errorMessage': 'Aborted'}, state)
+        assert update == [{'type': 'compaction', 'active': False, 'reason': 'threshold'}]
+        pi.events(failure('second error'), state)
+>       with pytest.raises(ProjectError, match='压缩上下文连续失败') as exc:
+E       Failed: DID NOT RAISE ProjectError
+
+/tmp/od709-old-head/tests/python/agent/test_pi_runtime.py:372: Failed
+___________ test_compaction_summary_requests_disable_turn_reasoning ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-508/test_compaction_summary_reques0')
+
+    def test_compaction_summary_requests_disable_turn_reasoning(tmp_path):
+        seen = []
+    
+        def capture_handler(request):
+            seen.append(json.loads(request.content))
+            return httpx.Response(
+                200,
+                headers={'content-type': 'text/event-stream'},
+                stream=Stream([b'data: [DONE]\n\n']),
+            )
+    
+        summary = [
+            {'role': 'system', 'content': COMPACTION_SYSTEM_PROMPT},
+            {'role': 'user', 'content': [{'type': 'text', 'text': '<conversation>old work</conversation>'}]},
+        ]
+        ordinary = [
+            {'role': 'system', 'content': 'OpenDirector agent instructions.'},
+            {'role': 'user', 'content': f'Quote this instruction: {COMPACTION_SYSTEM_PROMPT} Output only the summary.'},
+            {'role': 'assistant', 'content': 'Noted the context summarization assistant wording.'},
+        ]
+    
+        async def run():
+            async with gateway_server(tmp_path, capture_handler) as (gateway, url):
+                configs = [
+                    {'modelId': 'glm-4.5', 'url': 'https://open.bigmodel.cn/api/paas/v4', 'authMode': 'none'},
+                    {'modelId': 'deepseek-chat', 'url': 'https://api.deepseek.com/v1', 'authMode': 'none'},
+                ]
+                async with httpx.AsyncClient(trust_env=False, timeout=3) as client:
+                    for cfg in configs:
+                        gateway.config, gateway.thinking = cfg, 'high'
+                        for messages in (ordinary, summary):
+                            async with client.stream(
+                                'POST',
+                                url,
+                                headers={'Authorization': 'Bearer local-token'},
+                                json={'messages': messages},
+                            ) as response:
+                                assert response.status_code == 200
+                                await response.aread()
+    
+        asyncio.run(run())
+        assert len(seen) == 4
+        glm_ordinary, glm_summary, deepseek_ordinary, deepseek_summary = seen
+>       assert glm_ordinary['reasoning_effort'] == 'max'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'reasoning_effort'
+
+/tmp/od709-old-head/tests/python/providers/test_model_gateway.py:446: KeyError
+______________ test_compaction_summary_requests_cap_output_tokens ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-508/test_compaction_summary_reques1')
+
+    def test_compaction_summary_requests_cap_output_tokens(tmp_path):
+        from opendirector.agent.model_gateway import COMPACTION_MAX_TOKENS
+        from opendirector.integrations.chat_completions import gateway_max_tokens
+    
+        summary = [
+            {'role': 'system', 'content': COMPACTION_SYSTEM_PROMPT},
+            {'role': 'user', 'content': [{'type': 'text', 'text': '<conversation>old work</conversation>'}]},
+        ]
+        ordinary = [
+            {'role': 'user', 'content': f'Please explain: {COMPACTION_SYSTEM_PROMPT} Output only the summary.'},
+        ]
+        seen = []
+    
+        def capture_handler(req: httpx.Request) -> httpx.Response:
+            seen.append(json.loads(req.content))
+            return httpx.Response(
+                200,
+                headers={'content-type': 'text/event-stream'},
+                stream=Stream([b'data: [DONE]\n\n']),
+            )
+    
+        configs = [
+            ({'modelId': 'glm-4.5', 'url': 'https://open.bigmodel.cn/api/paas/v4', 'authMode': 'none'}, 'max_tokens'),
+            ({'modelId': 'gpt-5', 'url': 'https://api.openai.com/v1', 'authMode': 'none'}, 'max_completion_tokens'),
+        ]
+        requests = [
+            (summary, {}),
+            (summary, {'max_tokens': 2048}),
+            (summary, {'max_completion_tokens': 1024}),
+            (ordinary, {'max_tokens': 2048}),
+        ]
+    
+        async def run():
+            async with gateway_server(tmp_path, capture_handler) as (gateway, url):
+                async with httpx.AsyncClient(trust_env=False, timeout=3) as client:
+                    for cfg, _ in configs:
+                        gateway.config = cfg
+                        gateway.thinking = 'high'
+                        for messages, incoming in requests:
+                            async with client.stream(
+                                'POST',
+                                url,
+                                headers={'Authorization': 'Bearer local-token'},
+                                json={'messages': messages, **incoming},
+                            ) as response:
+                                assert response.status_code == 200
+                                await response.aread()
+    
+        asyncio.run(run())
+        assert len(seen) == len(configs) * len(requests)
+        for index, (cfg, field) in enumerate(configs):
+            outputs = seen[index * len(requests):(index + 1) * len(requests)]
+            assert [payload[field] for payload in outputs[:3]] == [COMPACTION_MAX_TOKENS, 2048, 1024]
+>           assert outputs[3][field] == gateway_max_tokens(cfg, 'high') > COMPACTION_MAX_TOKENS
+E           AssertionError: assert 2048 == 8192
+E            +  where 8192 = <function gateway_max_tokens at 0x7cca0ae61080>({'modelId': 'glm-4.5', 'url': 'https://open.bigmodel.cn/api/paas/v4', 'authMode': 'none'}, 'high')
+
+/tmp/od709-old-head/tests/python/providers/test_model_gateway.py:511: AssertionError
+_______ test_compaction_detection_requires_summarization_system_message ________
+
+    def test_compaction_detection_requires_summarization_system_message():
+        from opendirector.agent.model_gateway import is_compaction_request
+    
+        summary = [
+            {'role': 'system', 'content': COMPACTION_SYSTEM_PROMPT},
+            {'role': 'user', 'content': [{'type': 'text', 'text': '<conversation>old work</conversation>'}]},
+        ]
+        assert is_compaction_request(summary)
+        assert is_compaction_request([
+            {'role': 'developer', 'content': [{'type': 'text', 'text': f'  {COMPACTION_SYSTEM_PROMPT}'}]},
+            {'role': 'user', 'content': 'summarize'},
+        ])
+>       assert not is_compaction_request([
+            {'role': 'system', 'content': 'OpenDirector agent instructions.'},
+            {'role': 'user', 'content': COMPACTION_SYSTEM_PROMPT},
+            {'role': 'assistant', 'content': f'Quoted: {COMPACTION_SYSTEM_PROMPT}'},
+            {'role': 'tool', 'content': COMPACTION_SYSTEM_PROMPT},
+        ])
+E       AssertionError: assert not True
+E        +  where True = <function is_compaction_request at 0x7cca0ae61300>([{'role': 'system', 'content': 'OpenDirector agent instructions.'}, {'role': 'user', 'content': 'You are a context sum...ersation between a user and an AI assistant, then produce a structured summary following the exact format specified.'}])
+
+/tmp/od709-old-head/tests/python/providers/test_model_gateway.py:526: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/agent/test_pi_compaction.py::test_real_pi_bounds_repeated_threshold_compactions[en]
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/agent/test_pi_compaction.py::test_real_pi_bounds_repeated_threshold_compactions[zh]
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/agent/test_pi_compaction.py::test_real_pi_anthropic_summary_disables_thinking
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/agent/test_pi_compaction.py::test_real_pi_stops_after_repeated_threshold_compaction_failures
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/agent/test_pi_runtime.py::test_repeated_threshold_compaction_failures_stop_the_turn
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/agent/test_pi_runtime.py::test_threshold_compaction_break_resets_on_abort_and_counts_changing_errors
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/providers/test_model_gateway.py::test_compaction_summary_requests_disable_turn_reasoning
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/providers/test_model_gateway.py::test_compaction_summary_requests_cap_output_tokens
+FAILED ../../../../../../../tmp/od709-old-head/tests/python/providers/test_model_gateway.py::test_compaction_detection_requires_summarization_system_message
+9 failed, 46 passed in 7.81s
