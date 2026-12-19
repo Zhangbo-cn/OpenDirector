@@ -1,0 +1,9 @@
+Candidate: 482dbe296e5ca1fc2c45a0132978b7ff8442005d
+Base/origin main/merge-base: 9a4e0f1531f16b1489642967b09b972a20d03226
+Tree/clean merge-tree: 88e254561ad254b6a46f479901bd1b63e26f8120
+Fixture: http://127.0.0.1:8037 (isolated creation fixture root /tmp/opendirector-creation-pr561-f13-482d)
+Vite: http://127.0.0.1:5188 (follow-up worktree serving exact head 482dbe296e5ca1fc2c45a0132978b7ff8442005d)
+Capture command: BROWSER_PATH=/usr/bin/google-chrome CREATION_WEB_URL=http://127.0.0.1:5188 node /tmp/pr561_capture_f13_482dbe29.mjs
+Capture script: pr561-capture-f13.mjs in this evidence prefix
+Discovery: route mocks on /api/model-configs/discover and /api/model-configs/discover-many with synthetic model IDs; the fixture stores no provider credentials and no real provider was contacted.
+Real path: saving/partial receipt, persistence, parent edits, modal reopen, retry joining the saved providerId, and final rows are real fixture API calls.
