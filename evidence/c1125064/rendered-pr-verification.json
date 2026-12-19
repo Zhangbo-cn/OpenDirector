@@ -1,0 +1,95 @@
+{
+  "url": "https://github.com/ThinkFlowLab/OpenDirector/pull/1079",
+  "status": 200,
+  "attachments": 1,
+  "images": [
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/01-progress-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Compacting context label while compaction runs"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/02-progress-complete-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Reply completes and compaction label clears"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/03-reload-success-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Verified reply persists after reload"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/05-failure-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Failure progress and stopped turn in en-US"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/06-reload-failure-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Localized failure still shown after reload"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/07-reload-failure-zh.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Localized zh-CN failure after reload"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/08-progress-zh.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "正在压缩上下文 label in zh-CN"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/09-progress-complete-zh.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "zh-CN compaction label clears after completion"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/00-before-failure-progress.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Base shows replying/thinking during compaction instead of compaction label"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/00-before-failure-alert.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Base failure alert before reload"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c1125064/00-before-reload-failure.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Base loses inline failure after reload"
+    }
+  ],
+  "info": {
+    "src": "https://private-user-images.githubusercontent.com/60600082/749387771-aa08830c-36b1-4fe4-a14d-7879d35694cc.mp4",
+    "readyState": 4,
+    "duration": 38.96,
+    "currentTimeBefore": 0,
+    "currentTimeAfter": 0.521243,
+    "paused": false,
+    "ended": false,
+    "networkState": 1,
+    "error": null
+  }
+}
