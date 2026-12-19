@@ -1,7 +1,7 @@
 Candidate: 482dbe296e5ca1fc2c45a0132978b7ff8442005d
 Base/origin main/merge-base: 9a4e0f1531f16b1489642967b09b972a20d03226
 Tree/clean merge-tree: 88e254561ad254b6a46f479901bd1b63e26f8120
-Fixture: http://127.0.0.1:8037 (isolated creation fixture root /tmp/opendirector-creation-pr561-f13-482d)
+Fixture: http://127.0.0.1:8037 (fresh isolated creation fixture root /tmp/opendirector-creation-pr561-f13-482d-r2)
 Vite: http://127.0.0.1:5188 (follow-up worktree serving exact head 482dbe296e5ca1fc2c45a0132978b7ff8442005d)
 Capture command: BROWSER_PATH=/usr/bin/google-chrome CREATION_WEB_URL=http://127.0.0.1:5188 node /tmp/pr561_capture_f13_482dbe29.mjs
 Capture script: pr561-capture-f13.mjs in this evidence prefix

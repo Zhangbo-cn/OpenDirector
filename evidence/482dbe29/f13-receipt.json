@@ -4,33 +4,33 @@
   "base": "9a4e0f1531f16b1489642967b09b972a20d03226",
   "originMain": "9a4e0f1531f16b1489642967b09b972a20d03226",
   "mergeTree": "88e254561ad254b6a46f479901bd1b63e26f8120",
-  "recordedAt": "2026-12-19T16:07:24.083Z",
+  "recordedAt": "2026-12-19T16:17:06.507Z",
   "baseUrl": "http://127.0.0.1:5188",
   "discovery": "route mocks on /api/model-configs/discover and discover-many with synthetic model IDs; fixture stores no provider credentials",
   "checks": {
-    "parentUrl": "http://127.0.0.1:12345/f13-parent/42df9315",
-    "parentModel": "f13-parent-chat-42df9315",
-    "modalUrl": "http://127.0.0.1:12346/f13-modal/42df9315",
-    "modalModel": "f13-modal-chat-42df9315",
-    "rejectedVideoModel": "f13-invalid-video-42df9315",
+    "parentUrl": "http://127.0.0.1:12345/f13-parent/af06239f",
+    "parentModel": "f13-parent-chat-af06239f",
+    "modalUrl": "http://127.0.0.1:12346/f13-modal/af06239f",
+    "modalModel": "f13-modal-chat-af06239f",
+    "rejectedVideoModel": "f13-invalid-video-af06239f",
     "retriedVideoModel": "MiniMax-H3",
     "partialSavedRows": [
       {
         "kind": "agent",
-        "modelId": "f13-modal-chat-42df9315",
-        "providerId": "9b55e74d-1a6d-4a09-9972-df5c518a67b8"
+        "modelId": "f13-modal-chat-af06239f",
+        "providerId": "3b73500a-ba0e-4cf5-a6f8-3110d5c7da4f"
       }
     ],
     "reopened": {
-      "url": "http://127.0.0.1:12346/f13-modal/42df9315",
+      "url": "http://127.0.0.1:12346/f13-modal/af06239f",
       "proxyMode": "system",
       "autoCheck": false,
       "parentModelShown": 0,
       "modalModelChecked": true
     },
     "retryBody": {
-      "url": "http://127.0.0.1:12346/f13-modal/42df9315",
-      "providerId": "9b55e74d-1a6d-4a09-9972-df5c518a67b8",
+      "url": "http://127.0.0.1:12346/f13-modal/af06239f",
+      "providerId": "3b73500a-ba0e-4cf5-a6f8-3110d5c7da4f",
       "entries": [
         {
           "kind": "video",
@@ -43,18 +43,18 @@
     },
     "finalRows": [
       {
-        "providerId": "9b55e74d-1a6d-4a09-9972-df5c518a67b8",
+        "providerId": "3b73500a-ba0e-4cf5-a6f8-3110d5c7da4f",
         "kind": "agent",
-        "modelId": "f13-modal-chat-42df9315"
+        "modelId": "f13-modal-chat-af06239f"
       },
       {
-        "providerId": "9b55e74d-1a6d-4a09-9972-df5c518a67b8",
+        "providerId": "3b73500a-ba0e-4cf5-a6f8-3110d5c7da4f",
         "kind": "video",
         "modelId": "MiniMax-H3"
       }
     ]
   },
-  "providerId": "9b55e74d-1a6d-4a09-9972-df5c518a67b8",
+  "providerId": "3b73500a-ba0e-4cf5-a6f8-3110d5c7da4f",
   "errors": [],
   "video": "/tmp/pr561-evidence/482dbe29/f13-482dbe29.webm"
 }

@@ -211,7 +211,12 @@ try {
   assert.equal(retryBody.entries.some((entry) => entry.modelIds.includes(parentModel)), false);
   await reopened.waitFor({ state: "hidden" });
   await pause(1200);
-  await page.screenshot({ path: `${output}/f13-07-retry-saved.png` });
+  await page.screenshot({ path: `${output}/f13-07-retry-chat-saved.png` });
+  await dialog.getByRole("button", { name: "Video", exact: true }).click();
+  await dialog.getByRole("article").filter({ hasText: modalUrl })
+    .getByText(retriedVideoModel, { exact: true }).first().waitFor();
+  await pause(1000);
+  await page.screenshot({ path: `${output}/f13-08-retry-video-saved.png` });
   const afterRows = (await (await fetch(`${base}/api/model-configs`, { headers })).json())
     .filter((item) => !beforeIds.has(item.id) && item.url === modalUrl);
   createdIds.push(...afterRows.map((item) => item.id));
