@@ -1,0 +1,21 @@
+PR: https://github.com/ThinkFlowLab/OpenDirector/pull/1104
+Evidence prefix: evidence/482dbe29
+Attachment IDs: b3e24f83, e3573f92
+Images: 14
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/zh-CN-wizard-current.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/zh-CN-wizard-footer.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/en-US-wizard-current.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/zh-CN-wizard-harness.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/zh-CN-wizard-mode-selected.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/zh-CN-wizard-reloaded-models.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/f13-01-parent-address-model.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/f13-02-modal-address-selection.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/f13-03-modal-partial-receipt.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/f13-04-parent-non-identity-edits.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/f13-05-modal-reopened-retained.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/f13-06-modal-fixed-selection.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/f13-07-retry-chat-saved.png
+image complete=True 1440x1000 https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/482dbe29/f13-08-retry-video-saved.png
+video src=https://private-user-images.githubusercontent.com/60600082/749568694-b3e24f83-5120-4635-bdb3-9a7a0022d39d.mp4?<query redacted> controls=True duration=17.6 readyState=4 error=None played.currentTime=1.184244 played.paused=False played.readyState=3 played.duration=17.6 played.controls=True played.error=None
+video src=https://private-user-images.githubusercontent.com/60600082/749584991-e3573f92-a488-4e87-a784-6acf81b5e6ec.mp4?<query redacted> controls=True duration=16.72 readyState=4 error=None played.currentTime=1.18388 played.paused=False played.readyState=3 played.duration=16.72 played.controls=True played.error=None
+Query strings (including signed JWTs) redacted; rendered media loaded via the PR page session.
