@@ -1,0 +1,23 @@
+{
+  "candidate": "acd40474eeed56dc6406e401969904202ad4a626",
+  "tree": "9cb5691033cb3884c486ebbf3315d2d0ecd9b44c",
+  "base": "24078d91be9d79c3b1bdb26f9744488a8c1d7417",
+  "recordedAt": "2026-12-19T08:11:12.890Z",
+  "baseUrl": "http://127.0.0.1:5184",
+  "projectId": "0109d14a-7067-46da-b1a8-27be68b58be8",
+  "modelConfigId": "6b49acae-3e34-4361-9675-e23a9c107dd7",
+  "modelId": "evidence-tts-0109d14a",
+  "jobId": "09940a2f-2df8-5506-92ed-12319b1580f0",
+  "resultAssetId": "4f0d3588-317e-55ab-a9f1-e117166ba23c",
+  "audioFile": "/tmp/pr561-evidence/acd40474/tts-fixture-output.wav",
+  "audioBytes": 4878,
+  "contentType": "audio/wav",
+  "audioInfo": {
+    "currentTime": 0.3,
+    "duration": 0.3,
+    "error": null,
+    "src": "blob:http://127.0.0.1:5184/efb5fa22-831c-48fc-b703-0bfab55d2304"
+  },
+  "errors": [],
+  "video": "/tmp/pr561-evidence/acd40474/tts-playback-acd40474.webm"
+}
