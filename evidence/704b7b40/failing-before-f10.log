@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: reusing a saved connection hides the multi-modal step
+
+1 !== 0
+
+    at file:///home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/tests/browser/.tmp_pr561_f10.mjs:708:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
