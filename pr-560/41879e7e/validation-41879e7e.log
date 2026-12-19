@@ -1,0 +1,36 @@
+PR #560 local validation at head 41879e7ef4cc573e49dc4642b988c4bd645949d9
+base 24078d91be9d79c3b1bdb26f9744488a8c1d7417
+tree 7b353e51da9af9707a262d590c04ca9d9f0a5b3c
+
+Browser (isolated creation fixture at http://127.0.0.1:8021, Vite dev server at http://127.0.0.1:5181, BROWSER_PATH=/usr/bin/google-chrome):
+- node tests/browser/canvas/first_run.mjs (ran at exact head 41879e7e before the focused failing-before run)
+  Browser first-run workspace selection, model setup, cancellation and retry passed
+- node tests/browser/canvas/first_run_added_models.mjs (ran at exact head 41879e7e)
+  First-run multi-model guidance and edit path passed
+- node tests/browser/canvas/first_run_harness_without_model.mjs (ran at exact head 41879e7e)
+  passed (exit 0, no stdout)
+
+Static checks:
+- npm run check:i18n
+  i18n: 4910 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
+- npm run check:browser-manifest
+  Browser manifest OK: 134 entries, gate=49 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11
+- npm run check:browser-locale
+  browser locale: 126 page(s), 0 problem(s), 135 script(s)
+
+Frontend:
+- npm run build
+  tsc clean; vite build completed in 8.51s
+- npm test
+  tests 1358; pass 1357; fail 1; cancelled 0; skipped 0
+  The single failure is tests/web/ci/browserHost.test.ts:106, expecting the sanitized PATH node lookup to be null while this environment resolves /usr/bin/node. The file is untouched by this PR and the failure was also present before the rebase.
+
+Focused failing-before for the kept-harness label assertion:
+- With the new browser assertion at tests/browser/canvas/first_run.mjs:259 present and only apps/web/src/features/canvas/WelcomeScreen.tsx reverted to the pre-fix expression, first_run.mjs fails waiting for "Selected assistant: Codex" after the kept-harness language save (log: failing-before-label-41879e7e.log). Restoring the one-line fix makes the same test pass.
+- The candidate browser test files were also run against the exact predecessor base 24078d91 with a separate isolated fixture and Vite server; both fail before the changed setup flows are available (base-first-run-24078d91.log, base-added-24078d91.log).
+
+Not run locally on this head:
+- Full Python pytest suite (the PR has no Python changes; the same base was covered by the PR #561 rebase run with 6106 passed, 140 skipped, 5 unrelated uv-metadata environment failures).
+- Other browser lanes and production preview (Release checks cover those).
+
+Evidence screenshots, the mp4 recording, and receipt were captured on this exact head with the isolated fixture and Vite dev server using model-double routes for /api/model-configs discover and catalog reads. The recording is embedded in the PR body as an inline GitHub user-attachment.
