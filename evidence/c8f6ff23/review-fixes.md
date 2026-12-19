@@ -62,4 +62,4 @@ The web hook now routes compaction progress through `nextCompactingNow` in `apps
 - `npm run build`: exit 0.
 - `assistant_activity.mjs` browser lane: exit 0; browser locale check: 125 pages, 0 problems; browser manifest: OK.
 - Failing-before on `c1125064` with the follow-up tests: Python **9 failed, 46 passed**; web **4 failed, 2 passed**.
-- Browser evidence recaptured on `c8f6ff23` with scripted fixture (no real model): `receipt.json`, screenshots 01–09, `compaction-workflow.mp4` (H.264, 1440x1000, 37.52s), plus base comparison 00-* from `717edb35` and `before-receipt.json`.
+- Browser evidence recaptured on `c8f6ff23` with scripted fixture (no real model): `receipt.json`, screenshots 01–09, `compaction-workflow.mp4` (H.264, 1440x1000, 37.52s), `compaction-workflow.webm`, `compaction-workflow.gif` inline preview, plus base comparison 00-* from `717edb35` and `before-receipt.json`.
