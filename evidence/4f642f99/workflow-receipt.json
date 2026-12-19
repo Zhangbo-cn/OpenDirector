@@ -1,0 +1,150 @@
+{
+  "candidate": "4f642f999089603bb8979acbe5567af1d475f4a8",
+  "base": "24078d91be9d79c3b1bdb26f9744488a8c1d7417",
+  "recordedAt": "2026-12-19T04:18:08.338Z",
+  "baseUrl": "http://127.0.0.1:5183",
+  "projectId": "07201dd4-95ad-44cd-b1b6-71f178772aad",
+  "checks": {
+    "perModelOptions": {
+      "savedModelId": "evidence-chat-options-07201dd4",
+      "savedConfigId": "f829ad6d-7bd3-4ae5-9275-b3a719577b67",
+      "inputModalities": [
+        "text"
+      ],
+      "payload": [
+        {
+          "kind": "agent",
+          "modelId": "evidence-chat-options-07201dd4",
+          "inputModalities": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "protocolPreservation": {
+      "preset": "bigmodel_video",
+      "afterAddressToMinimaxV2": "minimax_video_v2",
+      "unmatchedAddressDefault": "comfyui",
+      "afterManualSelectionAndAddressEdit": "higgsfield_open"
+    },
+    "refreshSelection": {
+      "discoveryCalls": 4,
+      "droppedAutoSelected": "MiniMax-H3-Image",
+      "droppedStillListedUnverified": true,
+      "retainedExplicit": "MiniMax-H3-Image-Highspeed",
+      "newDiscoveredSelected": "evidence-image-07201dd4"
+    },
+    "requestFailure": {
+      "partialPassBodies": [
+        {
+          "url": "https://api.minimax.cn/v1",
+          "apiKey": "",
+          "connectionType": "api",
+          "authMode": "none",
+          "proxyMode": "system",
+          "capabilityAutoCheck": false,
+          "entries": [
+            {
+              "kind": "image",
+              "protocol": "openai",
+              "modelIds": [
+                "evidence-image-07201dd4"
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://api.minimax.cn/v2",
+          "apiKey": "",
+          "connectionType": "api",
+          "authMode": "none",
+          "proxyMode": "system",
+          "capabilityAutoCheck": false,
+          "entries": [
+            {
+              "kind": "video",
+              "protocol": "minimax_video_v2",
+              "modelIds": [
+                "MiniMax-H3"
+              ]
+            }
+          ]
+        }
+      ],
+      "restoredAfterReopen": true,
+      "restoredConnectionControls": {
+        "connectionType": "api",
+        "url": "https://api.minimax.cn/v1",
+        "authMode": "none",
+        "proxyMode": "system",
+        "capabilityAutoCheck": false
+      },
+      "failedRetryBody": {
+        "url": "https://api.minimax.cn/v2",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "system",
+        "capabilityAutoCheck": false,
+        "entries": [
+          {
+            "kind": "video",
+            "protocol": "minimax_video_v2",
+            "modelIds": [
+              "MiniMax-H3"
+            ]
+          }
+        ]
+      },
+      "recoveredRetryBody": {
+        "url": "https://api.minimax.cn/v1",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "system",
+        "capabilityAutoCheck": false,
+        "providerId": "1c0e2fdc-51ae-4c26-85e0-e7e8dca2cb3f",
+        "entries": [
+          {
+            "kind": "video",
+            "protocol": "comfyui",
+            "modelIds": [
+              "MiniMax-H3"
+            ]
+          }
+        ]
+      },
+      "recoveredRows": [
+        {
+          "id": "59638a00-320a-4147-985a-818a2d9b2a70",
+          "kind": "image",
+          "modelId": "evidence-image-07201dd4",
+          "url": "https://api.minimax.cn/v1",
+          "providerId": "1c0e2fdc-51ae-4c26-85e0-e7e8dca2cb3f",
+          "connectionType": "api",
+          "authMode": "none",
+          "proxyMode": "system",
+          "capabilityAutoCheck": false
+        },
+        {
+          "id": "4a4cd36f-ef30-40e3-8f94-e441c3250d06",
+          "kind": "video",
+          "modelId": "MiniMax-H3",
+          "url": "https://api.minimax.cn/v1",
+          "providerId": "1c0e2fdc-51ae-4c26-85e0-e7e8dca2cb3f",
+          "connectionType": "api",
+          "authMode": "none",
+          "proxyMode": "system",
+          "capabilityAutoCheck": false
+        }
+      ]
+    },
+    "reloadPersistence": {
+      "connectionServiceVisibleInVideoTab": true,
+      "connectionServiceVisibleInImageTab": true,
+      "optionModelVisibleInChatTab": true
+    }
+  },
+  "errors": [],
+  "video": "/tmp/pr561-evidence/4f642f99/workflow-4f642f99.webm"
+}
