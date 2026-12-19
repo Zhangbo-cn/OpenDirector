@@ -1,0 +1,5 @@
+
+> opendirector@0.1.8 check:i18n
+> node scripts/check-i18n.mjs
+
+i18n: 4935 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
