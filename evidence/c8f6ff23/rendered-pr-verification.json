@@ -121,7 +121,7 @@
       "type": "mp4",
       "readyState": 4,
       "duration": 37.52,
-      "currentTime": 0.589652,
+      "currentTime": 0.591007,
       "paused": false,
       "controls": true,
       "error": null
@@ -130,7 +130,7 @@
       "type": "webm",
       "readyState": 4,
       "duration": 37.52,
-      "currentTime": 0.576693,
+      "currentTime": 0.585993,
       "paused": false,
       "controls": true,
       "error": null
@@ -154,14 +154,16 @@
     "compaction-workflow.mp4",
     "compaction-workflow.webm"
   ],
-  "checkedAt": "2026-12-19T13:01:50.335288+00:00",
+  "checkedAt": "2026-12-19T13:03:28.031440+00:00",
+  "renderedAfterFinalBodyEdit": true,
   "browserContext": "fresh logged-out Playwright context, 1440x1000",
   "evidenceBranch": {
     "repo": "Zhangbo-cn/OpenDirector",
     "branch": "assets/pr-709-evidence",
     "pathPrefix": "evidence/c8f6ff23",
-    "remoteFileCount": 33,
-    "localFileCount": 33,
+    "candidateFileCount": 33,
+    "remoteFileCount": 35,
+    "localFileCount": 35,
     "missingLocal": [],
     "missingRemote": [],
     "mismatchedGitBlobShas": []
@@ -173,5 +175,5 @@
     "visibleSizeLabel": "723 KB",
     "bodyExcerpt": "File metadata and controls ... 723 KB ... Raw ... View raw"
   },
-  "remoteRawNote": "Direct raw.githubusercontent.com downloads timed out from this runner during this verification; the rendered page's inline images/GIF and the MP4/WebM playback test were served byte-identical local copies of the candidate evidence (the route fulfilled the exact raw PR URLs), and the remote evidence branch tree confirmed all 33 git blob SHAs and sizes match those local files. The GitHub file page returned HTTP 200 logged out, and the independent reviewer previously observed HTTP 200 for all 32 raw evidence links before the runner network slowed."
+  "remoteRawNote": "Direct raw.githubusercontent.com downloads timed out from this runner during this verification; the rendered page's inline images/GIF and the MP4/WebM playback test were served byte-identical local copies of the candidate evidence (the route fulfilled the exact raw PR URLs), and the remote evidence branch tree confirmed all 33 candidate git blob SHAs and sizes match those local files. The GitHub file page returned HTTP 200 logged out, and the independent reviewer previously observed HTTP 200 for all 32 raw evidence links before the runner network slowed."
 }
