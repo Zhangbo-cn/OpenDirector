@@ -1,0 +1,41 @@
+PR #709 candidate validation record
+
+Head: c11250642616197a0330cb3d9d505ea65c3133d6
+Tree: 9f0ee744dcbd1f469ae5580f5b50bce311c910d6
+Base/origin/main at validation: 717edb351dd412aeec150c73b62940a0c76b48b3
+Date: 2026-12-19 (UTC+8)
+
+Fixtures/model doubles:
+- Python tests use the fake Pi runtime script and the real bundled/installed Pi CLI with an httpx.MockTransport model gateway; no real provider was called.
+- Browser evidence uses tests/browser/creation_server.py --assistant-fixture (temporary copy adding scripted compaction progress and repeated-failure events) and a route-mocked /assistant/runtimes ready response; no real model was called.
+
+Commands and results on the final candidate tree:
+- PYTHONPATH=<worktree>/packages/core/src:<worktree>/apps/api/src /home/ubuntu/projects/OpenDirector/.venv/bin/python -m pytest tests/python/agent/test_pi_runtime.py tests/python/agent/test_pi_compaction.py tests/python/agent/test_bundled_pi.py tests/python/providers/test_model_gateway.py -q
+  57 passed in 12.66s (exit 0)
+- node --test tests/web/agent/assistantActivity.test.ts tests/web/agent/assistantFailure.test.ts tests/web/agent/piCompaction.test.ts
+  28 passed, 0 failed (exit 0)
+- npm test
+  1368 tests: 1367 passed, 1 failed: tests/web/ci/browserHost.test.ts:106 expected PATH node null, environment has /usr/bin/node (unrelated pre-existing environment failure)
+- CREATION_WEB_URL=http://127.0.0.1:5198 BROWSER_PATH=/usr/bin/google-chrome node tests/browser/agent/assistant_activity.mjs
+  exit 0, passed true (includes Compacting context.../正在压缩上下文... labels and stored pi_compaction_failed partial-reply rendering in zh-CN/en-US)
+- node scripts/check-i18n.mjs
+  i18n: 4914 keys, 0 problem(s), 169 Chinese source lines (baseline 170) (exit 0)
+- node scripts/check-browser-locale.mjs
+  browser locale: 125 page(s), 0 problem(s), 134 script(s) (exit 0)
+- node scripts/check-browser-manifest.mjs
+  Browser manifest OK: 133 entries, gate=48 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11 (exit 0)
+- npm run build
+  check:brands + tsc --noEmit + vite build passed, built in 10.99s (exit 0)
+- Failing-before Python (candidate tests against extracted base 717edb35):
+  11 failed, 46 passed (exit 1); includes missing -e extension, missing compaction progress/circuit breaker, Pi compaction prompt/cap, and missing COMPACTION_MAX_TOKENS/gateway cap
+- Failing-before web unit (candidate tests against extracted base 717edb35):
+  3 failed, 21 passed (exit 1): compaction progress returns 正在思考… instead of 正在压缩上下文…; failure code is not translated; pi_compaction.js missing
+- Failing-before browser (candidate tests/browser/agent/assistant_activity.mjs against extracted base 717edb35 frontend + Vite 5197):
+  exit 1, timeout waiting for Compacting context… (base renders Thinking…/no compaction label)
+- UI evidence capture on exact head c1125064 against fixture API + viewport 1440x1000:
+  receipt.json assertions all true; pageErrors []; video compaction-workflow.mp4 (H.264 1440x1000, 38.96s, ffmpeg decode clean) and raw compaction-workflow.webm
+- Base frontend comparison on 717edb35 against same scripted fixture:
+  compactingLabelDuringProgress=0, compactingLabelDuringFailure=0, inlineFailureAfterReload=0, alertAfterReload=0; before-receipt.json and 00-before-*.png
+- Full Python agent + gateway suites on the final candidate tree:
+  PYTHONPATH=<worktree>/packages/core/src:<worktree>/apps/api/src /home/ubuntu/projects/OpenDirector/.venv/bin/python -m pytest tests/python/agent tests/python/providers/test_model_gateway.py -q
+  1496 passed, 111 skipped in 634.94s (exit 0)
