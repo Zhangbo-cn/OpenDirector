@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the partial receipt reopens with the address that saved it
++ actual - expected
+
++ 'http://127.0.0.1:12345/modal-identity/94d04596'
+- 'http://127.0.0.1:12346/modal-identity-edited/94d04596'
+
+    at file:///home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561/tests/browser/model_connection.mjs:642:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'http://127.0.0.1:12345/modal-identity/94d04596',
+  expected: 'http://127.0.0.1:12346/modal-identity-edited/94d04596',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
