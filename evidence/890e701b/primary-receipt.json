@@ -1,0 +1,33 @@
+{
+  "candidate": "890e701bebc912675d890100ce5de8a972ca9bb0",
+  "tree": "d186f0fe6a2fa107865d19eba98217ae9151749f",
+  "base": "9a4e0f1531f16b1489642967b09b972a20d03226",
+  "originMain": "9a4e0f1531f16b1489642967b09b972a20d03226",
+  "mergeTree": "d186f0fe6a2fa107865d19eba98217ae9151749f",
+  "recordedAt": "2026-12-19T14:31:41.661Z",
+  "baseUrl": "http://127.0.0.1:5185",
+  "discovery": "route mock on /api/model-configs/discover with synthetic IDs; fixture stores no provider credentials",
+  "checks": {
+    "english": {
+      "current": "wizard-en-02",
+      "footer": "Will enable 2 models; continue with wizard-en-02",
+      "radioCount": 2
+    },
+    "zh": {
+      "selectedModel": "qwen-model-12",
+      "savedCount": 30,
+      "radioCount": 30,
+      "listWindow": {
+        "overflowY": "auto",
+        "maxHeight": "340px",
+        "clientHeight": 338,
+        "scrollHeight": 1289
+      },
+      "footerText": "将启用 30 个模型，保存后使用 qwen-model-12 继续",
+      "harnessHeading": "选择已有 Harness",
+      "assistantSelected": true
+    }
+  },
+  "errors": [],
+  "video": "/tmp/pr561-evidence/890e701b/primary-890e701b.webm"
+}

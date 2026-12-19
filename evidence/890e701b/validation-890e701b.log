@@ -1,0 +1,38 @@
+Exact-head local validation record
+Candidate: 890e701bebc912675d890100ce5de8a972ca9bb0
+Tree: d186f0fe6a2fa107865d19eba98217ae9151749f
+Base / origin/main / merge-base: 9a4e0f1531f16b1489642967b09b972a20d03226
+Clean merge-tree(origin/main, HEAD): d186f0fe6a2fa107865d19eba98217ae9151749f
+Commits over base: 2 (1d2b8a411, 890e701be)
+Net three-dot diff: 10 files, +261/-18; no Python files changed.
+Environment: worktree /home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561-followup; isolated fixture API http://127.0.0.1:8034 (fresh root /tmp/opendirector-creation-pr561-primary-890e); Vite http://127.0.0.1:5185; BROWSER_PATH=/usr/bin/google-chrome.
+
+Commands and observed exit codes (pr561-890e701b-commands.txt):
+  1. npm run check:i18n -> exit 0
+     4944 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
+  2. npm run check:browser-manifest -> exit 0
+     Browser manifest OK: 134 entries, gate=49 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11
+  3. npm run check:browser-locale -> exit 0
+     browser locale: 130 page(s), 0 problem(s), 135 script(s)
+  4. npx tsc --noEmit -> exit 0 (empty log)
+  5. npm run build -> exit 0
+     vite built in 10.20s
+  6. npm test -> exit 1
+     1376 tests, 1375 pass, 1 fail (known pre-existing environment assertion tests/web/ci/browserHost.test.ts:129 expects /usr/bin/node to be null; file untouched by this branch; same failure observed on prior candidates on this machine)
+  7. node tests/browser/providers/model_select_all.mjs -> exit 0
+     {"wizardWindow":{"overflowY":"auto","maxHeight":"340px","clientHeight":338,"scrollHeight":1719}}
+     {"passed":true,...} 15 checks including "the wizard lets the user pick one current model and saving lands directly on harness setup" and "the first-run wizard current-model controls are localized in both languages"
+  8. node tests/browser/providers/provider_settings.mjs -> exit 0
+     {"passed":true,...} 8 checks
+  9. node tests/browser/canvas/first_run.mjs -> exit 0
+     Browser first-run workspace selection, model setup, cancellation and retry passed
+ 10. node tests/browser/canvas/first_run_harness_without_model.mjs -> exit 0 (no output)
+ 11. node tests/browser/canvas/welcome_draft_preview.mjs -> exit 0
+     en-US and zh-CN preview draft, takeover, PUT 200, Step 2 and persisted selection passed
+ 12. node tests/browser/model_connection.mjs -> exit 0
+     Multimodal connection saved two modalities, then retried only the rejected one
+     Includes F13 regression: parent address A selected model -> modal address B pending/rejected save -> Back -> parent proxy/auto-check/fetch non-identity edits -> reopen modal keeps B URL and B kinds/models only (no A model), retry body uses B URL/B model, persisted row under B.
+ 13. PYTHONPATH=packages/core/src:apps/api/src .venv/bin/python -m pytest tests/python/providers/test_model_configs.py tests/python/providers/test_model_catalog.py -q -> exit 0
+     100 passed in 65.83s (server-side model connection/catalog tests; branch changes only frontend TS/CSS/i18n and browser JS/tests, so full Python suite not rerun)
+
+Failing-before record for F13: not re-recorded on this candidate; the committed regression in tests/browser/model_connection.mjs exercises the stale parent-model leak path and passes on the fix. Earlier PR #561 candidates did not have this new regression block.
