@@ -1,0 +1,380 @@
+{
+  "candidate": "cdcb97cbabee04554a999603c48ae5dc9b6789a7",
+  "tree": "91ee7594c58ff7cfb848fc3fdb315adf52bd4093",
+  "base": "24078d91be9d79c3b1bdb26f9744488a8c1d7417",
+  "originMain": "75ecdc93c6426cd2d25e26f91fc5c07280f7c38d",
+  "mergeTree": "64abad12b00bbfa296a43b31e037dc9142733aee",
+  "recordedAt": "2026-12-19T08:35:34.805Z",
+  "baseUrl": "http://127.0.0.1:5184",
+  "projectId": "09274e1d-b14d-427a-bdfa-d19628e638dc",
+  "checks": {
+    "perModelOptions": {
+      "savedModelId": "evidence-chat-options-09274e1d",
+      "savedConfigId": "87c5118f-0b5a-46a8-974c-1e519682d75d",
+      "inputModalities": [
+        "text"
+      ],
+      "payload": [
+        {
+          "kind": "agent",
+          "modelId": "evidence-chat-options-09274e1d",
+          "inputModalities": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "protocolPreservation": {
+      "preset": "bigmodel_video",
+      "afterAddressToMinimaxV2": "minimax_video_v2",
+      "unmatchedAddressDefault": "comfyui",
+      "afterManualSelectionAndAddressEdit": "higgsfield_open"
+    },
+    "refreshSelection": {
+      "discoveryCalls": 4,
+      "droppedAutoSelected": "MiniMax-H3-Image",
+      "droppedStillListedUnverified": true,
+      "retainedExplicit": "MiniMax-H3-Image-Highspeed",
+      "newDiscoveredSelected": "evidence-image-09274e1d"
+    },
+    "requestFailure": {
+      "partialPassBodies": [
+        {
+          "url": "https://api.minimax.cn/v1",
+          "apiKey": "",
+          "connectionType": "api",
+          "authMode": "none",
+          "proxyMode": "system",
+          "capabilityAutoCheck": false,
+          "entries": [
+            {
+              "kind": "image",
+              "protocol": "openai",
+              "modelIds": [
+                "evidence-image-09274e1d"
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://api.minimax.cn/v2",
+          "apiKey": "",
+          "connectionType": "api",
+          "authMode": "none",
+          "proxyMode": "system",
+          "capabilityAutoCheck": false,
+          "entries": [
+            {
+              "kind": "video",
+              "protocol": "minimax_video_v2",
+              "modelIds": [
+                "MiniMax-H3"
+              ]
+            }
+          ]
+        }
+      ],
+      "restoredAfterReopen": true,
+      "restoredConnectionControls": {
+        "connectionType": "api",
+        "url": "https://api.minimax.cn/v1",
+        "authMode": "none",
+        "proxyMode": "system",
+        "capabilityAutoCheck": false
+      },
+      "failedRetryBody": {
+        "url": "https://api.minimax.cn/v2",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "system",
+        "capabilityAutoCheck": false,
+        "entries": [
+          {
+            "kind": "video",
+            "protocol": "minimax_video_v2",
+            "modelIds": [
+              "MiniMax-H3"
+            ]
+          }
+        ]
+      },
+      "recoveredRetryBody": {
+        "url": "https://api.minimax.cn/v1",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "system",
+        "capabilityAutoCheck": false,
+        "providerId": "141ad87b-5882-488e-a3bc-4d0ed2e2fbb7",
+        "entries": [
+          {
+            "kind": "video",
+            "protocol": "comfyui",
+            "modelIds": [
+              "MiniMax-H3"
+            ]
+          }
+        ]
+      },
+      "recoveredRows": [
+        {
+          "id": "e32f2504-b53f-4354-be04-d045e599b79c",
+          "kind": "image",
+          "modelId": "evidence-image-09274e1d",
+          "url": "https://api.minimax.cn/v1",
+          "providerId": "141ad87b-5882-488e-a3bc-4d0ed2e2fbb7",
+          "connectionType": "api",
+          "authMode": "none",
+          "proxyMode": "system",
+          "capabilityAutoCheck": false
+        },
+        {
+          "id": "e6f08bb2-522a-4632-9dbc-f8d696e8b2de",
+          "kind": "video",
+          "modelId": "MiniMax-H3",
+          "url": "https://api.minimax.cn/v1",
+          "providerId": "141ad87b-5882-488e-a3bc-4d0ed2e2fbb7",
+          "connectionType": "api",
+          "authMode": "none",
+          "proxyMode": "system",
+          "capabilityAutoCheck": false
+        }
+      ]
+    },
+    "parentEditAfterBack": {
+      "beforeUrl": "http://127.0.0.1:12345/edit/09274e1d",
+      "editedUrl": "http://127.0.0.1:12345/edit-changed/09274e1d",
+      "editedAuthMode": "none",
+      "editedProxyMode": "direct",
+      "editedCapabilityAutoCheck": true,
+      "reopenedConnectionType": "api",
+      "reopenedChatEnabled": true,
+      "reopenedImageEnabled": false,
+      "reopenedVideoEnabled": false,
+      "parentSelectedModel": "evidence-chat-options-09274e1d"
+    },
+    "sameAddressRetryMerge": {
+      "initialBody": {
+        "url": "https://api.minimax.cn/v1",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "direct",
+        "capabilityAutoCheck": true,
+        "entries": [
+          {
+            "kind": "agent",
+            "protocol": "openai",
+            "modelIds": [
+              "evidence-chat-a-09274e1d"
+            ],
+            "modelOptions": {
+              "evidence-chat-a-09274e1d": {
+                "inputModalities": [
+                  "text",
+                  "image"
+                ]
+              }
+            }
+          },
+          {
+            "kind": "video",
+            "protocol": "bigmodel_video",
+            "modelIds": [
+              "cogvideox-unknown-09274e1d"
+            ]
+          },
+          {
+            "kind": "audio",
+            "protocol": "openai",
+            "modelIds": [
+              "speech-unknown-09274e1d"
+            ]
+          }
+        ]
+      },
+      "initialProviderId": "c1ccc1b1-202e-4076-9dd1-5b065b132e0c",
+      "retryBody": {
+        "url": "https://api.minimax.cn/v1",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "direct",
+        "capabilityAutoCheck": true,
+        "providerId": "c1ccc1b1-202e-4076-9dd1-5b065b132e0c",
+        "entries": [
+          {
+            "kind": "video",
+            "protocol": "comfyui",
+            "modelIds": [
+              "MiniMax-H3"
+            ]
+          }
+        ]
+      },
+      "retryReceiptSaved": [
+        "agent",
+        "video"
+      ],
+      "retryReceiptRejected": [
+        "audio"
+      ],
+      "finalBody": {
+        "url": "https://api.minimax.cn/v1",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "direct",
+        "capabilityAutoCheck": true,
+        "providerId": "c1ccc1b1-202e-4076-9dd1-5b065b132e0c",
+        "entries": [
+          {
+            "kind": "audio",
+            "protocol": "openai",
+            "modelIds": [
+              "speech-2.8-hd"
+            ]
+          }
+        ]
+      },
+      "finalRows": [
+        {
+          "id": "5e5a2fa6-f682-42f5-8c15-7544898842e1",
+          "kind": "agent",
+          "modelId": "evidence-chat-a-09274e1d",
+          "providerId": "c1ccc1b1-202e-4076-9dd1-5b065b132e0c"
+        },
+        {
+          "id": "c421f13d-5cb9-4ce8-9575-732ceeb2469c",
+          "kind": "video",
+          "modelId": "MiniMax-H3",
+          "providerId": "c1ccc1b1-202e-4076-9dd1-5b065b132e0c"
+        },
+        {
+          "id": "fb3ebf59-a5c5-4242-9ee8-8352b0cdf32b",
+          "kind": "audio",
+          "modelId": "speech-2.8-hd",
+          "providerId": "c1ccc1b1-202e-4076-9dd1-5b065b132e0c"
+        }
+      ]
+    },
+    "parentEditKeepsPartialReceipt": {
+      "providerId": "cb0a0cc5-6956-4894-9b64-28d1c490b231",
+      "editedProxyMode": "system",
+      "editedCapabilityAutoCheck": true,
+      "retryBody": {
+        "url": "http://127.0.0.1:12345/parent-retry/09274e1d",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "system",
+        "capabilityAutoCheck": true,
+        "providerId": "cb0a0cc5-6956-4894-9b64-28d1c490b231",
+        "entries": [
+          {
+            "kind": "video",
+            "protocol": "comfyui",
+            "modelIds": [
+              "MiniMax-H3"
+            ]
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "5aa49271-4246-4ddc-9665-7dd60c0ec43b",
+          "kind": "agent",
+          "modelId": "evidence-chat-a-09274e1d",
+          "providerId": "cb0a0cc5-6956-4894-9b64-28d1c490b231",
+          "proxyMode": "system",
+          "capabilityAutoCheck": true
+        },
+        {
+          "id": "b151e89e-3570-4612-87c8-88ca5712113d",
+          "kind": "video",
+          "modelId": "MiniMax-H3",
+          "providerId": "cb0a0cc5-6956-4894-9b64-28d1c490b231",
+          "proxyMode": "system",
+          "capabilityAutoCheck": true
+        }
+      ]
+    },
+    "modalIdentityRetainsOnParentEdit": {
+      "parentAddress": "http://127.0.0.1:12345/modal-identity/09274e1d",
+      "initialReceiptUrl": "http://127.0.0.1:12346/modal-identity-edited/09274e1d",
+      "providerId": "f9be91b2-f409-4c91-9f6e-ab81aea31206",
+      "editedProxyMode": "system",
+      "editedCapabilityAutoCheck": true,
+      "retryBody": {
+        "url": "http://127.0.0.1:12346/modal-identity-edited/09274e1d",
+        "apiKey": "",
+        "connectionType": "api",
+        "authMode": "none",
+        "proxyMode": "system",
+        "capabilityAutoCheck": true,
+        "providerId": "f9be91b2-f409-4c91-9f6e-ab81aea31206",
+        "entries": [
+          {
+            "kind": "video",
+            "protocol": "comfyui",
+            "modelIds": [
+              "MiniMax-H3"
+            ]
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "2f7930f1-fe8a-4180-a433-8d23b0fb48ed",
+          "kind": "agent",
+          "modelId": "evidence-chat-a-09274e1d",
+          "url": "http://127.0.0.1:12346/modal-identity-edited/09274e1d",
+          "providerId": "f9be91b2-f409-4c91-9f6e-ab81aea31206",
+          "proxyMode": "system",
+          "capabilityAutoCheck": true
+        },
+        {
+          "id": "2d66c28b-4090-4605-8da0-fbfa18704a09",
+          "kind": "video",
+          "modelId": "MiniMax-H3",
+          "url": "http://127.0.0.1:12346/modal-identity-edited/09274e1d",
+          "providerId": "f9be91b2-f409-4c91-9f6e-ab81aea31206",
+          "proxyMode": "system",
+          "capabilityAutoCheck": true
+        }
+      ],
+      "parentAddressRows": []
+    },
+    "modalIdentityEditClearsReceipt": {
+      "savedUrl": "http://127.0.0.1:12345/modal-clear/09274e1d",
+      "editedUrl": "http://127.0.0.1:12346/modal-clear-edited/09274e1d",
+      "savedRowIds": [
+        "4ded38ff-d488-4ddf-8651-c82e8ded1c4b"
+      ],
+      "savedReceiptVisibleAfterEdit": false,
+      "retryActionVisibleAfterEdit": false
+    },
+    "reuseSavedConnectionSingleKind": {
+      "hiddenConfigureOtherModalities": true,
+      "beforeIds": [
+        "87c5118f-0b5a-46a8-974c-1e519682d75d"
+      ],
+      "afterRows": [
+        {
+          "id": "87c5118f-0b5a-46a8-974c-1e519682d75d",
+          "kind": "agent",
+          "modelId": "evidence-chat-options-09274e1d",
+          "providerId": "cae12b05-1f36-4d6a-a1dd-8405b808ddca"
+        }
+      ]
+    },
+    "reloadPersistence": {
+      "connectionServiceVisibleInVideoTab": true,
+      "connectionServiceVisibleInImageTab": true,
+      "optionModelVisibleInChatTab": true
+    }
+  },
+  "errors": [],
+  "video": "/tmp/pr561-evidence/cdcb97cb/workflow-cdcb97cb.webm"
+}
