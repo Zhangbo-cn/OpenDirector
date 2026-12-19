@@ -3,5 +3,5 @@ exit: 0
 url: https://github.com/ThinkFlowLab/OpenDirector/pull/561
 body under verification: v16 (live PR body; PR head still cdcb97cb)
 images: 5 evidence/ce92f3e9 images complete=true with natural dimensions zh-CN-selected.png 1500x1000, zh-CN-capabilities.png 1202x526, zh-CN-wizard-selected.png 1440x1000, zh-CN-wizard-capabilities.png 638x527, en-US-selected.png 1500x1000
-video: inline attachment a351576a-9c0a-4250-bada-b776ee9de281 rendered 2 video element pair(s) resolving to the same MP4; first controls=true, readyState after play=4, duration=21.48, error=None, playback currentTime=1.18504, paused=false
+video: inline attachment a351576a-9c0a-4250-bada-b776ee9de281 rendered 2 video element pair(s) resolving to the same MP4; first controls=true, readyState after play=4, duration=21.48, error=None, playback currentTime=1.195463, paused=false
 signed URLs scrubbed from JSON evidence
