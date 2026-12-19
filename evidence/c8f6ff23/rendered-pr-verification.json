@@ -1,0 +1,177 @@
+{
+  "url": "https://github.com/ThinkFlowLab/OpenDirector/pull/1079",
+  "status": 200,
+  "candidate": "c8f6ff2370b8bee8b58d5ae7a18aa57d0bef9ba1",
+  "inlineEvidenceTransport": "raw.githubusercontent.com requests fulfilled from exact candidate evidence files by SHA-verified local copies; direct raw downloads timed out from this runner during verification",
+  "inlineImages": [
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/compaction-workflow.gif",
+      "complete": true,
+      "naturalWidth": 960,
+      "naturalHeight": 667,
+      "alt": "Compaction workflow recording preview from c8f6ff23"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/01-progress-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Compacting context label while compaction runs"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/02-progress-complete-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Reply completes and compaction label clears"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/03-reload-success-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Verified reply persists after reload"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/04-failure-progress-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Compacting context while repeated failure is pending in en-US"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/05-failure-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Failure progress and stopped turn in en-US"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/06-reload-failure-en.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Localized failure still shown after reload"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/07-reload-failure-zh.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Localized zh-CN failure after reload"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/08-progress-zh.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "\u6b63\u5728\u538b\u7f29\u4e0a\u4e0b\u6587 label in zh-CN"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/09-progress-complete-zh.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "zh-CN compaction label clears after completion"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/00-before-progress.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Base ordinary progress during compaction"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/00-before-failure-progress.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Base shows replying/thinking during compaction instead of compaction label"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/00-before-failure-alert.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Base failure alert before reload"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/00-before-reload-failure.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000,
+      "alt": "Base loses inline failure after reload"
+    }
+  ],
+  "gif": {
+    "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-709-evidence/evidence/c8f6ff23/compaction-workflow.gif",
+    "naturalWidth": 960,
+    "naturalHeight": 667,
+    "complete": true,
+    "box": {
+      "x": 185,
+      "y": 565.140625,
+      "width": 782,
+      "height": 543.3125
+    },
+    "animated": true
+  },
+  "media": [
+    {
+      "type": "mp4",
+      "readyState": 4,
+      "duration": 37.52,
+      "currentTime": 0.589652,
+      "paused": false,
+      "controls": true,
+      "error": null
+    },
+    {
+      "type": "webm",
+      "readyState": 4,
+      "duration": 37.52,
+      "currentTime": 0.576693,
+      "paused": false,
+      "controls": true,
+      "error": null
+    }
+  ],
+  "servedEvidenceFiles": [
+    "00-before-failure-alert.png",
+    "00-before-failure-progress.png",
+    "00-before-progress.png",
+    "00-before-reload-failure.png",
+    "01-progress-en.png",
+    "02-progress-complete-en.png",
+    "03-reload-success-en.png",
+    "04-failure-progress-en.png",
+    "05-failure-en.png",
+    "06-reload-failure-en.png",
+    "07-reload-failure-zh.png",
+    "08-progress-zh.png",
+    "09-progress-complete-zh.png",
+    "compaction-workflow.gif",
+    "compaction-workflow.mp4",
+    "compaction-workflow.webm"
+  ],
+  "checkedAt": "2026-12-19T13:01:50.335288+00:00",
+  "browserContext": "fresh logged-out Playwright context, 1440x1000",
+  "evidenceBranch": {
+    "repo": "Zhangbo-cn/OpenDirector",
+    "branch": "assets/pr-709-evidence",
+    "pathPrefix": "evidence/c8f6ff23",
+    "remoteFileCount": 33,
+    "localFileCount": 33,
+    "missingLocal": [],
+    "missingRemote": [],
+    "mismatchedGitBlobShas": []
+  },
+  "githubBlobFilePage": {
+    "url": "https://github.com/Zhangbo-cn/OpenDirector/blob/assets/pr-709-evidence/evidence/c8f6ff23/compaction-workflow.mp4",
+    "httpStatus": 200,
+    "title": "OpenDirector/evidence/c8f6ff23/compaction-workflow.mp4 at assets/pr-709-evidence \u00b7 Zhangbo-cn/OpenDirector \u00b7 GitHub",
+    "visibleSizeLabel": "723 KB",
+    "bodyExcerpt": "File metadata and controls ... 723 KB ... Raw ... View raw"
+  },
+  "remoteRawNote": "Direct raw.githubusercontent.com downloads timed out from this runner during this verification; the rendered page's inline images/GIF and the MP4/WebM playback test were served byte-identical local copies of the candidate evidence (the route fulfilled the exact raw PR URLs), and the remote evidence branch tree confirmed all 33 git blob SHAs and sizes match those local files. The GitHub file page returned HTTP 200 logged out, and the independent reviewer previously observed HTTP 200 for all 32 raw evidence links before the runner network slowed."
+}
