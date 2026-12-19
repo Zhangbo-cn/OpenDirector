@@ -1,0 +1,44 @@
+Exact-head local validation record
+Candidate: e70398a2632348104b8074581dbd3059f257875a
+Tree: e0c3539025a1856262df1cd7a715c06c081c1fcd
+Base / origin/main / merge-base: 9a4e0f1531f16b1489642967b09b972a20d03226
+Clean merge-tree(origin/main, HEAD): e0c3539025a1856262df1cd7a715c06c081c1fcd
+Commits over base: 3 (1d2b8a411, 890e701be, e70398a26)
+Net three-dot diff: 11 files, +266/-21; only docs/architecture/model-connection-multimodal.md differs from 890e701b (docs-only delta; runtime and tests byte-identical); no Python files changed.
+Environment: worktree /home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561-followup; isolated fixture API http://127.0.0.1:8034 (fresh root /tmp/opendirector-creation-pr561-primary-e703); Vite http://127.0.0.1:5185; BROWSER_PATH=/usr/bin/google-chrome; Node v24.22.1 (/home/ubuntu/.local/share/nodejs/node-v24.22.1-linux-x64/bin/node); Python 3.12.3 (/usr/bin/python3).
+
+Commands and observed exit codes (pr561-e70398a2-commands.txt):
+  1. npm run check:i18n -> exit 0
+     4944 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
+  2. npm run check:browser-manifest -> exit 0
+     Browser manifest OK: 134 entries, gate=49 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11
+  3. npm run check:browser-locale -> exit 0
+     browser locale: 130 page(s), 0 problem(s), 135 script(s)
+  4. npx tsc --noEmit -> exit 0 (empty log)
+  5. npm run build -> exit 0
+     vite built in 11.24s
+  6. npm test -> exit 1
+     1376 tests, 1375 pass, 1 fail: tests/web/ci/browserHost.test.ts:129 `installed server env removes source imports, ambient Node PATH and agent credentials` expects `null` but gets `/usr/bin/node`.
+     This test file is byte-identical to origin/main (both SHA256 622e06bf83c76cf292a7011c1bc56979502819aa804210b692d0169efa642f9a) and neither tests/web/ci/browserHost.test.ts nor tests/browser/host.mjs is changed by this branch. Cause: installedServerEnv sets PATH to dirname(resolved Python); Python resolves to /usr/bin/python3.12, where /usr/bin/node exists, so the probe finds it. Tracked as issue #1082; not fixed in this scope. All other 1375 web tests pass.
+  7. node tests/browser/providers/model_select_all.mjs -> exit 0
+     {"wizardWindow":{"overflowY":"auto","maxHeight":"340px","clientHeight":338,"scrollHeight":1719}}
+     {"passed":true,...} 15 checks including "the wizard lets the user pick one current model and saving lands directly on harness setup" and "the first-run wizard current-model controls are localized in both languages"
+  8. node tests/browser/providers/provider_settings.mjs -> exit 0
+     {"passed":true,...} 8 checks
+  9. node tests/browser/canvas/first_run.mjs -> exit 0
+     Browser first-run workspace selection, model setup, cancellation and retry passed
+ 10. node tests/browser/canvas/first_run_harness_without_model.mjs -> exit 0 (no output)
+ 11. node tests/browser/canvas/welcome_draft_preview.mjs -> exit 0
+     en-US and zh-CN preview draft, takeover, PUT 200, Step 2 and persisted selection passed
+ 12. node tests/browser/model_connection.mjs -> exit 0
+     Multimodal connection saved two modalities, then retried only the rejected one
+     Includes F13 regression: parent address A selected model -> modal address B pending (503) save -> Back -> parent proxy/auto-check/fetch non-identity edits -> reopen modal keeps B URL and B kinds/models only (no A model), retry body uses B URL/B model, persisted row under B.
+ 13. PYTHONPATH=packages/core/src:apps/api/src /home/ubuntu/projects/OpenDirector/.venv/bin/python -m pytest tests/python/providers/test_model_configs.py tests/python/providers/test_model_catalog.py -q -> exit 0
+     100 passed in 50.49s (server-side model connection/catalog tests; branch changes only frontend TS/CSS/i18n, browser JS/tests, and docs, so full Python suite not rerun)
+
+Failing-before record for F13 (failing-before-f13.log): with the committed regression unchanged, only ModelServiceForm.tsx restored to pre-fix commit 1d2b8a411 and Vite restarted on the same fixture, `node tests/browser/model_connection.mjs` exits 1 at tests/browser/model_connection.mjs:1111 with `AssertionError: models selected at the parent address are not shown under the retained modal address (1 !== 0)`. Restoring the fixed exact-head file (SHA256 ea2f32757cee31a86ccd6bf810c466ded6e8d6f92dfbfb809105e74fbdb93b1c) and restarting Vite makes the committed test pass as recorded above (exit 0).
+
+Primary rendered evidence (primary-receipt.json; screenshots; video primary-e70398a2.mp4 / .webm):
+  Candidate e70398a2632348104b8074581dbd3059f257875a against fixture http://127.0.0.1:8034 via Vite http://127.0.0.1:5185, recorded 2026-12-19T14:58:12.807Z. Discovery is intercepted by a Playwright route mock returning synthetic model ids; the save and assistant-selection calls hit the real isolated fixture and store no provider credentials. en-US: 2 selected models, radio count 2, current wizard-en-02, footer "Will enable 2 models; continue with wizard-en-02". zh-CN: 30 selected models, radio count 30, current qwen-model-12, footer "将启用 30 个模型，保存后使用 qwen-model-12 继续"; the 338px-tall 340px-max-height auto-scrolling model list has scrollHeight 1289; after Save and continue the page lands on the zh-CN harness setup heading 选择已有 Harness; GET assistant shows modelSelections.agent equals the saved chosen row (assistantSelected: true). Page errors: [].
+  Screenshots: zh-CN-wizard-current.png (selected row and 当前 radio in the bounded scroll list), zh-CN-wizard-footer.png (wizard dialog scrolled to show localized footer and Save and continue), zh-CN-wizard-harness.png (harness setup after save), en-US-wizard-current.png (English current radio and footer).
+  Video primary-e70398a2.mp4: 411275 bytes, 12.28s, SHA256 bfb414348041381472b38a9247daf0e4cf2a818c271d6e3efb9f29a820db7caf. The video shows choosing wizard-en/zh model current selection and saving to harness setup; persistence of the assistant selection is asserted by the receipt assistantSelected field and the committed browser assertion rather than read visually from the video.

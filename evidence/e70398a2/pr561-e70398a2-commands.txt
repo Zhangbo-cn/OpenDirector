@@ -1,0 +1,12 @@
+i18n exit=0
+manifest exit=0
+locale exit=0
+tsc exit=0
+build exit=0
+npm-test exit=1
+model-select exit=0
+provider-settings exit=0
+first-run exit=0
+harness-without-model exit=0
+welcome-preview exit=0
+model-connection exit=0
