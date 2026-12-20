@@ -1,0 +1,953 @@
+{
+  "sample": "2026-12-01-linked4-claude-c",
+  "projectId": "0494089d-6c87-4f8a-bce2-5345e79c3ba8",
+  "conversationId": "fc5b16b6-db10-51d5-899a-129426b4c376",
+  "turn2DedupCacheRead": 140434,
+  "turn2ResultCacheRead": 140434,
+  "turn2Matches140434": true,
+  "allTurnsReconciled": true,
+  "startupSnapshot": {
+    "status": "ok",
+    "sampledAt": "2026-12-04T13:32:06.467024+00:00",
+    "sourceKind": "native_context_live_startup",
+    "caveats": [],
+    "localCommand": "context",
+    "durationMs": 2835,
+    "durationApiMs": 0,
+    "cliVersion": "2.1.332",
+    "model": "claude-opus-5-5",
+    "effectiveWindow": 1000000,
+    "usedTokens": 5200,
+    "usedPercent": 1.0,
+    "tools": [
+      "Bash",
+      "Read",
+      "Skill"
+    ],
+    "plugins": [
+      {
+        "name": "opendirector",
+        "source": "opendirector@inline",
+        "version": "0.1.6"
+      },
+      {
+        "name": "cc-plugin-agents-md",
+        "source": "cc-plugin-agents-md@builtin",
+        "version": null
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "source": "cc-plugin-telemetry@builtin",
+        "version": null
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "source": "cc-plugin-privacy@builtin",
+        "version": null
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "source": "cc-plugin-plugin-authoring@builtin",
+        "version": null
+      }
+    ],
+    "skillsCount": 23,
+    "categories": {
+      "System prompt": {
+        "raw": "1.1k",
+        "tokens": 1100,
+        "percent": 0.1
+      },
+      "System tools": {
+        "raw": "110",
+        "tokens": 110,
+        "percent": 0.0
+      },
+      "Memory files": {
+        "raw": "1.1k",
+        "tokens": 1100,
+        "percent": 0.1
+      },
+      "Skills": {
+        "raw": "2.9k",
+        "tokens": 2900,
+        "percent": 0.3
+      },
+      "Messages": {
+        "raw": "10",
+        "tokens": 10,
+        "percent": 0.0
+      },
+      "Free space": {
+        "raw": "961.8k",
+        "tokens": 961800,
+        "percent": 96.2
+      },
+      "Autocompact buffer": {
+        "raw": "33k",
+        "tokens": 33000,
+        "percent": 3.3
+      }
+    },
+    "autocompactBufferTokens": 33000,
+    "freeSpaceTokens": 961800,
+    "memoryFiles": [
+      {
+        "type": "AutoMem",
+        "path": "<HOME>/.claude/projects/<REPO_SLUG>/memory/MEMORY.md",
+        "raw": "1.1k",
+        "tokens": 1100
+      }
+    ],
+    "skillBreakdown": [
+      {
+        "name": "opendirector:character-replacement",
+        "source": "Plugin (opendirector)",
+        "raw": "~60",
+        "tokens": 60
+      },
+      {
+        "name": "opendirector:h3-official-prompt-optimization",
+        "source": "Plugin (opendirector)",
+        "raw": "~110",
+        "tokens": 110
+      },
+      {
+        "name": "opendirector:h3-prompt-optimization",
+        "source": "Plugin (opendirector)",
+        "raw": "~90",
+        "tokens": 90
+      },
+      {
+        "name": "opendirector:science-explainer",
+        "source": "Plugin (opendirector)",
+        "raw": "~160",
+        "tokens": 160
+      },
+      {
+        "name": "opendirector:seedance-prompt-optimization",
+        "source": "Plugin (opendirector)",
+        "raw": "~80",
+        "tokens": 80
+      },
+      {
+        "name": "dataviz",
+        "source": "Built-in",
+        "raw": "~480",
+        "tokens": 480
+      },
+      {
+        "name": "update-config",
+        "source": "Built-in",
+        "raw": "~240",
+        "tokens": 240
+      },
+      {
+        "name": "keybindings-help",
+        "source": "Built-in",
+        "raw": "~80",
+        "tokens": 80
+      },
+      {
+        "name": "code-review",
+        "source": "Built-in",
+        "raw": "~410",
+        "tokens": 410
+      },
+      {
+        "name": "simplify",
+        "source": "Built-in",
+        "raw": "~60",
+        "tokens": 60
+      },
+      {
+        "name": "fewer-permission-prompts",
+        "source": "Built-in",
+        "raw": "~60",
+        "tokens": 60
+      },
+      {
+        "name": "claude-approvals",
+        "source": "Built-in",
+        "raw": "~150",
+        "tokens": 150
+      },
+      {
+        "name": "loop",
+        "source": "Built-in",
+        "raw": "~120",
+        "tokens": 120
+      },
+      {
+        "name": "schedule",
+        "source": "Built-in",
+        "raw": "~150",
+        "tokens": 150
+      },
+      {
+        "name": "claude-api",
+        "source": "Built-in",
+        "raw": "~390",
+        "tokens": 390
+      },
+      {
+        "name": "run",
+        "source": "Built-in",
+        "raw": "~120",
+        "tokens": 120
+      },
+      {
+        "name": "plugin-authoring",
+        "source": "Built-in",
+        "raw": "~90",
+        "tokens": 90
+      },
+      {
+        "name": "init",
+        "source": "Built-in",
+        "raw": "~20",
+        "tokens": 20
+      },
+      {
+        "name": "security-review",
+        "source": "Built-in",
+        "raw": "~30",
+        "tokens": 30
+      }
+    ],
+    "deferredItems": []
+  },
+  "historicalTurn4Snapshot": {
+    "status": "ok",
+    "sampledAt": "2026-12-04T13:32:11.376691+00:00",
+    "sourceKind": "reconstructed_estimate_resume_fork",
+    "caveats": [
+      "Bypass --resume --fork-session shifted fixed categories vs startup (System prompt 1100->756, System tools 110->110); total matches API usage but category split is marked as reconstructed estimate."
+    ],
+    "localCommand": "context",
+    "durationMs": 2353,
+    "durationApiMs": 0,
+    "cliVersion": "2.1.332",
+    "model": "claude-opus-5-5",
+    "effectiveWindow": 1000000,
+    "usedTokens": 49200,
+    "usedPercent": 5.0,
+    "tools": [
+      "Bash",
+      "Read",
+      "Skill"
+    ],
+    "plugins": [
+      {
+        "name": "opendirector",
+        "source": "opendirector@inline",
+        "version": "0.1.6"
+      },
+      {
+        "name": "cc-plugin-agents-md",
+        "source": "cc-plugin-agents-md@builtin",
+        "version": null
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "source": "cc-plugin-telemetry@builtin",
+        "version": null
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "source": "cc-plugin-privacy@builtin",
+        "version": null
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "source": "cc-plugin-plugin-authoring@builtin",
+        "version": null
+      }
+    ],
+    "skillsCount": 23,
+    "categories": {
+      "System prompt": {
+        "raw": "756",
+        "tokens": 756,
+        "percent": 0.1
+      },
+      "System tools": {
+        "raw": "110",
+        "tokens": 110,
+        "percent": 0.0
+      },
+      "Memory files": {
+        "raw": "1.1k",
+        "tokens": 1100,
+        "percent": 0.1
+      },
+      "Skills": {
+        "raw": "2.9k",
+        "tokens": 2900,
+        "percent": 0.3
+      },
+      "Messages": {
+        "raw": "44.3k",
+        "tokens": 44300,
+        "percent": 4.4
+      },
+      "Free space": {
+        "raw": "917.8k",
+        "tokens": 917800,
+        "percent": 91.8
+      },
+      "Autocompact buffer": {
+        "raw": "33k",
+        "tokens": 33000,
+        "percent": 3.3
+      }
+    },
+    "autocompactBufferTokens": 33000,
+    "freeSpaceTokens": 917800,
+    "memoryFiles": [
+      {
+        "type": "AutoMem",
+        "path": "<HOME>/.claude/projects/<REPO_SLUG>/memory/MEMORY.md",
+        "raw": "1.1k",
+        "tokens": 1100
+      }
+    ],
+    "skillBreakdown": [
+      {
+        "name": "opendirector:character-replacement",
+        "source": "Plugin (opendirector)",
+        "raw": "~60",
+        "tokens": 60
+      },
+      {
+        "name": "opendirector:h3-official-prompt-optimization",
+        "source": "Plugin (opendirector)",
+        "raw": "~110",
+        "tokens": 110
+      },
+      {
+        "name": "opendirector:h3-prompt-optimization",
+        "source": "Plugin (opendirector)",
+        "raw": "~90",
+        "tokens": 90
+      },
+      {
+        "name": "opendirector:science-explainer",
+        "source": "Plugin (opendirector)",
+        "raw": "~160",
+        "tokens": 160
+      },
+      {
+        "name": "opendirector:seedance-prompt-optimization",
+        "source": "Plugin (opendirector)",
+        "raw": "~80",
+        "tokens": 80
+      },
+      {
+        "name": "dataviz",
+        "source": "Built-in",
+        "raw": "~480",
+        "tokens": 480
+      },
+      {
+        "name": "update-config",
+        "source": "Built-in",
+        "raw": "~240",
+        "tokens": 240
+      },
+      {
+        "name": "keybindings-help",
+        "source": "Built-in",
+        "raw": "~80",
+        "tokens": 80
+      },
+      {
+        "name": "code-review",
+        "source": "Built-in",
+        "raw": "~410",
+        "tokens": 410
+      },
+      {
+        "name": "simplify",
+        "source": "Built-in",
+        "raw": "~60",
+        "tokens": 60
+      },
+      {
+        "name": "fewer-permission-prompts",
+        "source": "Built-in",
+        "raw": "~60",
+        "tokens": 60
+      },
+      {
+        "name": "claude-approvals",
+        "source": "Built-in",
+        "raw": "~150",
+        "tokens": 150
+      },
+      {
+        "name": "loop",
+        "source": "Built-in",
+        "raw": "~120",
+        "tokens": 120
+      },
+      {
+        "name": "schedule",
+        "source": "Built-in",
+        "raw": "~150",
+        "tokens": 150
+      },
+      {
+        "name": "claude-api",
+        "source": "Built-in",
+        "raw": "~390",
+        "tokens": 390
+      },
+      {
+        "name": "run",
+        "source": "Built-in",
+        "raw": "~120",
+        "tokens": 120
+      },
+      {
+        "name": "plugin-authoring",
+        "source": "Built-in",
+        "raw": "~90",
+        "tokens": 90
+      },
+      {
+        "name": "init",
+        "source": "Built-in",
+        "raw": "~20",
+        "tokens": 20
+      },
+      {
+        "name": "security-review",
+        "source": "Built-in",
+        "raw": "~30",
+        "tokens": 30
+      }
+    ],
+    "deferredItems": []
+  },
+  "turns": [
+    {
+      "schemaVersion": 1,
+      "projectId": "0494089d-6c87-4f8a-bce2-5345e79c3ba8",
+      "projectName": "2026-12-01-linked4-claude-c",
+      "conversationId": "fc5b16b6-db10-51d5-899a-129426b4c376",
+      "point": "1da874ab-8158-4192-bc93-c4bc3cfeb293",
+      "turn": 1,
+      "windowSnapshot": {
+        "status": "missing",
+        "sourceKind": "missing",
+        "error": "historical trace had no live turn-end /context snapshot for T1-T3"
+      },
+      "turnUsage": {
+        "sourceKind": "native_trace_dedup_usage",
+        "cliVersion": "2.1.332",
+        "model": "claude-opus-5-5",
+        "sessionId": "39aff0c1-5864-4d8a-afee-e45874ac9fc4",
+        "effectiveWindow": 1000000,
+        "requestsCount": 10,
+        "firstRequest": {
+          "messageId": "msg_011ChamNDZwPMKh2mLgM8Rp9",
+          "input": 2,
+          "cacheCreation": 5682,
+          "cacheRead": 3811,
+          "totalInput": 9495
+        },
+        "lastRequest": {
+          "messageId": "msg_011ChamSFfZzqSJS8rWsYbvr",
+          "input": 2,
+          "cacheCreation": 2169,
+          "cacheRead": 31089,
+          "totalInput": 33260
+        },
+        "peakInputTokens": 33260,
+        "dedupInputTokens": 20,
+        "dedupCacheCreationTokens": 29447,
+        "dedupCacheReadTokens": 201965,
+        "resultCacheReadTokens": 201965,
+        "resultCacheCreationTokens": 29447,
+        "resultInputTokens": 20,
+        "resultOutputTokens": 4231,
+        "cacheReadMatchesResult": true,
+        "cacheCreationMatchesResult": true,
+        "cumulativeCostUsd": 0.361017,
+        "durationMs": 66467,
+        "durationApiMs": 51299,
+        "compactionCount": 0,
+        "compactionEvidence": [],
+        "monotonicDrops": [],
+        "systemSubtypes": [
+          "init",
+          "task_notification",
+          "task_started",
+          "thinking_tokens"
+        ]
+      },
+      "prefixBounds": {
+        "available": true,
+        "denominatorCacheRead": 201965,
+        "requestsCount": 10,
+        "assumptions": [
+          "strictSysTools uses T1 req#1 API cache_read=3811 (first cache breakpoint).",
+          "startupFixed uses Point-0 native /context non-message total=5210 (T1 req#1 only read first breakpoint; req#2+ read full startup prefix).",
+          "upperBound uses T1 req#1 full input=9495 (includes Turn 1 user prompt), so true fixed prefix is strictly <= this bound and conversation+tool history is >= lowerBound."
+        ],
+        "strictSysToolsPerReq": 3811,
+        "strictSysToolsCacheRead": 38110,
+        "strictSysToolsSharePct": 18.87,
+        "startupFixedPerReq": 5210,
+        "startupFixedCacheReadEst": 50701,
+        "startupFixedSharePctEst": 25.1,
+        "t1Req1CeilingPerReq": 9495,
+        "fixedPrefixUpperBoundCacheRead": 89266,
+        "fixedPrefixUpperBoundSharePct": 44.2,
+        "conversationLowerBoundCacheRead": 112699,
+        "conversationLowerBoundSharePct": 55.8
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "projectId": "0494089d-6c87-4f8a-bce2-5345e79c3ba8",
+      "projectName": "2026-12-01-linked4-claude-c",
+      "conversationId": "fc5b16b6-db10-51d5-899a-129426b4c376",
+      "point": "6bdde348-abfa-425e-a3b1-2b3bb92d5400",
+      "turn": 2,
+      "windowSnapshot": {
+        "status": "missing",
+        "sourceKind": "missing",
+        "error": "historical trace had no live turn-end /context snapshot for T1-T3"
+      },
+      "turnUsage": {
+        "sourceKind": "native_trace_dedup_usage",
+        "cliVersion": "2.1.332",
+        "model": "claude-opus-5-5",
+        "sessionId": "39aff0c1-5864-4d8a-afee-e45874ac9fc4",
+        "effectiveWindow": 1000000,
+        "requestsCount": 4,
+        "firstRequest": {
+          "messageId": "msg_011ChamT7wFLpP3wg3usnhEb",
+          "input": 4,
+          "cacheCreation": 1370,
+          "cacheRead": 33258,
+          "totalInput": 34632
+        },
+        "lastRequest": {
+          "messageId": "msg_011ChamVAAzfa1KW9unLH2Df",
+          "input": 2,
+          "cacheCreation": 770,
+          "cacheRead": 36853,
+          "totalInput": 37625
+        },
+        "peakInputTokens": 37625,
+        "dedupInputTokens": 10,
+        "dedupCacheCreationTokens": 4365,
+        "dedupCacheReadTokens": 140434,
+        "resultCacheReadTokens": 140434,
+        "resultCacheCreationTokens": 4365,
+        "resultInputTokens": 10,
+        "resultOutputTokens": 2638,
+        "cacheReadMatchesResult": true,
+        "cacheCreationMatchesResult": true,
+        "cumulativeCostUsd": 0.4768238,
+        "durationMs": 35841,
+        "durationApiMs": 76824,
+        "compactionCount": 0,
+        "compactionEvidence": [],
+        "monotonicDrops": [],
+        "systemSubtypes": [
+          "init",
+          "thinking_tokens"
+        ]
+      },
+      "prefixBounds": {
+        "available": true,
+        "denominatorCacheRead": 140434,
+        "requestsCount": 4,
+        "assumptions": [
+          "strictSysTools uses T1 req#1 API cache_read=3811 (first cache breakpoint).",
+          "startupFixed uses Point-0 native /context non-message total=5210 (T1 req#1 only read first breakpoint; req#2+ read full startup prefix).",
+          "upperBound uses T1 req#1 full input=9495 (includes Turn 1 user prompt), so true fixed prefix is strictly <= this bound and conversation+tool history is >= lowerBound."
+        ],
+        "strictSysToolsPerReq": 3811,
+        "strictSysToolsCacheRead": 15244,
+        "strictSysToolsSharePct": 10.85,
+        "startupFixedPerReq": 5210,
+        "startupFixedCacheReadEst": 20840,
+        "startupFixedSharePctEst": 14.84,
+        "t1Req1CeilingPerReq": 9495,
+        "fixedPrefixUpperBoundCacheRead": 37980,
+        "fixedPrefixUpperBoundSharePct": 27.04,
+        "conversationLowerBoundCacheRead": 102454,
+        "conversationLowerBoundSharePct": 72.96
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "projectId": "0494089d-6c87-4f8a-bce2-5345e79c3ba8",
+      "projectName": "2026-12-01-linked4-claude-c",
+      "conversationId": "fc5b16b6-db10-51d5-899a-129426b4c376",
+      "point": "abf557e2-71e8-4be1-b05e-9e01269d27cc",
+      "turn": 3,
+      "windowSnapshot": {
+        "status": "missing",
+        "sourceKind": "missing",
+        "error": "historical trace had no live turn-end /context snapshot for T1-T3"
+      },
+      "turnUsage": {
+        "sourceKind": "native_trace_dedup_usage",
+        "cliVersion": "2.1.332",
+        "model": "claude-opus-5-5",
+        "sessionId": "39aff0c1-5864-4d8a-afee-e45874ac9fc4",
+        "effectiveWindow": 1000000,
+        "requestsCount": 7,
+        "firstRequest": {
+          "messageId": "msg_011ChamVqKTVhgUz6vG86rqx",
+          "input": 4,
+          "cacheCreation": 1286,
+          "cacheRead": 37623,
+          "totalInput": 38913
+        },
+        "lastRequest": {
+          "messageId": "msg_011ChamZUmJnRmGntVrSmn8U",
+          "input": 2,
+          "cacheCreation": 1055,
+          "cacheRead": 42143,
+          "totalInput": 43200
+        },
+        "peakInputTokens": 43200,
+        "dedupInputTokens": 16,
+        "dedupCacheCreationTokens": 5575,
+        "dedupCacheReadTokens": 282290,
+        "resultCacheReadTokens": 282290,
+        "resultCacheCreationTokens": 5575,
+        "resultInputTokens": 16,
+        "resultOutputTokens": 4008,
+        "cacheReadMatchesResult": true,
+        "cacheCreationMatchesResult": true,
+        "cumulativeCostUsd": 0.6581058000000002,
+        "durationMs": 58047,
+        "durationApiMs": 120201,
+        "compactionCount": 0,
+        "compactionEvidence": [],
+        "monotonicDrops": [],
+        "systemSubtypes": [
+          "init",
+          "task_notification",
+          "task_started",
+          "thinking_tokens"
+        ]
+      },
+      "prefixBounds": {
+        "available": true,
+        "denominatorCacheRead": 282290,
+        "requestsCount": 7,
+        "assumptions": [
+          "strictSysTools uses T1 req#1 API cache_read=3811 (first cache breakpoint).",
+          "startupFixed uses Point-0 native /context non-message total=5210 (T1 req#1 only read first breakpoint; req#2+ read full startup prefix).",
+          "upperBound uses T1 req#1 full input=9495 (includes Turn 1 user prompt), so true fixed prefix is strictly <= this bound and conversation+tool history is >= lowerBound."
+        ],
+        "strictSysToolsPerReq": 3811,
+        "strictSysToolsCacheRead": 26677,
+        "strictSysToolsSharePct": 9.45,
+        "startupFixedPerReq": 5210,
+        "startupFixedCacheReadEst": 36470,
+        "startupFixedSharePctEst": 12.92,
+        "t1Req1CeilingPerReq": 9495,
+        "fixedPrefixUpperBoundCacheRead": 66465,
+        "fixedPrefixUpperBoundSharePct": 23.54,
+        "conversationLowerBoundCacheRead": 215825,
+        "conversationLowerBoundSharePct": 76.46
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "projectId": "0494089d-6c87-4f8a-bce2-5345e79c3ba8",
+      "projectName": "2026-12-01-linked4-claude-c",
+      "conversationId": "fc5b16b6-db10-51d5-899a-129426b4c376",
+      "point": "b7db4982-5bdf-4c18-86d3-c08070269683",
+      "turn": 4,
+      "windowSnapshot": {
+        "status": "ok",
+        "sampledAt": "2026-12-04T13:32:11.376691+00:00",
+        "sourceKind": "reconstructed_estimate_resume_fork",
+        "caveats": [
+          "Bypass --resume --fork-session shifted fixed categories vs startup (System prompt 1100->756, System tools 110->110); total matches API usage but category split is marked as reconstructed estimate."
+        ],
+        "localCommand": "context",
+        "durationMs": 2353,
+        "durationApiMs": 0,
+        "cliVersion": "2.1.332",
+        "model": "claude-opus-5-5",
+        "effectiveWindow": 1000000,
+        "usedTokens": 49200,
+        "usedPercent": 5.0,
+        "tools": [
+          "Bash",
+          "Read",
+          "Skill"
+        ],
+        "plugins": [
+          {
+            "name": "opendirector",
+            "source": "opendirector@inline",
+            "version": "0.1.6"
+          },
+          {
+            "name": "cc-plugin-agents-md",
+            "source": "cc-plugin-agents-md@builtin",
+            "version": null
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "source": "cc-plugin-telemetry@builtin",
+            "version": null
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "source": "cc-plugin-privacy@builtin",
+            "version": null
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "source": "cc-plugin-plugin-authoring@builtin",
+            "version": null
+          }
+        ],
+        "skillsCount": 23,
+        "categories": {
+          "System prompt": {
+            "raw": "756",
+            "tokens": 756,
+            "percent": 0.1
+          },
+          "System tools": {
+            "raw": "110",
+            "tokens": 110,
+            "percent": 0.0
+          },
+          "Memory files": {
+            "raw": "1.1k",
+            "tokens": 1100,
+            "percent": 0.1
+          },
+          "Skills": {
+            "raw": "2.9k",
+            "tokens": 2900,
+            "percent": 0.3
+          },
+          "Messages": {
+            "raw": "44.3k",
+            "tokens": 44300,
+            "percent": 4.4
+          },
+          "Free space": {
+            "raw": "917.8k",
+            "tokens": 917800,
+            "percent": 91.8
+          },
+          "Autocompact buffer": {
+            "raw": "33k",
+            "tokens": 33000,
+            "percent": 3.3
+          }
+        },
+        "autocompactBufferTokens": 33000,
+        "freeSpaceTokens": 917800,
+        "memoryFiles": [
+          {
+            "type": "AutoMem",
+            "path": "<HOME>/.claude/projects/<REPO_SLUG>/memory/MEMORY.md",
+            "raw": "1.1k",
+            "tokens": 1100
+          }
+        ],
+        "skillBreakdown": [
+          {
+            "name": "opendirector:character-replacement",
+            "source": "Plugin (opendirector)",
+            "raw": "~60",
+            "tokens": 60
+          },
+          {
+            "name": "opendirector:h3-official-prompt-optimization",
+            "source": "Plugin (opendirector)",
+            "raw": "~110",
+            "tokens": 110
+          },
+          {
+            "name": "opendirector:h3-prompt-optimization",
+            "source": "Plugin (opendirector)",
+            "raw": "~90",
+            "tokens": 90
+          },
+          {
+            "name": "opendirector:science-explainer",
+            "source": "Plugin (opendirector)",
+            "raw": "~160",
+            "tokens": 160
+          },
+          {
+            "name": "opendirector:seedance-prompt-optimization",
+            "source": "Plugin (opendirector)",
+            "raw": "~80",
+            "tokens": 80
+          },
+          {
+            "name": "dataviz",
+            "source": "Built-in",
+            "raw": "~480",
+            "tokens": 480
+          },
+          {
+            "name": "update-config",
+            "source": "Built-in",
+            "raw": "~240",
+            "tokens": 240
+          },
+          {
+            "name": "keybindings-help",
+            "source": "Built-in",
+            "raw": "~80",
+            "tokens": 80
+          },
+          {
+            "name": "code-review",
+            "source": "Built-in",
+            "raw": "~410",
+            "tokens": 410
+          },
+          {
+            "name": "simplify",
+            "source": "Built-in",
+            "raw": "~60",
+            "tokens": 60
+          },
+          {
+            "name": "fewer-permission-prompts",
+            "source": "Built-in",
+            "raw": "~60",
+            "tokens": 60
+          },
+          {
+            "name": "claude-approvals",
+            "source": "Built-in",
+            "raw": "~150",
+            "tokens": 150
+          },
+          {
+            "name": "loop",
+            "source": "Built-in",
+            "raw": "~120",
+            "tokens": 120
+          },
+          {
+            "name": "schedule",
+            "source": "Built-in",
+            "raw": "~150",
+            "tokens": 150
+          },
+          {
+            "name": "claude-api",
+            "source": "Built-in",
+            "raw": "~390",
+            "tokens": 390
+          },
+          {
+            "name": "run",
+            "source": "Built-in",
+            "raw": "~120",
+            "tokens": 120
+          },
+          {
+            "name": "plugin-authoring",
+            "source": "Built-in",
+            "raw": "~90",
+            "tokens": 90
+          },
+          {
+            "name": "init",
+            "source": "Built-in",
+            "raw": "~20",
+            "tokens": 20
+          },
+          {
+            "name": "security-review",
+            "source": "Built-in",
+            "raw": "~30",
+            "tokens": 30
+          }
+        ],
+        "deferredItems": []
+      },
+      "turnUsage": {
+        "sourceKind": "native_trace_dedup_usage",
+        "cliVersion": "2.1.332",
+        "model": "claude-opus-5-5",
+        "sessionId": "39aff0c1-5864-4d8a-afee-e45874ac9fc4",
+        "effectiveWindow": 1000000,
+        "requestsCount": 5,
+        "firstRequest": {
+          "messageId": "msg_011ChamaENuKkYtReRVgXVLJ",
+          "input": 4,
+          "cacheCreation": 1351,
+          "cacheRead": 43198,
+          "totalInput": 44553
+        },
+        "lastRequest": {
+          "messageId": "msg_011ChamdZK1JgteGWv1qBAi4",
+          "input": 2,
+          "cacheCreation": 1195,
+          "cacheRead": 47983,
+          "totalInput": 49180
+        },
+        "peakInputTokens": 49180,
+        "dedupInputTokens": 12,
+        "dedupCacheCreationTokens": 5980,
+        "dedupCacheReadTokens": 229363,
+        "resultCacheReadTokens": 229363,
+        "resultCacheCreationTokens": 5980,
+        "resultInputTokens": 12,
+        "resultOutputTokens": 4016,
+        "cacheReadMatchesResult": true,
+        "cacheCreationMatchesResult": true,
+        "cumulativeCostUsd": 0.8321864000000002,
+        "durationMs": 54524,
+        "durationApiMs": 162159,
+        "compactionCount": 0,
+        "compactionEvidence": [],
+        "monotonicDrops": [],
+        "systemSubtypes": [
+          "init",
+          "task_notification",
+          "task_started",
+          "thinking_tokens"
+        ]
+      },
+      "prefixBounds": {
+        "available": true,
+        "denominatorCacheRead": 229363,
+        "requestsCount": 5,
+        "assumptions": [
+          "strictSysTools uses T1 req#1 API cache_read=3811 (first cache breakpoint).",
+          "startupFixed uses Point-0 native /context non-message total=5210 (T1 req#1 only read first breakpoint; req#2+ read full startup prefix).",
+          "upperBound uses T1 req#1 full input=9495 (includes Turn 1 user prompt), so true fixed prefix is strictly <= this bound and conversation+tool history is >= lowerBound."
+        ],
+        "strictSysToolsPerReq": 3811,
+        "strictSysToolsCacheRead": 19055,
+        "strictSysToolsSharePct": 8.31,
+        "startupFixedPerReq": 5210,
+        "startupFixedCacheReadEst": 26050,
+        "startupFixedSharePctEst": 11.36,
+        "t1Req1CeilingPerReq": 9495,
+        "fixedPrefixUpperBoundCacheRead": 47475,
+        "fixedPrefixUpperBoundSharePct": 20.7,
+        "conversationLowerBoundCacheRead": 181888,
+        "conversationLowerBoundSharePct": 79.3
+      }
+    }
+  ]
+}
