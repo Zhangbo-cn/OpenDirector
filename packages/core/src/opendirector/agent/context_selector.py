@@ -718,7 +718,8 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
     events: list[dict] = []
     native_mode = config.mode in {'native', 'provider', 'provider-native', 'provider_native'}
     fallback_reason = compaction_runtime.provider_change(history) if native_mode else None
-    active_local = not native_mode or fallback_reason is not None
+    delegated_native = native_mode and fallback_reason is None
+    active_local = not delegated_native
     local_event = None
     if fallback_reason:
         local_event = compaction_runtime.compaction_event(
@@ -738,14 +739,24 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
             turn, full_tools=False, assets=assets, directory=directory,
             decisions_by_message=decisions_by_message))
     full_tokens = estimate_context(full_window).tokens
-    triggered = active_local and compaction_runtime.should_compact(full_tokens, config)
-    stripped_compaction = active_local and (triggered or fallback_reason is not None)
-    recent_limit = max(0, recent_turns)
-    if stripped_compaction:
-        recent_limit = compaction_runtime.keep_turn_count(
+    threshold_reached = active_local and compaction_runtime.should_compact(full_tokens, config)
+    keep_count = None
+    if active_local:
+        keep_count = compaction_runtime.keep_turn_count(
             historical, config.effective_keep_tokens(), measure=turn_tokens)
+    keep_blocks_compaction = (
+        active_local and not fallback_reason and threshold_reached
+        and keep_count is not None and keep_count >= len(historical))
+    triggered = threshold_reached and not keep_blocks_compaction
+    stripped_compaction = active_local and (triggered or fallback_reason is not None)
+    if delegated_native or keep_blocks_compaction:
+        recent_limit = len(historical)
+    elif stripped_compaction:
+        recent_limit = keep_count if keep_count is not None else 0
+    else:
+        recent_limit = max(0, recent_turns)
     cutoff = len(historical) - recent_limit if recent_limit else len(historical)
-    prior = prior_summaries[-1] if prior_summaries else None
+    prior = None if delegated_native else (prior_summaries[-1] if prior_summaries else None)
     if prior is not None and not isinstance(prior, dict):
         prior = None
     prior_through = prior.get('throughTurnId') if prior else None
@@ -769,11 +780,27 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
     summary_revalidation_turns = list(summary_turns)
     summary_failure = None
 
-    def build_summary(prior_obj, turns, total_turns, *, fallback_value=None,
-                      revalidation_turns=None):
+    def local_compaction_success(event: dict) -> bool:
+        return event.get('source') == 'local' and (
+            event.get('type') == 'session.rebuild'
+            or (event.get('type') == 'compaction'
+                and event.get('phase') in {'compacted', 'fallback'}))
+
+    def fail_summary(error: Exception) -> None:
+        nonlocal summary, summary_changed, summary_failure, local_event
+        summary = None
+        summary_changed = False
+        local_event = None
+        if summary_failure is not None:
+            return
+        summary_failure = compaction_runtime.failure_event(runtime=runtime, error=error)
+        events[:] = [event for event in events if not local_compaction_success(event)]
+        events.append(summary_failure)
+
+    def build_summary(prior_obj, turns, total_turns, *, revalidation_turns=None):
         nonlocal summary_failure
         if summary_failure is not None:
-            return fallback_value, False
+            return None, False
         try:
             built, changed = _build_summary(
                 prior_obj, turns, total_turns=total_turns, assets=assets,
@@ -785,17 +812,35 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
                 raise ValueError(problem)
             return built, changed
         except Exception as error:
-            summary_failure = compaction_runtime.failure_event(runtime=runtime, error=error)
-            events.append(summary_failure)
-            return fallback_value, False
-    if summary_turns or prior is not None:
+            fail_summary(error)
+            return None, False
+
+    if not delegated_native and (summary_turns or prior is not None):
         summary, summary_changed = build_summary(
             prior, turns_to_summarize,
             len(summary_turns) or int((prior or {}).get('turnCount') or 0),
             revalidation_turns=summary_turns if summary_turns else None)
     local_success = summary_failure is None and isinstance(summary, dict)
-    if (fallback_reason and local_success) or (
-            triggered and local_success and (summary_changed or summary_turns)):
+    if fallback_reason and local_event is not None:
+        evidence = {
+            'source': 'local',
+            'mode': config.mode,
+            'bufferTokens': config.effective_buffer_tokens(),
+            'keepTokens': config.effective_keep_tokens(),
+            'effectiveWindowTokens': config.effective_window_tokens,
+            'summaryId': summary.get('id') if isinstance(summary, dict) else None,
+            'throughTurnId': summary.get('throughTurnId') if isinstance(summary, dict) else None,
+            'turnCount': summary.get('turnCount') if isinstance(summary, dict) else None,
+        }
+        local_event['phase'] = 'compacted'
+        local_event['reason'] = fallback_reason
+        local_event['counted'] = True
+        local_event['evidence'].update(evidence)
+        local_event['beforeTokens'] = full_tokens
+        events.append(compaction_runtime.session_rebuild_event(
+            source='local', harness=runtime, reason=local_event['reason'],
+            evidence=dict(local_event['evidence'])))
+    elif (triggered and local_success and (summary_changed or summary_turns)):
         evidence = {
             'source': 'local',
             'mode': config.mode,
@@ -806,18 +851,11 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
             'throughTurnId': summary.get('throughTurnId'),
             'turnCount': summary.get('turnCount'),
         }
-        if fallback_reason:
-            local_event['phase'] = 'compacted'
-            local_event['reason'] = fallback_reason
-            local_event['counted'] = True
-            local_event['evidence'].update(evidence)
-            local_event['beforeTokens'] = full_tokens
-        else:
-            local_event = compaction_runtime.compaction_event(
-                source='local', phase='compacted', harness=runtime, reason='buffer',
-                evidence=evidence, session_rebuild=True, counted=True,
-                before_tokens=full_tokens)
-            events.append(local_event)
+        local_event = compaction_runtime.compaction_event(
+            source='local', phase='compacted', harness=runtime, reason='buffer',
+            evidence=evidence, session_rebuild=True, counted=True,
+            before_tokens=full_tokens)
+        events.append(local_event)
         events.append(compaction_runtime.session_rebuild_event(
             source='local', harness=runtime, reason=local_event['reason'],
             evidence=dict(local_event['evidence'])))
@@ -912,7 +950,8 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
             'compaction': compaction_stats(),
             'compactionEvents': [dict(event) for event in events],
         }
-        rebuild = bool(omitted or degradation or summary)
+        rebuild = bool(omitted or degradation or summary or any(
+            event.get('type') == 'session.rebuild' for event in events))
         return Selection(messages=messages, stats=stats, summary=summary, summary_ref=_summary_ref(summary),
                          summary_changed=summary_changed, rebuild=rebuild,
                          compaction_events=tuple(dict(event) for event in events))
@@ -945,7 +984,7 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
             summary_revalidation_turns.append(dropped)
             built, changed = build_summary(
                 summary, [dropped],
-                len(summary_turns) + dropped_recent, fallback_value=summary,
+                len(summary_turns) + dropped_recent,
                 revalidation_turns=summary_revalidation_turns)
             if built is not None:
                 summary = built

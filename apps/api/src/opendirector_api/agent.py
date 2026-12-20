@@ -1849,21 +1849,30 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
             summary_ref = selection.summary_ref
 
             def drop_unpersisted_summary(error, phase='failed'):
-                nonlocal summary_ref
+                nonlocal summary_ref, selection
                 summary_ref = None
                 local_compaction_events[:] = [
                     event for event in local_compaction_events
-                    if not (event.get('source') == 'local' and event.get('type') == 'compaction'
-                            and event.get('phase') in {'compacted', 'fallback'})]
+                    if not (event.get('source') == 'local' and (
+                        event.get('type') == 'session.rebuild'
+                        or (event.get('type') == 'compaction'
+                            and event.get('phase') in {'compacted', 'fallback'})))]
                 local_compaction_events.append(compaction.failure_event(
                     runtime=message['runtime'], error=error, phase=phase))
+                snapshot_events = [dict(event) for event in local_compaction_events]
+                selection = replace(
+                    selection, summary=None, summary_ref=None, summary_changed=False,
+                    rebuild=False, compaction_events=tuple(snapshot_events))
                 selection.stats['summaryRef'] = None
-                selection.stats['compactionEvents'] = [
-                    dict(event) for event in local_compaction_events]
+                if selection.stats.get('strategy') == 'summary':
+                    selection.stats['strategy'] = (
+                        'shrunk_recent' if int(selection.stats.get('recentTurns') or 0)
+                        else 'current_only')
+                selection.stats['compactionEvents'] = snapshot_events
                 nested_compaction = selection.stats.get('compaction')
                 if isinstance(nested_compaction, dict):
-                    nested_compaction['events'] = [
-                        dict(event) for event in local_compaction_events]
+                    nested_compaction['triggered'] = False
+                    nested_compaction['events'] = [dict(event) for event in snapshot_events]
                 omitted = int(selection.stats.get('summaryTurns') or 0)
                 for index, item in enumerate(context):
                     if (item.get('role') == 'system'
@@ -1934,7 +1943,8 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                 resume_fingerprint=resume_fingerprint,
                 on_dispatched=mark_dispatched if check_dispatch else None,
             )
-            if any(event.get('source') == 'local' for event in selection.compaction_events):
+            if any(event.get('source') == 'local' and event.get('counted') is True
+                   for event in selection.compaction_events):
                 run.invalidate_native_session()
             async with aclosing(runtimes.stream(run)) as stream:
                 async for event in stream:

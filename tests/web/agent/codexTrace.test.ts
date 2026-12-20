@@ -155,6 +155,17 @@ import { normalizePiTrace } from "../../../apps/web/src/features/assistant/piTra
       assert.deepEqual(rows, [{ native: { type: "diagnostic", stderr: "boom", exitCode: 1 } }]);
       assert.equal(normalizeAntigravityTrace('{"native":\nnot json'), "");
     }
+    // normalized compaction and rebuild records stay alongside raw records
+    {
+      const compaction = { type: "compaction", source: "local", phase: "fallback", counted: true,
+        evidence: { fallbackReason: "provider_changed" } };
+      const rebuild = { type: "session.rebuild", source: "local", reason: "provider_changed" };
+      const rows = parse([{ native: { type: "diagnostic", stderr: "boot", exitCode: 0 } }, compaction, rebuild]);
+      assert.equal(rows.length, 3);
+      assert.equal(rows[0].native.type, "diagnostic");
+      assert.deepEqual(rows[1], compaction);
+      assert.deepEqual(rows[2], rebuild);
+    }
     // the live trace cursor uses the antigravity projection
     {
       const lines = [step(1, "agent_response", "ACTIVE", { text_delta: "Hel" }), step(1, "agent_response", "DONE", { text_delta: "lo" })]
@@ -348,6 +359,18 @@ import { normalizePiTrace } from "../../../apps/web/src/features/assistant/piTra
       ]);
       assert.deepEqual(kinds(rows), ["agent_end:-", "compaction_start:-", "error:-", "compaction_end:-"]);
       assert.equal(rows[2].native.part.text, "Context overflow recovery failed: Summarization failed");
+    }
+    // normalized compaction and rebuild records stay alongside raw records
+    {
+      const compaction = { type: "compaction", event: "compaction", source: "local", phase: "compacted",
+        reason: "buffer", counted: true, evidence: { source: "local", summaryId: "summary-1" },
+        cacheCost: { cacheReadTokens: 600, cacheCreationTokens: 100, inputTokens: 200, cacheHitRatio: 0.6667 } };
+      const rebuild = { type: "session.rebuild", event: "session.rebuild", source: "harness", reason: "compaction" };
+      const rows = parse([{ native: { type: "compaction_start", reason: "threshold" } }, compaction, rebuild, { native: null }]);
+      assert.equal(rows.length, 3);
+      assert.equal(rows[0].native.type, "compaction_start");
+      assert.deepEqual(rows[1], compaction);
+      assert.deepEqual(rows[2], rebuild);
     }
   });
 }

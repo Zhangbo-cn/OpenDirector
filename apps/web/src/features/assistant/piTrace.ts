@@ -62,7 +62,10 @@ export function createPiTraceProjection() {
       let record: PiRecord;
       try { record = JSON.parse(line); } catch { continue; }
       const event = record?.native;
-      if (!event || typeof event !== "object") continue;
+      if (!event || typeof event !== "object") {
+        if (record && typeof record === "object" && typeof record.type === "string") rows.push(record);
+        continue;
+      }
       const timestamp = event.message?.timestamp;
       const addRow = (part: Part, type: string, role?: string) => {
         const created: Row = { native: { type, part, ...(role ? { role } : {}), ...(timestamp === undefined ? {} : { timestamp }) } };

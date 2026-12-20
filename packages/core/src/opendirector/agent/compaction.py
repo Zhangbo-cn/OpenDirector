@@ -35,7 +35,6 @@ CONTEXT_BUFFER_ENV = 'OPENDIRECTOR_CONTEXT_BUFFER'
 CONTEXT_KEEP_TOKENS_ENV = 'OPENDIRECTOR_CONTEXT_KEEP_TOKENS'
 CONTEXT_KEEP_ENV = 'OPENDIRECTOR_CONTEXT_KEEP'
 OUTPUT_RESERVE_ENV = 'OPENDIRECTOR_COMPACTION_OUTPUT_RESERVE_TOKENS'
-SUMMARY_MODEL_ENV = 'OPENDIRECTOR_COMPACTION_SUMMARY_MODEL'
 
 
 @dataclass(frozen=True)
@@ -46,7 +45,6 @@ class CompactionConfig:
     keep_tokens: int = DEFAULT_KEEP_TOKENS
     effective_window_tokens: int = DEFAULT_EFFECTIVE_WINDOW_TOKENS
     output_reserve_tokens: int = DEFAULT_OUTPUT_RESERVE_TOKENS
-    summary_model: str | None = None
 
     def effective_buffer_tokens(self) -> int:
         if self.buffer_tokens is not None:
@@ -70,7 +68,6 @@ class CompactionConfig:
             'keepTokens': self.effective_keep_tokens(),
             'effectiveWindowTokens': self.effective_window_tokens,
             'outputReserveTokens': self.output_reserve_tokens,
-            'summaryModel': self.summary_model,
         }
 
 
@@ -146,8 +143,6 @@ def compaction_config(env=None) -> CompactionConfig:
     output_reserve = _int_env(source, OUTPUT_RESERVE_ENV, minimum=0)
     if output_reserve is None:
         output_reserve = DEFAULT_OUTPUT_RESERVE_TOKENS
-    summary_model = source.get(SUMMARY_MODEL_ENV)
-    summary_model = str(summary_model).strip() or None if summary_model is not None else None
     return CompactionConfig(
         mode=mode,
         buffer_ratio=ratio if ratio is not None else DEFAULT_BUFFER_RATIO,
@@ -155,7 +150,6 @@ def compaction_config(env=None) -> CompactionConfig:
         keep_tokens=keep_tokens,
         effective_window_tokens=effective_window,
         output_reserve_tokens=output_reserve,
-        summary_model=summary_model,
     )
 
 
@@ -217,7 +211,7 @@ def estimate_tokens(messages: list[dict]) -> int:
 
 
 def keep_turn_count(turns: list[list[dict]], keep_tokens: int, measure=None) -> int:
-    if keep_tokens <= 0:
+    if not turns:
         return 0
     measured = measure or (lambda turn: estimate_tokens(turn))
     total = 0
@@ -228,7 +222,7 @@ def keep_turn_count(turns: list[list[dict]], keep_tokens: int, measure=None) -> 
             break
         total += size
         kept += 1
-        if total >= keep_tokens:
+        if kept and total >= keep_tokens:
             break
     return kept
 
@@ -397,6 +391,7 @@ def cache_cost(usage: object) -> dict | None:
         prompt_details = {}
     input_tokens = _first_token(
         usage.get('inputTokens'), usage.get('dedupInputTokens'),
+        usage.get('cacheMissPromptTokens'),
         usage.get('promptTokens'), usage.get('prompt_tokens'),
         usage.get('input_tokens'))
     read_tokens = _first_token(
@@ -494,8 +489,14 @@ def detect_compaction(runtime: str, raw: dict) -> list[dict]:
     elif runtime == 'opencode':
         part = raw.get('part') if isinstance(raw.get('part'), dict) else {}
         part_type = str(part.get('type') or raw.get('partType') or '')
+        part_time = part.get('time') if isinstance(part.get('time'), dict) else {}
         time_compacting = None
-        for container in (raw, part, raw.get('time') if isinstance(raw.get('time'), dict) else {}):
+        for container in (
+            raw,
+            part,
+            raw.get('time') if isinstance(raw.get('time'), dict) else {},
+            part_time,
+        ):
             if isinstance(container, dict) and 'time_compacting' in container:
                 time_compacting = container.get('time_compacting')
                 break

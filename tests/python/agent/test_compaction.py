@@ -51,6 +51,7 @@ def test_compaction_config_defaults_and_overrides():
     assert default.mode == 'local'
     assert default.effective_buffer_tokens() == 150_000
     assert default.effective_keep_tokens() == 15_000
+    assert 'summaryModel' not in default.as_dict()
     small = compaction.CompactionConfig(effective_window_tokens=200_000)
     assert small.effective_buffer_tokens() == 30_000
     assert small.effective_keep_tokens() == 15_000
@@ -110,8 +111,10 @@ def test_keep_turn_count_cuts_only_complete_turn_boundaries():
     measure = lambda turn: sizes[id(turn)]
     assert compaction.keep_turn_count(turns, 50, measure=measure) == 2
     assert compaction.keep_turn_count(turns, 5, measure=measure) == 1
-    assert compaction.keep_turn_count(turns, 0, measure=measure) == 0
+    assert compaction.keep_turn_count(turns, 0, measure=measure) == 1
+    assert compaction.keep_turn_count([], 0, measure=measure) == 0
     assert compaction.turn_boundary_cut(turns, 50, measure=measure) == 1
+    assert compaction.turn_boundary_cut(turns, 0, measure=measure) == 2
 
 
 def test_local_compaction_triggers_at_buffer_and_preserves_verbatim_facts(tmp_path):
@@ -268,6 +271,120 @@ def test_native_mode_uses_provider_compaction_until_provider_or_model_changes(tm
     assert 'request 0' in fallback.summary['sections']['Progress(Done·In Progress·Blocked)']
 
 
+def test_zero_keep_tokens_still_preserves_the_latest_complete_turn(tmp_path):
+    history = []
+    for index in range(3):
+        history.append(message('user', f'request {index} ' + 'u' * 300, message_id=f'u{index}'))
+        history.append(message('assistant', f'reply {index} ' + 'a' * 300, message_id=f'a{index}'))
+    history.append(message('user', 'current', message_id='current'))
+    config = compaction.CompactionConfig(
+        buffer_tokens=100, keep_tokens=0, effective_window_tokens=2000)
+    selection = select_context(
+        history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+        preferences=None, runtime='deepseek', budget=100_000,
+        conversation_id=uuid4(), compaction=config)
+    assert selection.summary is not None
+    assert selection.stats['recentTurns'] == 1
+    assert selection.stats['summaryTurns'] == 2
+    compacted = [event for event in selection.compaction_events
+                 if event['type'] == 'compaction' and event['phase'] == 'compacted']
+    assert len(compacted) == 1
+    rendered = '\n'.join(item['content'] for item in selection.messages)
+    assert 'request 2 ' + 'u' * 300 in rendered
+    assert 'reply 2 ' + 'a' * 300 in rendered
+    assert 'Rolling summary checkpoint:' in rendered
+
+
+def test_keep_larger_than_buffer_with_room_for_all_history_is_a_noop(tmp_path):
+    history = []
+    for index in range(3):
+        history.append(message('user', f'request {index}', message_id=f'u{index}'))
+        history.append(message('assistant', f'reply {index}', message_id=f'a{index}'))
+    history.append(message('user', 'current', message_id='current'))
+    config = compaction.CompactionConfig(
+        buffer_tokens=1, keep_tokens=150_000, effective_window_tokens=200_000)
+    selection = select_context(
+        history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+        preferences=None, runtime='deepseek', budget=100_000,
+        conversation_id=uuid4(), compaction=config)
+    assert selection.summary is None
+    assert selection.summary_changed is False
+    assert selection.rebuild is False
+    assert selection.compaction_events == ()
+    assert selection.stats['compaction']['triggered'] is False
+    assert selection.stats['recentTurns'] == 3
+    assert selection.stats['summaryTurns'] == 0
+    rendered = '\n'.join(item['content'] for item in selection.messages)
+    assert all(f'request {index}' in rendered for index in range(3))
+    assert 'Rolling summary checkpoint:' not in rendered
+
+
+def test_native_mode_without_fallback_delegates_summary_and_rebuild_to_harness(tmp_path):
+    history = []
+    for index in range(6):
+        history.append(message('user', f'request {index} ' + 'u' * 300,
+                               message_id=f'u{index}', runtime='pi', modelConfigId='m1',
+                               model='model-a', runtimeModel='model-a'))
+        history.append(message('assistant', f'reply {index} ' + 'a' * 300, message_id=f'a{index}'))
+    history.append(message('user', 'current', message_id='current', runtime='pi',
+                           modelConfigId='m1', model='model-a', runtimeModel='model-a'))
+    prior = valid_summary(throughTurnId='u0', turnCount=1)
+    config = compaction.CompactionConfig(
+        mode='native', buffer_tokens=100, keep_tokens=150, effective_window_tokens=1000)
+    selection = select_context(
+        history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+        preferences=None, runtime='pi', budget=100_000, prior_summaries=[prior],
+        conversation_id=uuid4(), compaction=config)
+    assert selection.summary is None
+    assert selection.summary_ref is None
+    assert selection.summary_changed is False
+    assert selection.rebuild is False
+    assert selection.compaction_events == ()
+    assert selection.stats['compaction']['triggered'] is False
+    assert selection.stats['recentTurns'] == 6
+    assert selection.stats['summaryTurns'] == 0
+    rendered = '\n'.join(item['content'] for item in selection.messages)
+    assert all(f'request {index} ' + 'u' * 300 in rendered for index in range(6))
+    assert 'Rolling summary checkpoint:' not in rendered
+
+
+def test_summary_failure_after_initial_summary_removes_local_rebuild_events(
+        tmp_path, monkeypatch):
+    history = []
+    for index in range(4):
+        history.append(message('user', f'request {index} ' + 'u' * 300, message_id=f'u{index}'))
+        history.append(message('assistant', f'reply {index} ' + 'a' * 300, message_id=f'a{index}'))
+    history.append(message('user', 'current', message_id='current'))
+    calls = {'count': 0}
+
+    def build(*args, **kwargs):
+        calls['count'] += 1
+        if calls['count'] == 1:
+            return valid_summary(throughTurnId='u2', turnCount=3), True
+        raise ValueError('incremental summary failed')
+
+    monkeypatch.setattr(context_selector, '_build_summary', build)
+    config = compaction.CompactionConfig(
+        buffer_tokens=100, keep_tokens=350, effective_window_tokens=1000)
+    selection = select_context(
+        history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+        preferences=None, runtime='deepseek', budget=1200, compaction=config)
+    assert calls['count'] >= 2
+    assert selection.summary is None
+    assert selection.summary_changed is False
+    events = selection.compaction_events
+    assert not [event for event in events
+                if event.get('phase') in {'compacted', 'fallback'}]
+    assert not [event for event in events if event.get('type') == 'session.rebuild']
+    failures = [event for event in events if event.get('phase') == 'failed']
+    assert len(failures) == 1
+    assert failures[0]['error'] == 'incremental summary failed'
+    assert failures[0]['counted'] is False
+    rendered = '\n'.join(item['content'] for item in selection.messages)
+    assert 'Rolling summary checkpoint:' not in rendered
+    assert rendered.rstrip().endswith('current')
+
+
 def test_harness_compaction_events_are_normalized_deduplicated_and_counted():
     tracker = compaction.CompactionTracker()
     tracker.observe('pi', {'type': 'compaction_start', 'reason': 'threshold',
@@ -338,6 +455,113 @@ def test_harness_compaction_events_are_normalized_deduplicated_and_counted():
     assert deepseek.evidence[0]['timeCompacting'] == 5
 
 
+HARNESS_COMPACTION_FIXTURES = [
+    (
+        'pi',
+        [
+            {'type': 'compaction_start', 'reason': 'threshold', 'tokensBefore': 8000,
+             'usage': {'inputTokens': 200, 'cacheReadTokens': 600,
+                       'cacheCreationTokens': 200}},
+            {'type': 'compaction_end', 'reason': 'threshold', 'aborted': False,
+             'willRetry': False, 'firstKeptEntryId': 'entry-1',
+             'result': {'tokensBefore': 8000}},
+        ],
+        1,
+        'pi.start',
+        True,
+    ),
+    (
+        'opencode',
+        [
+            {'type': 'message.part.updated', 'properties': {'part': {
+                'id': 'prt_1', 'messageID': 'msg_1', 'sessionID': 'ses_1',
+                'type': 'compaction', 'time': {'time_compacting': True},
+                'usage': {'dedupInputTokens': 100, 'dedupCacheReadTokens': 900,
+                          'dedupCacheCreationTokens': 1000}}}},
+            {'type': 'session.status', 'properties': {
+                'sessionID': 'ses_1', 'part': {'id': 'prt_1'},
+                'time': {'time_compacting': 12}}},
+        ],
+        1,
+        'opencode.compaction_part',
+        True,
+    ),
+    (
+        'codex',
+        [
+            {'type': 'item.started', 'item': {'id': 'item_1', 'type': 'compaction'}},
+            {'type': 'item.updated', 'item': {'id': 'item_1', 'type': 'compaction'}},
+            {'type': 'item.completed', 'item': {'id': 'item_1', 'type': 'compaction',
+                                                'summary': 'condensed'}},
+        ],
+        1,
+        'codex.compaction_item',
+        True,
+    ),
+    (
+        'claude',
+        [
+            {'type': 'system', 'subtype': 'compact_boundary', 'uuid': 'sys_1',
+             'session_id': 'ses_claude', 'compact_metadata': {
+                 'trigger': 'auto', 'pre_tokens': 12000}},
+        ],
+        1,
+        'claude.system_compaction',
+        True,
+    ),
+    (
+        'workbuddy',
+        [
+            {'type': 'assistant', 'session_id': 'ses_wb', 'message': {
+                'id': 'msg_wb', 'content': [{'type': 'compaction', 'content': 'summary'}]}},
+        ],
+        1,
+        'workbuddy.compaction_block',
+        True,
+    ),
+    (
+        'deepseek',
+        [
+            {'jsonrpc': '2.0', 'method': 'session/update', 'params': {
+                'sessionId': 'ses_ds', 'update': {
+                    'sessionUpdate': 'compaction', 'time_compacting': 5}}},
+        ],
+        1,
+        'deepseek.compaction_update',
+        False,
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    'runtime, events, expected_count, expected_kind, checks_event_like',
+    HARNESS_COMPACTION_FIXTURES)
+def test_realistic_harness_compaction_fixtures(
+        runtime, events, expected_count, expected_kind, checks_event_like):
+    tracker = compaction.CompactionTracker()
+    for raw in events:
+        if checks_event_like:
+            assert native.event_like(runtime, raw)
+        tracker.observe(runtime, raw)
+    assert tracker.count == expected_count
+    assert tracker.evidence[0]['kind'] == expected_kind
+    assert sum(event['type'] == 'session.rebuild' for event in tracker.events) == 1
+    if runtime == 'pi':
+        cost = next(event['cacheCost'] for event in tracker.events
+                    if event['type'] == 'compaction' and event['counted'])
+        assert cost['cacheReadTokens'] == 600
+        assert cost['cacheCreationTokens'] == 200
+        assert cost['inputTokens'] == 200
+        assert cost['cacheHitRatio'] == 0.6
+    if runtime == 'opencode':
+        cost = next(event['cacheCost'] for event in tracker.events
+                    if event['type'] == 'compaction' and event['counted'])
+        assert cost['cacheReadTokens'] == 900
+        assert cost['cacheCreationTokens'] == 1000
+        assert cost['inputTokens'] == 100
+        assert cost['cacheHitRatio'] == 0.45
+
+
 def test_compaction_report_separates_harness_local_and_session_rebuild():
     tracker = compaction.CompactionTracker()
     tracker.observe('pi', {'type': 'compaction_start', 'reason': 'threshold'})
@@ -395,7 +619,7 @@ def test_cache_cost_preserves_zero_tokens():
     assert cost['cacheHitRatio'] == 0.0
 
 
-def test_model_gateway_usage_exposes_dedup_cache_cost_fields():
+def test_model_gateway_usage_summary_reports_observed_cache_totals_only():
     gateway = ModelGateway({}, 'auto', 'token', 'project', 'turn')
     gateway._record_completion(200, {
         'promptTokens': 1000, 'cachedPromptTokens': 750,
@@ -403,11 +627,19 @@ def test_model_gateway_usage_exposes_dedup_cache_cost_fields():
     })
     gateway._record_completion(400, None)
     summary = gateway.usage_summary()
-    assert summary['dedupCacheReadTokens'] == 750
-    assert summary['dedupCacheCreationTokens'] == 120
-    assert summary['dedupInputTokens'] == 250
-    assert summary['turnCacheReadMatchesResult'] is True
-    assert summary['turnCostUsd'] is None
+    assert summary['promptTokens'] == 1000
+    assert summary['cachedPromptTokens'] == 750
+    assert summary['cacheWritePromptTokens'] == 120
+    assert summary['cacheMissPromptTokens'] == 250
+    assert summary['cacheHitRate'] == 0.75
+    for unsupported in ('dedupCacheReadTokens', 'dedupCacheCreationTokens',
+                        'dedupInputTokens', 'turnCacheReadMatchesResult', 'turnCostUsd'):
+        assert unsupported not in summary
+    cost = compaction.cache_cost(summary)
+    assert cost['cacheReadTokens'] == 750
+    assert cost['cacheCreationTokens'] == 120
+    assert cost['inputTokens'] == 250
+    assert cost['cacheHitRatio'] == 0.6696
     assert gateway.close() == summary
 
 
@@ -531,6 +763,77 @@ def test_native_pi_compaction_trace_events_and_session_invalidation(
     assert second.native_session(selection) is None
 
 
+OPENCODE_COMPACTION_CLI = r'''import json, sys
+sys.stdin.read()
+def emit(value):
+    print(json.dumps(value), flush=True)
+emit({'type': 'message.part.updated', 'properties': {'part': {
+    'id': 'part-1', 'messageID': 'msg-1', 'sessionID': 'session-1',
+    'type': 'compaction', 'time': {'time_compacting': True},
+    'usage': {'inputTokens': 100, 'cacheReadTokens': 900, 'cacheCreationTokens': 1000}}}})
+emit({'type': 'message.part.updated', 'properties': {'part': {
+    'id': 'part-1', 'messageID': 'msg-1', 'sessionID': 'session-1',
+    'type': 'compaction'}}})
+emit({'type': 'session.status', 'properties': {
+    'sessionID': 'session-1', 'part': {'id': 'part-1'},
+    'time': {'time_compacting': 12}}})
+emit({'type': 'text', 'sessionID': 'session-1', 'part': {'type': 'text', 'text': 'ok'}})
+emit({'type': 'step_finish', 'sessionID': 'session-1', 'part': {'reason': 'stop'}})
+'''
+
+
+def test_native_opencode_compaction_events_runtime_path_and_trace(tmp_path, monkeypatch):
+    binary = python_cli(tmp_path / 'opencode', OPENCODE_COMPACTION_CLI)
+    monkeypatch.setattr('opendirector.agent.native.executable', lambda _: str(binary))
+    directory = tmp_path / 'project'
+    conversation_id = uuid4()
+    selection = {'model': 'test-model', 'thinking': 'auto'}
+    work_turn = uuid4()
+    (directory / 'agent-runs' / str(work_turn) / 'work').mkdir(parents=True)
+    first = RunContext(
+        runtime='opencode', project_id=uuid4(), turn_id=uuid4(), session='s',
+        directory=directory, config=None, messages=[{'role': 'user', 'content': 'hi'}],
+        selected_skills=[], conversation_id=conversation_id,
+        runtime_model='test-model', thinking='auto',
+        session_fingerprint={'turnCount': 1}, resume_fingerprint={'turnCount': 1})
+    first.save_native_session('session-1', selection, work_turn_id=work_turn)
+    assert first.native_session_id(selection) == 'session-1'
+
+    async def collect(run):
+        events = []
+        async with aclosing(AgentRuntimes(None, None, None).stream(run)) as stream:
+            async for event in stream:
+                events.append(event)
+        return events
+
+    events = asyncio.run(collect(first))
+    assert any(event.get('type') == 'delta' and event['text'] == 'ok' for event in events)
+    assert [event['type'] for event in first.compaction_events] == [
+        'compaction', 'session.rebuild', 'compaction', 'compaction']
+    assert first.compaction_events[0]['counted'] is True
+    assert first.compaction_events[0]['evidence']['kind'] == 'opencode.compaction_part'
+    assert first.compaction_events[0]['evidence']['partId'] == 'part-1'
+    assert first.compaction_events[0]['cacheCost']['cacheReadTokens'] == 900
+    assert first.compaction_events[0]['cacheCost']['cacheCreationTokens'] == 1000
+    assert first.compaction_events[0]['cacheCost']['inputTokens'] == 100
+    assert first.compaction_events[0]['cacheCost']['cacheHitRatio'] == 0.45
+    assert first.compaction_events[1]['type'] == 'session.rebuild'
+    assert all(event['counted'] is False for event in first.compaction_events[2:])
+    assert not first.native_session_path().joinpath('session.json').exists()
+    trace = next(directory.glob(
+        f'agent-runs/{first.turn_id}.opencode.jsonl')).read_text().splitlines()
+    records = [json.loads(line) for line in trace]
+    assert sum(1 for record in records
+               if record.get('native', {}).get('type') == 'message.part.updated') == 2
+    assert sum(1 for record in records
+               if record.get('native', {}).get('type') == 'session.status') == 1
+    assert sum(1 for record in records if record.get('type') == 'compaction'
+               and record.get('source') == 'harness') == 3
+    assert sum(1 for record in records if record.get('type') == 'session.rebuild') == 1
+    assert not any(record.get('native', {}).get('type') == 'diagnostic'
+                   for record in records)
+
+
 async def empty_skills(*args):
     return []
 
@@ -538,9 +841,11 @@ async def empty_skills(*args):
 @pytest.fixture
 def compression_assistant(tmp_path, monkeypatch):
     contexts = []
+    runs = []
 
     async def stream(self, run):
         contexts.append(run.messages)
+        runs.append(run)
         yield {'type': 'delta', 'text': '已完成。'}
 
     monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
@@ -559,7 +864,7 @@ def compression_assistant(tmp_path, monkeypatch):
             'type': 'project.create', 'projectId': pid,
             'commandId': str(uuid4()), 'payload': {'name': 'compaction'}}).status_code == 200
         assert client.post(root + '/open').status_code == 200
-        yield client, root + '/assistant', contexts
+        yield client, root + '/assistant', contexts, runs
 
 
 def send_turn(client, path, conversation_id, text, turn_id=None):
@@ -572,7 +877,7 @@ def send_turn(client, path, conversation_id, text, turn_id=None):
 
 def test_api_records_local_compaction_timing_trace_and_summary_ref(
         compression_assistant, monkeypatch, tmp_path):
-    client, path, contexts = compression_assistant
+    client, path, contexts, runs = compression_assistant
     monkeypatch.setenv('OPENDIRECTOR_COMPACTION_BUFFER_TOKENS', '120')
     monkeypatch.setenv('OPENDIRECTOR_COMPACTION_KEEP_TOKENS', '100')
     monkeypatch.setenv('OPENDIRECTOR_COMPACTION_EFFECTIVE_WINDOW_TOKENS', '2000')
@@ -607,7 +912,7 @@ def test_api_records_local_compaction_timing_trace_and_summary_ref(
 
 def test_api_summary_write_failure_keeps_conversation_and_records_event(
         compression_assistant, monkeypatch, tmp_path):
-    client, path, contexts = compression_assistant
+    client, path, contexts, runs = compression_assistant
     monkeypatch.setenv('OPENDIRECTOR_COMPACTION_BUFFER_TOKENS', '120')
     monkeypatch.setenv('OPENDIRECTOR_COMPACTION_KEEP_TOKENS', '100')
     monkeypatch.setenv('OPENDIRECTOR_COMPACTION_EFFECTIVE_WINDOW_TOKENS', '2000')
@@ -619,6 +924,10 @@ def test_api_summary_write_failure_keeps_conversation_and_records_event(
     cid = client.get(path).json()['conversationId']
     send_turn(client, path, cid, 'first request ' + 'a' * 600)
     send_turn(client, path, cid, 'second request ' + 'b' * 600)
+    session_directory = runs[-1].native_session_path()
+    session_directory.mkdir(parents=True, exist_ok=True)
+    session_file = session_directory / 'session.json'
+    session_file.write_text(json.dumps({'sessionId': 'native-summary-failure'}))
     turn_id = str(uuid4())
     response = send_turn(client, path, cid, 'third request ' + 'c' * 600, turn_id=turn_id)
     events = [json.loads(line[6:]) for line in response.text.splitlines()
@@ -627,19 +936,37 @@ def test_api_summary_write_failure_keeps_conversation_and_records_event(
     assert reply['status'] == 'complete'
     assert 'summaryRef' not in reply
     assert 'first request' not in '\n'.join(item['content'] for item in contexts[-1])
+    assert runs[-1].rebuild_native_context is False
+    assert session_file.exists()
     timing = json.loads(next(tmp_path.glob(f'**/agent-runs/timing/{turn_id}.json')).read_text())
-    failures = [event for event in timing['summary']['compaction']['events']
+    report = timing['summary']['compaction']
+    failures = [event for event in report['events']
                 if event.get('phase') == 'failed']
     assert len(failures) == 1
     assert failures[0]['reason'] == 'summary_failed'
     assert 'disk full during summary write' in failures[0]['error']
     assert failures[0]['counted'] is False
+    assert report['localCompactionCount'] == 0
+    assert report['sessionRebuildCount'] == 0
+    assert not [event for event in report['events']
+                if event.get('phase') in {'compacted', 'fallback'}
+                or event.get('type') == 'session.rebuild']
     budget = timing['summary']['contextBudget']
     assert budget['summaryRef'] is None
+    assert budget['strategy'] in {'shrunk_recent', 'current_only'}
+    assert budget['compaction']['triggered'] is False
     assert not [event for event in budget['compactionEvents']
-                if event.get('phase') == 'compacted']
+                if event.get('phase') == 'compacted'
+                or event.get('type') == 'session.rebuild']
     assert any(event.get('phase') == 'failed'
                for event in budget['compactionEvents'])
+    trace = next(tmp_path.glob(
+        f'**/agent-runs/{turn_id}.{native.bundled_engine()}.jsonl')).read_text()
+    records = [json.loads(line) for line in trace.splitlines() if line]
+    assert not [record for record in records
+                if record.get('type') == 'session.rebuild'
+                or record.get('phase') in {'compacted', 'fallback'}]
+    assert any(record.get('phase') == 'failed' for record in records)
     saved = client.get(path).json()
     assert all(not message.get('summaryRef') for message in saved['messages'])
     assert [message['text'] for message in saved['messages']

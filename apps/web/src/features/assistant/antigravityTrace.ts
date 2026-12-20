@@ -52,7 +52,10 @@ export function createAntigravityTraceProjection() {
       let record: AntigravityRecord;
       try { record = JSON.parse(line); } catch { continue; }
       const event = record?.native;
-      if (!event || typeof event !== "object") continue;
+      if (!event || typeof event !== "object") {
+        if (record && typeof record === "object" && typeof record.type === "string") rows.push(record);
+        continue;
+      }
       if (event.event === "init") continue;
       if (event.event === "step_update") {
         const step = event.step_update ?? {};

@@ -182,13 +182,13 @@ class ModelGateway:
         self.completed_requests = 0
         self.usage_reported_requests = 0
         self._cache_reported = False
-        self._cache_miss = 0
         self._totals = {
             "promptTokens": 0,
             "completionTokens": 0,
             "totalTokens": 0,
             "cachedPromptTokens": 0,
             "cacheWritePromptTokens": 0,
+            "cacheMissPromptTokens": 0,
             "reasoningTokens": 0,
         }
 
@@ -202,11 +202,6 @@ class ModelGateway:
             "usageReportedRequests": self.usage_reported_requests,
             **self._totals,
             "cacheHitRate": hit_rate,
-            "dedupCacheReadTokens": cached,
-            "dedupCacheCreationTokens": self._totals["cacheWritePromptTokens"],
-            "dedupInputTokens": self._cache_miss if self._cache_reported else prompt,
-            "turnCacheReadMatchesResult": self._cache_reported,
-            "turnCostUsd": None,
         }
 
     def close(self) -> dict[str, int | float | None]:
@@ -225,7 +220,6 @@ class ModelGateway:
         self.usage_reported_requests += 1
         if "cachedPromptTokens" in usage:
             self._cache_reported = True
-        self._cache_miss += usage.get("cacheMissPromptTokens", 0)
         for key in self._totals:
             self._totals[key] += usage.get(key, 0)
 

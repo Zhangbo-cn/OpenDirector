@@ -261,7 +261,8 @@ CLAUDE_PROTOCOL = frozenset({'claude', 'workbuddy'})
 
 EVENT_TYPES = {
     'opencode': {'step_start', 'step_finish', 'tool_use', 'text', 'reasoning',
-                 'error', 'diagnostic', 'session', 'compaction'},
+                 'error', 'diagnostic', 'session', 'compaction',
+                 'message.part.updated', 'session.status'},
     'codex': {'thread.started', 'turn.started', 'turn.completed', 'turn.failed',
               'item.started', 'item.updated', 'item.completed', 'error', 'compaction'},
     'claude': {'system', 'assistant', 'user', 'result', 'stream_event', 'error', 'compaction'},
@@ -310,6 +311,8 @@ def event_like(runtime: str, raw: dict) -> bool:
     if runtime == 'opencode' and kind == 'text':
         part = raw.get('part')
         return isinstance(part, dict) and isinstance(part.get('text'), str)
+    if runtime == 'opencode' and kind in {'message.part.updated', 'session.status'}:
+        return bool(compaction.detect_compaction(runtime, raw))
     if runtime == 'pi' and kind.startswith('message_'):
         return isinstance(raw.get('message'), dict)
     if runtime == 'antigravity' and kind == 'step_update':
@@ -634,7 +637,12 @@ class NativeRuntime:
                                 if runtime == 'codex' and raw['type'] == 'thread.started':
                                     reported_session = raw.get('thread_id')
                                 elif runtime == 'opencode':
-                                    reported_session = raw.get('sessionID') or reported_session
+                                    properties = raw.get('properties') if isinstance(raw.get('properties'), dict) else {}
+                                    part = raw.get('part') if isinstance(raw.get('part'), dict) else {}
+                                    reported_session = (raw.get('sessionID')
+                                                        or properties.get('sessionID')
+                                                        or part.get('sessionID')
+                                                        or reported_session)
                                 elif runtime in CLAUDE_PROTOCOL:
                                     reported_session = raw.get('session_id') or reported_session
                                 elif runtime == 'pi' and raw['type'] == 'session':
