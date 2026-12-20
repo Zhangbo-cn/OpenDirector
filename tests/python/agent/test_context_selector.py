@@ -8,6 +8,7 @@ from opendirector.agent.budget import ContextBudgetError
 from opendirector.agent.context_selector import (
     LAYER_ORDER,
     SUMMARY_SECTIONS,
+    _unique_append,
     select_context,
 )
 
@@ -441,3 +442,66 @@ def test_budget_compresses_the_rolling_summary_before_failing(tmp_path):
     assert failure.stats['layers']['current']['tokens'] > 0
     assert failure.stats['layerOrder'] == list(LAYER_ORDER)
     assert too_small.stats['strategy'] == 'compressed_summary'
+
+
+def test_degraded_prior_summary_inside_recent_window_does_not_duplicate_turns(tmp_path):
+    history = []
+    for index in range(8):
+        history.append(message('user', f'older request {index} ' + 'u' * 300,
+                               message_id=f'older-{index}'))
+        history.append(message('assistant', f'older reply {index} ' + 'a' * 300))
+    history.append(message('user', 'first current ' + 'c' * 100, message_id='first-current'))
+    full = select_context(history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+                          preferences=None, runtime='deepseek', budget=1_000_000)
+    degraded = None
+    for budget in range(full.stats['bytes'], 1000, -100):
+        candidate = select_context(history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+                                   preferences=None, runtime='deepseek', budget=budget)
+        if candidate.stats['strategy'] == 'shrunk_recent' and candidate.stats['recentTurns'] == 2:
+            degraded = candidate
+            break
+    assert degraded is not None
+    assert degraded.summary_ref['throughTurnId'] == 'older-5'
+    assert degraded.summary_ref['turnCount'] == 6
+    prior_summaries = [degraded.summary]
+    history.extend([
+        message('assistant', 'reply to first current'),
+        message('user', 'second current', message_id='second-current'),
+    ])
+
+    selection = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences=None,
+        runtime='deepseek',
+        budget=100_000,
+        prior_summaries=prior_summaries,
+    )
+    assert selection.stats['strategy'] == 'summary'
+    assert selection.stats['summaryTurns'] == 6
+    assert selection.stats['omittedTurns'] == 6
+    assert selection.stats['recentTurns'] == 3
+    assert selection.summary_ref == {
+        'id': degraded.summary['id'],
+        'throughTurnId': 'older-5',
+        'turnCount': 6,
+    }
+    summary_text = selection.messages[0]['content']
+    recent_text = '\n'.join(item['content'] for item in selection.messages[1:])
+    assert 'older request 5' in summary_text
+    assert 'older request 5' not in recent_text
+    assert recent_text.count('older request 6') == 1
+    assert recent_text.count('older request 7') == 1
+
+
+@pytest.mark.parametrize('limit, expected_length', [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)])
+def test_unique_append_respects_small_section_limits(limit, expected_length):
+    merged = _unique_append(['a', 'b'], ['c', 'd', 'e', 'f'], limit)
+    assert len(merged) == expected_length
+    assert len(set(merged)) == len(merged)
+    if expected_length >= 2:
+        assert merged[-1] == 'f'
+    if limit in {1, 2, 3}:
+        assert any('earlier entries omitted' in line for line in merged)

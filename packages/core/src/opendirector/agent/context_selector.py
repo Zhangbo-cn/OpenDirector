@@ -9,7 +9,13 @@ from uuid import UUID, uuid5
 
 from pydantic import ValidationError
 
-from opendirector.agent.budget import ContextBudgetError, context_budget_bytes, estimate_context
+from opendirector.agent.budget import (
+    ContextBudgetError,
+    context_budget_bytes,
+    estimate_context,
+    format_bytes,
+    omitted_note,
+)
 from opendirector.agent.references import TurnReference
 from opendirector.agent.tools import runtime_instructions
 
@@ -47,17 +53,6 @@ class Selection:
     summary_ref: dict | None
     summary_changed: bool
     rebuild: bool
-
-
-def _format_bytes(size: int) -> str:
-    if size < 1024 * 1024:
-        return f'{size / 1024:.0f} KB'
-    return f'{size / 1048576:.1f} MB'
-
-
-def _omitted_note(turns: int) -> str:
-    label = 'turn' if turns == 1 else 'turns'
-    return f'Earlier {turns} {label} omitted to fit the context budget.'
 
 
 def _first_line(value: Any, limit: int = 160) -> str:
@@ -418,10 +413,17 @@ def _unique_append(lines: list[str], values: list[str], limit: int) -> list[str]
     for value in values:
         if value and value not in merged:
             merged.append(value)
+    if limit <= 0:
+        return []
     if len(merged) > limit:
-        head = merged[:max(1, limit // 4)]
-        tail = merged[-(limit - len(head)):]
-        merged = [*head, f'… {len(merged) - len(head) - len(tail)} earlier entries omitted', *tail]
+        if limit == 1:
+            return [f'… {len(merged)} earlier entries omitted']
+        head_count = 0 if limit == 2 else max(1, (limit - 1) // 4)
+        tail_count = limit - 1 - head_count
+        head = merged[:head_count]
+        tail = merged[-tail_count:] if tail_count else []
+        omitted = len(merged) - head_count - tail_count
+        merged = [*head, f'… {omitted} earlier entries omitted', *tail]
     return merged
 
 
@@ -602,12 +604,7 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
         if message.get('status') not in {'queued', 'cancelled', 'streaming'}
     ])
     recent_limit = max(0, recent_turns)
-    if recent_limit:
-        summary_turns = historical[:-recent_limit] if len(historical) > recent_limit else []
-        recent = historical[-recent_limit:] if historical else []
-    else:
-        summary_turns = list(historical)
-        recent = []
+    cutoff = len(historical) - recent_limit if recent_limit else len(historical)
     prior = prior_summaries[-1] if prior_summaries else None
     if prior is not None and not isinstance(prior, dict):
         prior = None
@@ -618,10 +615,13 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
                         if _turn_user_id(turn) == str(prior_through)), None)
         if covered is None:
             prior = None
-    if covered is not None and covered >= len(summary_turns) - 1:
-        turns_to_summarize = []
-    elif covered is not None:
-        turns_to_summarize = historical[covered + 1:len(historical) - len(recent)]
+        else:
+            cutoff = max(cutoff, covered + 1)
+    cutoff = max(0, min(cutoff, len(historical)))
+    summary_turns = historical[:cutoff]
+    recent = historical[cutoff:]
+    if covered is not None:
+        turns_to_summarize = historical[covered + 1:cutoff] if covered + 1 < cutoff else []
     else:
         turns_to_summarize = list(summary_turns)
     summary = None
@@ -677,7 +677,7 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
                 tombstones += len(record['tombstones'])
         final_current = dict(current_obj)
         if note_turns and include_note:
-            note = _omitted_note(note_turns)
+            note = omitted_note(note_turns)
             content = final_current.get('content')
             final_current['content'] = note if content is None else f'{note}\n{content}'
         messages.append(final_current)
@@ -805,5 +805,5 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
         'tombstones': len(current_rendered['tombstones']),
     }
     raise ContextBudgetError(
-        f'本轮上下文约 {_format_bytes(estimate.bytes)}，超过请求预算 {_format_bytes(limit)}。'
+        f'本轮上下文约 {format_bytes(estimate.bytes)}，超过请求预算 {format_bytes(limit)}。'
         '请先精简当前消息，或移除部分附件或引用；也可新建对话或清理已归档对话后重试。', stats)

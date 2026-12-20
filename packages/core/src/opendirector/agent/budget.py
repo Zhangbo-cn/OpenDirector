@@ -66,12 +66,12 @@ def _drop_boundaries(messages: list[dict]) -> list[int]:
     return boundaries
 
 
-def _omitted_note(turns: int) -> str:
+def omitted_note(turns: int) -> str:
     label = 'turn' if turns == 1 else 'turns'
     return f'Earlier {turns} {label} omitted to fit the context budget.'
 
 
-def _format_bytes(size: int) -> str:
+def format_bytes(size: int) -> str:
     if size < 1024 * 1024:
         return f'{size / 1024:.0f} KB'
     return f'{size / 1048576:.1f} MB'
@@ -80,7 +80,7 @@ def _format_bytes(size: int) -> str:
 def _selected_messages(messages: list[dict], boundary: int, omitted: int) -> list[dict]:
     selected = [dict(message) for message in messages[boundary:]]
     if omitted and selected:
-        note = _omitted_note(omitted)
+        note = omitted_note(omitted)
         last = selected[-1]
         content = last.get('content')
         last['content'] = note if content is None else f'{note}\n{content}'
@@ -124,7 +124,7 @@ def fit_context(messages: list[dict], *, budget: int | None = None,
             stats = {'bytes': estimate.bytes, 'tokensEstimate': estimate.tokens,
                      'omittedTurns': omitted, 'reserve': reserved, 'limit': limit}
             raise ContextBudgetError(
-                f'本轮上下文约 {_format_bytes(estimate.bytes)}，超过请求预算 {_format_bytes(limit)}。'
+                f'本轮上下文约 {format_bytes(estimate.bytes)}，超过请求预算 {format_bytes(limit)}。'
                 '请先精简当前消息，或移除部分附件或引用；也可新建对话或清理已归档对话后重试。', stats)
         omitted += 1
     stats = {'bytes': estimate.bytes, 'tokensEstimate': estimate.tokens,

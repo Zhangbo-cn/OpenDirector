@@ -561,7 +561,6 @@ export function CreationAssetList({
     editor_document: "canvasNodes.assets.role.editorDocument",
     asset_provenance: "canvasNodes.assets.role.assetProvenance",
     undo_history: "canvasNodes.assets.role.undoHistory",
-    conversation_reference: "canvasNodes.assets.role.conversationReference",
     unresolved_reference: "canvasNodes.assets.role.unresolvedReference",
   };
   return (

@@ -217,7 +217,6 @@ export const canvasNodes = {
   "canvasNodes.assets.role.editorDocument": "编辑文档",
   "canvasNodes.assets.role.assetProvenance": "素材来源",
   "canvasNodes.assets.role.undoHistory": "画布撤销/重做记录",
-  "canvasNodes.assets.role.conversationReference": "对话引用",
   "canvasNodes.assets.role.unresolvedReference": "尚未解析的参考",
   "canvasNodes.assets.title": "资产列表",
   "canvasNodes.assets.deleteTitle": "永久删除资产",
