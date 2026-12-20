@@ -41,6 +41,9 @@ class RunContext:
     on_dispatched: Callable[[], Awaitable[None]] | None = field(default=None, repr=False, compare=False)
     # Changed editor versions acknowledged by business tools during this turn.
     edited_documents: dict[str, int] = field(default_factory=dict)
+    session_fingerprint: dict | None = None
+    resume_fingerprint: dict | None = None
+    compaction_events: list[dict] = field(default_factory=list)
 
     def native_session_path(self) -> Path | None:
         if self.conversation_id is None:
@@ -63,9 +66,24 @@ class RunContext:
         if directory is None or not (directory / 'session.json').is_file():
             return None
         saved = json.loads((directory / 'session.json').read_text(encoding='utf-8'))
-        if saved['selection'] == selection and saved['messages'] == len(self.messages) - 1:
+        if saved.get('selection') != selection:
+            return None
+        if saved.get('fingerprint') is not None:
+            if self.resume_fingerprint is None or saved['fingerprint'] != self.resume_fingerprint:
+                return None
+            return saved
+        if saved.get('messages') == len(self.messages) - 1:
             return saved
         return None
+
+    def invalidate_native_session(self) -> None:
+        directory = self.native_session_path()
+        if directory is None:
+            return
+        try:
+            (directory / 'session.json').unlink()
+        except OSError:
+            return
 
     def native_session_directory(self) -> Path | None:
         directory = self.native_session_path()
@@ -113,4 +131,5 @@ class RunContext:
             write_json(directory / 'session.json', {'sessionId': session_id, 'selection': selection,
                 'messages': len(self.messages) + 1,
                 'workTurnId': str(work_turn_id) if work_turn_id else None,
-                **({'directory': str(engine_directory)} if engine_directory is not None else {})})
+                **({'directory': str(engine_directory)} if engine_directory is not None else {}),
+                **({'fingerprint': self.session_fingerprint} if self.session_fingerprint is not None else {})})

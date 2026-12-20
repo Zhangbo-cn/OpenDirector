@@ -13,7 +13,7 @@ from urllib.request import getproxies
 from uuid import UUID, uuid4
 
 from opendirector.agent.model_gateway import ModelGateway
-from opendirector.agent import antigravity, cli_transport, deepseek, pi, windows_powershell
+from opendirector.agent import antigravity, cli_transport, compaction, deepseek, pi, windows_powershell
 from opendirector.agent.cli_discovery import cli_executable
 from opendirector.agent.context import RunContext
 from opendirector.agent.canvas_links import canvas_link_rule
@@ -261,15 +261,15 @@ CLAUDE_PROTOCOL = frozenset({'claude', 'workbuddy'})
 
 EVENT_TYPES = {
     'opencode': {'step_start', 'step_finish', 'tool_use', 'text', 'reasoning',
-                 'error', 'diagnostic', 'session'},
+                 'error', 'diagnostic', 'session', 'compaction'},
     'codex': {'thread.started', 'turn.started', 'turn.completed', 'turn.failed',
-              'item.started', 'item.updated', 'item.completed', 'error'},
-    'claude': {'system', 'assistant', 'user', 'result', 'stream_event', 'error'},
-    'workbuddy': {'system', 'assistant', 'user', 'result', 'stream_event', 'error'},
+              'item.started', 'item.updated', 'item.completed', 'error', 'compaction'},
+    'claude': {'system', 'assistant', 'user', 'result', 'stream_event', 'error', 'compaction'},
+    'workbuddy': {'system', 'assistant', 'user', 'result', 'stream_event', 'error', 'compaction'},
     'pi': {'session', 'agent_start', 'agent_end', 'agent_settled', 'turn_start', 'turn_end',
            'message_start', 'message_update', 'message_end', 'tool_execution_start',
            'tool_execution_update', 'tool_execution_end', 'compaction_start',
-           'compaction_end', 'auto_retry_start', 'auto_retry_end'},
+           'compaction_end', 'compaction', 'auto_retry_start', 'auto_retry_end'},
     'antigravity': {'init', 'step_update', 'result', 'error'},
 }
 
@@ -690,11 +690,21 @@ class NativeRuntime:
                 native_calls = {}
                 pi_state = {}
                 antigravity_state = {'redact': lambda text: redacted(text, config, token)}
+                compaction_tracker = compaction.CompactionTracker()
+                invalidated_session = False
                 with (run_dir / f'{turn_id}.{runtime}.jsonl').open('a', encoding='utf-8') as trace:
                     while (event := await queue.get()) is not None:
                         trace.write(json.dumps(event, ensure_ascii=False) + '\n')
                         trace.flush()
                         if 'native' in event:
+                            normalized = compaction_tracker.observe(runtime, event['native'])
+                            for record in normalized:
+                                trace.write(json.dumps(record, ensure_ascii=False) + '\n')
+                                trace.flush()
+                                run.compaction_events.append(record)
+                            if compaction_tracker.rebuild_required and not invalidated_session:
+                                run.invalidate_native_session()
+                                invalidated_session = True
                             if reported := reported_model(runtime, event['native']):
                                 yield {'type': 'model', 'model': reported}
                             for item in (deepseek.events(event['native'], native_calls) if runtime == 'deepseek'
@@ -711,7 +721,9 @@ class NativeRuntime:
                     completed_session = await pump
                     if runtime == 'pi':
                         pi.finish(pi_state)
-                    if completed_session:
+                    if compaction_tracker.rebuild_required:
+                        run.invalidate_native_session()
+                    elif completed_session:
                         run.save_native_session(completed_session, selection,
                             engine_directory=native_work,
                             work_turn_id=UUID(native_work.parent.name))
