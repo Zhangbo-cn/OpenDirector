@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: models selected at the parent address are not shown under the retained modal address
+
+1 !== 0
+
+    at file:///home/ubuntu/projects/OpenDirector/.claude/worktrees/pr-561-followup/tests/browser/model_connection.mjs:1156:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

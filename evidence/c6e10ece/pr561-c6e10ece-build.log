@@ -1,0 +1,60 @@
+
+> opendirector@0.1.8 build
+> npm run check:brands && tsc --noEmit && vite build
+
+
+> opendirector@0.1.8 check:brands
+> node scripts/check-brand-assets.ts
+
+Checked 33 provider presets and 42 project badges
+vite v6.4.4 building for production...
+transforming...
+✓ 1090 modules transformed.
+rendering chunks...
+computing gzip size...
+../../dist/assets/vllm-color-Cl2t7Zc5.svg                    0.29 kB │ gzip:   0.23 kB
+../../dist/assets/openrouter-CurrtRVf.svg                    0.38 kB │ gzip:   0.28 kB
+../../dist/assets/kimi-color-DVf8-9HA.svg                    0.78 kB │ gzip:   0.48 kB
+../../dist/assets/breezeblue-Bj-FRzCz.webp                   0.94 kB
+../../dist/assets/bytedance-color-B7_SkU6P.svg               0.95 kB │ gzip:   0.52 kB
+../../dist/assets/qwen-color-DRBJ5ZcH.svg                    1.02 kB │ gzip:   0.43 kB
+../../dist/assets/motion-templates/LICENSE                   1.08 kB
+../../dist/assets/minimax-color-Biqm0yXu.svg                 1.57 kB │ gzip:   0.69 kB
+../../dist/index.html                                        1.93 kB │ gzip:   0.89 kB
+../../dist/assets/deepseek-color-CKGEh-yG.svg                2.17 kB │ gzip:   1.13 kB
+../../dist/assets/kling-color-Z5SiEMvJ.svg                   2.25 kB │ gzip:   0.85 kB
+../../dist/NOTICE                                            2.42 kB
+../../dist/assets/qwen-SUO_Q6xO.webp                         2.83 kB
+../../dist/assets/m-a-p-BtguPXSp.webp                        3.14 kB
+../../dist/assets/zhipu-color-BfIB4p8x.svg                   3.60 kB │ gzip:   1.43 kB
+../../dist/assets/minimaxai-DGx1gdvT.webp                    4.19 kB
+../../dist/assets/jiuwenswarm-CLYP6aTi.svg                   6.81 kB │ gzip:   2.93 kB
+../../dist/assets/wan-ai-DOqVBRzM.webp                       6.93 kB
+../../dist/assets/openmoss-team-BzLBzssH.webp                9.08 kB
+../../dist/LICENSE                                          11.36 kB
+../../dist/THIRD_PARTY_LICENSES.txt                        152.80 kB │ gzip:  15.94 kB
+../../dist/assets/canvas-en-US-BfXRv5Dk.webp               152.97 kB
+../../dist/assets/canvas-zh-CN-CRMsmBME.webp               153.55 kB
+../../dist/assets/motion-templates/three.min.js            743.28 kB
+../../dist/assets/open_director_logo-VLFVt7VI.png          815.38 kB
+../../dist/assets/open_director_logo_anim-CvdEwcN7.gif   1,590.06 kB
+../../dist/assets/DirectorStage-w6RYoqyL.css                 4.02 kB │ gzip:   1.23 kB
+../../dist/assets/index-Bo7AgbAK.css                         8.04 kB │ gzip:   2.27 kB
+../../dist/assets/mermaid-GHXKKRXX-B5JTE_jl.css            501.76 kB │ gzip:  90.67 kB
+../../dist/assets/__vite-browser-external-ke9ZaMpT.js        0.13 kB │ gzip:   0.14 kB
+../../dist/assets/highlighted-body-OFNGDK62-Cpyfck_z.js      0.48 kB │ gzip:   0.34 kB
+../../dist/assets/mp4Export-C0Nj7Urb.js                      2.31 kB │ gzip:   1.16 kB
+../../dist/assets/timelineRender-Djr7NQQ4.js                 4.33 kB │ gzip:   1.93 kB
+../../dist/assets/custom-coder-OfRxdyEd.js                 160.56 kB │ gzip:  43.94 kB
+../../dist/assets/index-Cf_Nw5CH.js                        250.78 kB │ gzip:  62.19 kB
+../../dist/assets/id3-L12M2Vd5.js                          348.68 kB │ gzip:  90.42 kB
+../../dist/assets/DirectorStage-CR5gdgMQ.js                575.28 kB │ gzip: 144.99 kB
+../../dist/assets/mediabunny-aac-encoder-CQtzHC4W.js       992.43 kB │ gzip: 256.90 kB
+../../dist/assets/index-Cka1no-b.js                      1,235.35 kB │ gzip: 360.40 kB
+../../dist/assets/mermaid-GHXKKRXX-PPU012iV.js           2,248.37 kB │ gzip: 676.27 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 10.16s

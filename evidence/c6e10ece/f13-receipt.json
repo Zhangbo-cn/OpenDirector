@@ -1,0 +1,60 @@
+{
+  "candidate": "c6e10ece438890e643c63a6f8ddbab96d1bad786",
+  "tree": "e466254074cee9b7c89b4e6529d3e43324c8f6cd",
+  "base": "ce7bfc8cca58189d00a5dd32dcaa8418832e0c9d",
+  "originMain": "ce7bfc8cca58189d00a5dd32dcaa8418832e0c9d",
+  "mergeTree": "e466254074cee9b7c89b4e6529d3e43324c8f6cd",
+  "recordedAt": "2026-12-20T03:22:20.151Z",
+  "baseUrl": "http://127.0.0.1:5188",
+  "discovery": "route mocks on /api/model-configs/discover and discover-many with synthetic model IDs; fixture stores no provider credentials",
+  "checks": {
+    "parentUrl": "http://127.0.0.1:12345/f13-parent/8291309f",
+    "parentModel": "f13-parent-chat-8291309f",
+    "modalUrl": "http://127.0.0.1:12346/f13-modal/8291309f",
+    "modalModel": "f13-modal-chat-8291309f",
+    "rejectedVideoModel": "f13-invalid-video-8291309f",
+    "retriedVideoModel": "MiniMax-H3",
+    "partialSavedRows": [
+      {
+        "kind": "agent",
+        "modelId": "f13-modal-chat-8291309f",
+        "providerId": "452b4ec6-a928-4316-b01f-6cc66537f476"
+      }
+    ],
+    "reopened": {
+      "url": "http://127.0.0.1:12346/f13-modal/8291309f",
+      "proxyMode": "system",
+      "autoCheck": false,
+      "parentModelShown": 0,
+      "modalModelChecked": true
+    },
+    "retryBody": {
+      "url": "http://127.0.0.1:12346/f13-modal/8291309f",
+      "providerId": "452b4ec6-a928-4316-b01f-6cc66537f476",
+      "entries": [
+        {
+          "kind": "video",
+          "modelIds": [
+            "MiniMax-H3"
+          ]
+        }
+      ],
+      "parentModelSubmitted": false
+    },
+    "finalRows": [
+      {
+        "providerId": "452b4ec6-a928-4316-b01f-6cc66537f476",
+        "kind": "agent",
+        "modelId": "f13-modal-chat-8291309f"
+      },
+      {
+        "providerId": "452b4ec6-a928-4316-b01f-6cc66537f476",
+        "kind": "video",
+        "modelId": "MiniMax-H3"
+      }
+    ]
+  },
+  "providerId": "452b4ec6-a928-4316-b01f-6cc66537f476",
+  "errors": [],
+  "video": "/tmp/pr561-evidence/c6e10ece/f13-c6e10ece.webm"
+}
