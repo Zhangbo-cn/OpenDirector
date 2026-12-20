@@ -1,0 +1,6 @@
+PR: https://github.com/ThinkFlowLab/OpenDirector/pull/1104
+Candidate head: c6e10ece438890e643c63a6f8ddbab96d1bad786
+Base/origin main: ce7bfc8cca58189d00a5dd32dcaa8418832e0c9d
+Command: PR_NUMBER=1104 EVIDENCE_PREFIX=evidence/c6e10ece ATTACHMENT_IDS=39fd912f,af0d65b7 node /tmp/verify_followup_rendered_body.mjs
+Checks: 14/14 evidence images complete with naturalWidth>0 (1440x1000); both inline MP4 videos present with controls, error null, and played with currentTime>1.2s and paused=false during playback (played readyState 3/4, played duration 19.24s / 20.68s).
+Outputs: rendered-verification-1104.json (sanitized), rendered-verification-1104.log, rendered-pr-1104.png

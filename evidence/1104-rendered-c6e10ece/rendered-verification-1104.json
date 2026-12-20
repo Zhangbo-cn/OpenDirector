@@ -1,0 +1,127 @@
+{
+  "url": "https://github.com/ThinkFlowLab/OpenDirector/pull/1104",
+  "evidencePrefix": "evidence/c6e10ece",
+  "attachmentIds": [
+    "39fd912f",
+    "af0d65b7"
+  ],
+  "imageCount": 14,
+  "images": [
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/zh-CN-wizard-current.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/zh-CN-wizard-footer.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/en-US-wizard-current.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/zh-CN-wizard-harness.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/zh-CN-wizard-mode-selected.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/zh-CN-wizard-reloaded-models.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/f13-01-parent-address-model.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/f13-02-modal-address-selection.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/f13-03-modal-partial-receipt.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/f13-04-parent-non-identity-edits.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/f13-05-modal-reopened-retained.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/f13-06-modal-fixed-selection.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/f13-07-retry-chat-saved.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    },
+    {
+      "src": "https://raw.githubusercontent.com/Zhangbo-cn/OpenDirector/assets/pr-561-evidence/evidence/c6e10ece/f13-08-retry-video-saved.png",
+      "complete": true,
+      "naturalWidth": 1440,
+      "naturalHeight": 1000
+    }
+  ],
+  "videos": [
+    {
+      "src": "https://private-user-images.githubusercontent.com/60600082/749936315-39fd912f-b440-4954-8ef6-ee264704c0e4.mp4?<query redacted>",
+      "controls": true,
+      "duration": null,
+      "readyState": 0,
+      "error": null,
+      "played": {
+        "currentTime": 1.216506,
+        "paused": false,
+        "readyState": 3,
+        "duration": 19.24,
+        "controls": true,
+        "error": null
+      }
+    },
+    {
+      "src": "https://private-user-images.githubusercontent.com/60600082/749936338-af0d65b7-510a-4174-b2f2-ea16c196810c.mp4?<query redacted>",
+      "controls": true,
+      "duration": null,
+      "readyState": 0,
+      "error": null,
+      "played": {
+        "currentTime": 1.200883,
+        "paused": false,
+        "readyState": 4,
+        "duration": 20.68,
+        "controls": true,
+        "error": null
+      }
+    }
+  ]
+}
