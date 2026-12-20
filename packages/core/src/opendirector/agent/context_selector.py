@@ -920,7 +920,7 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
     def compaction_stats() -> dict:
         return {
             **config.as_dict(),
-            'triggered': bool(triggered or fallback_reason),
+            'triggered': bool(summary_failure is None and (triggered or fallback_reason)),
             'fallback': fallback_reason,
             'events': [dict(event) for event in events],
         }
@@ -950,8 +950,9 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
             'compaction': compaction_stats(),
             'compactionEvents': [dict(event) for event in events],
         }
-        rebuild = bool(omitted or degradation or summary or any(
-            event.get('type') == 'session.rebuild' for event in events))
+        rebuild = False if summary_failure is not None else bool(
+            omitted or degradation or summary or any(
+                event.get('type') == 'session.rebuild' for event in events))
         return Selection(messages=messages, stats=stats, summary=summary, summary_ref=_summary_ref(summary),
                          summary_changed=summary_changed, rebuild=rebuild,
                          compaction_events=tuple(dict(event) for event in events))
@@ -960,7 +961,12 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
         return _estimate(messages, reserved) > limit
 
     full_latest = True
-    strategy = 'summary' if summary else 'full'
+    if summary:
+        strategy = 'summary'
+    elif summary_failure is not None:
+        strategy = 'shrunk_recent' if recent else 'current_only'
+    else:
+        strategy = 'full'
     initial_note_turns = 0 if summary is not None else len(summary_turns)
     messages, tags, tombstones = assemble(recent, full_latest=full_latest, summary_obj=summary,
                                           summary_limit=None, state=state_msg,

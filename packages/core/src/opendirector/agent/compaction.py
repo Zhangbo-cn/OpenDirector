@@ -331,9 +331,10 @@ def compaction_event(*, source: str, phase: str, harness: str | None = None,
         'harness': harness,
         'evidence': evidence or {'source': source},
         'sessionRebuild': bool(session_rebuild),
-        'cacheCost': cache_cost_value,
         'counted': bool(counted),
     }
+    if cache_cost_value is not None:
+        record['cacheCost'] = cache_cost_value
     if before_tokens is not None:
         record['beforeTokens'] = before_tokens
     if after_tokens is not None:
@@ -347,15 +348,17 @@ def compaction_event(*, source: str, phase: str, harness: str | None = None,
 def session_rebuild_event(*, source: str, harness: str | None, reason: str | None,
                           evidence: dict | None = None,
                           cache_cost_value: dict | None = None) -> dict:
-    return {
+    record = {
         'type': 'session.rebuild',
         'event': 'session.rebuild',
         'source': source,
         'harness': harness,
         'reason': reason,
         'evidence': evidence or {'source': source},
-        'cacheCost': cache_cost_value,
     }
+    if cache_cost_value is not None:
+        record['cacheCost'] = cache_cost_value
+    return record
 
 
 def failure_event(*, runtime: str | None, error: str | Exception,
@@ -598,7 +601,22 @@ def detect_compaction(runtime: str, raw: dict) -> list[dict]:
             kind = str(update.get('sessionUpdate') or update.get('kind') or '')
             time_compacting = update.get('time_compacting', update.get('timeCompacting'))
             if 'compact' in kind.lower() or time_compacting is not None:
-                entries.append({
+                identity = next((
+                    source.get(key) for source in (update, params)
+                    for key in ('compactionId', 'compaction_id', 'eventId', 'event_id',
+                                'messageId', 'message_id')
+                    if source.get(key) is not None), None)
+                if identity is None:
+                    identity = raw.get('id')
+                tokens_before = next((
+                    source.get(key) for source in (update, params)
+                    for key in ('tokensBefore', 'tokens_before')
+                    if source.get(key) is not None), None)
+                tokens_after = next((
+                    source.get(key) for source in (update, params)
+                    for key in ('tokensAfter', 'tokens_after')
+                    if source.get(key) is not None), None)
+                entry = {
                     'kind': 'deepseek.compaction_update',
                     'phase': 'update',
                     'active': False,
@@ -607,7 +625,14 @@ def detect_compaction(runtime: str, raw: dict) -> list[dict]:
                     'blockType': kind or None,
                     'timeCompacting': time_compacting,
                     'sessionId': params.get('sessionId'),
-                })
+                }
+                if identity is not None:
+                    entry['eventId'] = identity
+                if tokens_before is not None:
+                    entry['tokensBefore'] = tokens_before
+                if tokens_after is not None:
+                    entry['tokensAfter'] = tokens_after
+                entries.append(entry)
     elif 'compact' in event_type.lower():
         entries.append({
             'kind': f'{runtime}.compaction',
@@ -655,8 +680,7 @@ class CompactionTracker:
         if kind == 'pi.compaction_end':
             if self._pi_open > 0:
                 self._pi_open -= 1
-                return False
-            return True
+            return False
         if kind == 'pi.compaction':
             if self._pi_pairs > 0 or self._pi_entries > 0:
                 return False
@@ -692,7 +716,16 @@ class CompactionTracker:
                     evidence_key = (kind, entry.get('messageId') or key)
                 counted = evidence_key not in self._counted
             elif kind.startswith('deepseek.'):
-                evidence_key = (kind, entry.get('sessionId') or key)
+                if entry.get('eventId') is not None:
+                    evidence_key = (
+                        'deepseek', entry.get('sessionId'), entry['eventId'])
+                else:
+                    evidence_key = (
+                        'deepseek', entry.get('sessionId'), kind,
+                        entry.get('timeCompacting'),
+                        entry.get('tokensBefore'), entry.get('tokensAfter'),
+                        _canonical_hash(raw),
+                    )
                 counted = evidence_key not in self._counted
             else:
                 evidence_key = (kind, key)
