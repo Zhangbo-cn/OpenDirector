@@ -431,7 +431,11 @@ export function CreationAssetList({
       json("POST", { assetIds: ids }),
     );
     const onlyUndo = impact.usage.every((entry) =>
-      entry.reasons.every((reason) => reason.type === "undo_history"),
+      entry.reasons.every(
+        (reason) =>
+          reason.type === "undo_history" ||
+          reason.type === "conversation_reference",
+      ),
     );
     if (!impact.canDelete && onlyUndo)
       impact = await request<Impact>(
@@ -557,6 +561,7 @@ export function CreationAssetList({
     editor_document: "canvasNodes.assets.role.editorDocument",
     asset_provenance: "canvasNodes.assets.role.assetProvenance",
     undo_history: "canvasNodes.assets.role.undoHistory",
+    conversation_reference: "canvasNodes.assets.role.conversationReference",
     unresolved_reference: "canvasNodes.assets.role.unresolvedReference",
   };
   return (

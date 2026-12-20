@@ -101,6 +101,8 @@ export interface ChatMessage {
   sources?: ChatSource[];
   plan?: ChatPlanEntry[];
   runtime?: AgentRuntime;
+  author?: string;
+  summaryRef?: { id: string; throughTurnId: string | null; turnCount: number };
   tools?: ChatTool[];
   id: string;
   role: "user" | "assistant";
@@ -138,6 +140,9 @@ export interface ChatAsset {
   type: string;
   size: number;
   fingerprint: string;
+  revision?: number;
+  kind?: string;
+  assetRef?: { assetId: string; revision: number; fingerprint: string; kind: string };
 }
 export interface ChatDraft {
   conversationId?: string;

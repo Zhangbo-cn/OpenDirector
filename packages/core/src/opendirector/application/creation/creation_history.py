@@ -446,6 +446,17 @@ class CreationHistory:
                                     references.extend(asset_references(previous[obj.id]))
                     for key in {ref.assetId for ref in references} & statuses.keys():
                         statuses[key]['reasons'].append(dict(type='undo_history', id=str(record.command.commandId)))
+        try:
+            from opendirector.agent.conversations import conversation_asset_references
+            project_path = self.projects._published_manifest(snapshot.project.id)[0]
+            conversation_refs = conversation_asset_references(project_path)
+        except Exception:
+            conversation_refs = {}
+        for key, status in statuses.items():
+            for conversation_id in sorted(conversation_refs.get(str(key), ())):
+                reason = dict(type='conversation_reference', id=conversation_id)
+                if reason not in status['reasons']:
+                    status['reasons'].append(reason)
         for status in statuses.values():
             status['used'] = bool(status['reasons'])
         return statuses
@@ -461,7 +472,9 @@ class CreationHistory:
         statuses = self._usage_many(snapshot, ids, include_history=not clear_history)
         usage = [statuses[key] for key in ids]
         fingerprint = digest(Preview(snapshot=snapshot, assetIds=ids, clearHistory=clear_history))
-        return dict(fingerprint=fingerprint, usage=usage, canDelete=not any(item['used'] for item in usage),
+        blocking = any(reason['type'] != 'conversation_reference'
+                       for item in usage for reason in item['reasons'])
+        return dict(fingerprint=fingerprint, usage=usage, canDelete=not blocking,
                     clearsAllUndoRedo=clear_history, hiddenItemIds=[key for item in usage for key in item['hiddenItemIds']])
 
     def _delete(self, command, *, session=None, source='ui'):

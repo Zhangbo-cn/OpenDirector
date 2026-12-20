@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import tempfile
+from pathlib import Path
 from contextlib import ExitStack, nullcontext
 from uuid import UUID, uuid4, uuid5
 
@@ -181,6 +182,63 @@ def _index_messages(messages):
 def _streaming_ids(messages):
     return [str(message.get('id')) for message in messages
             if message.get('role') == 'assistant' and message.get('status') == 'streaming']
+
+
+def _message_asset_ids(message):
+    if message.get('status') in {'queued', 'cancelled'}:
+        return set()
+    ids = set()
+    def take(value):
+        if isinstance(value, dict):
+            value = value.get('assetId') or value.get('id')
+        if value is not None and str(value):
+            ids.add(str(value))
+    for reference in message.get('turnReferences') or []:
+        if isinstance(reference, dict):
+            take(reference.get('asset'))
+    for attachment in message.get('assets') or []:
+        if isinstance(attachment, dict):
+            frozen = attachment.get('assetRef')
+            take(frozen if isinstance(frozen, dict) else attachment)
+    for part in message.get('content') or []:
+        if isinstance(part, dict) and part.get('type') == 'reference':
+            take(part.get('assetId'))
+    published = message.get('publishedAssets')
+    if isinstance(published, dict):
+        for asset in published.get('assets') or []:
+            take(asset)
+    return ids
+
+
+def conversation_asset_references(directory):
+    root = Path(directory) / 'agent-runs' / 'conversations'
+    paths = []
+    streams = root / 'streams'
+    if streams.is_dir():
+        paths.extend((path, path.stem) for path in streams.glob('*.jsonl'))
+    archive = root / 'archive'
+    if archive.is_dir():
+        paths.extend((path, path.parent.name) for path in archive.glob('*/stream.jsonl'))
+    result = {}
+    for path, conversation_id in paths:
+        try:
+            blocks = []
+            for line in path.read_text(encoding='utf-8').splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    blocks.append(json.loads(line))
+                except json.JSONDecodeError:
+                    break
+            messages, _ = _fold_blocks(blocks)
+        except Exception:
+            continue
+        for message in messages:
+            if not isinstance(message, dict):
+                continue
+            for asset_id in _message_asset_ids(message):
+                result.setdefault(asset_id, set()).add(str(conversation_id))
+    return result
 
 
 def _fold_blocks(blocks):

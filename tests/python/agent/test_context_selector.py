@@ -1,0 +1,443 @@
+import json
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+
+from opendirector.agent.budget import ContextBudgetError
+from opendirector.agent.context_selector import (
+    LAYER_ORDER,
+    SUMMARY_SECTIONS,
+    select_context,
+)
+
+
+class Metadata:
+    def model_dump(self, **kwargs):
+        return {'mimeType': 'image/png', 'size': 12}
+
+
+class Asset:
+    def __init__(self, asset_id=None, *, revision=1, fingerprint='sha256:' + 'a' * 64,
+                 kind='image', name='portrait.png', path=None, asset_id_value=None):
+        self.id = asset_id or asset_id_value or uuid4()
+        self.revision = revision
+        self.fingerprint = fingerprint
+        self.kind = kind
+        self.name = name
+        self.path = path or f'assets/{self.id}'
+        self.metadata = Metadata()
+
+
+def message(role, text, *, status='complete', message_id=None, **extra):
+    return {
+        'id': message_id or str(uuid4()),
+        'role': role,
+        'text': text,
+        'status': status,
+        **extra,
+    }
+
+
+def empty_snapshot(cursor=7):
+    return SimpleNamespace(jobs=(), generationSpecs=(), eventCursor=cursor)
+
+
+def frozen(asset):
+    return {
+        'assetId': str(asset.id),
+        'revision': asset.revision,
+        'fingerprint': asset.fingerprint,
+        'kind': asset.kind,
+    }
+
+
+def attachment(asset, **extra):
+    return {
+        'id': str(asset.id),
+        'name': asset.name,
+        'type': 'image/png',
+        'size': 12,
+        'fingerprint': asset.fingerprint,
+        'revision': asset.revision,
+        'kind': asset.kind,
+        'assetRef': frozen(asset),
+        **extra,
+    }
+
+
+def test_a_200_turn_session_summarizes_old_turns_and_folds_execution_receipts(tmp_path):
+    history = []
+    for index in range(200):
+        history.append(message('user', f'turn {index} remember task {index}',
+                               message_id=f'user-{index}'))
+        tools = []
+        if index == 197:
+            tools = [{
+                'id': 'old-call',
+                'name': 'opendirector generation submit',
+                'status': 'failed',
+                'errorCode': 'provider_rejected',
+                'arguments': {'jobId': 'job-old'},
+                'result': 'OLD:' + 'S' * 2000 + 'END-OLD',
+            }]
+        elif index == 198:
+            tools = [{
+                'id': 'recent-call',
+                'name': 'opendirector asset preview',
+                'status': 'failed',
+                'errorCode': 'rate_limited',
+                'arguments': {'assetId': 'asset-recent'},
+                'result': 'RECENT:' + 'R' * 2000 + 'END-RECENT',
+            }]
+        elif index == 199:
+            tools = [{
+                'id': 'latest-call',
+                'name': 'opendirector asset inspect',
+                'status': 'complete',
+                'errorCode': 'context_kept',
+                'arguments': {'assetId': 'asset-latest'},
+                'result': 'LATEST:' + 'L' * 2000 + 'END-LATEST',
+            }]
+        history.append(message('assistant', f'done {index}', tools=tools,
+                               message_id=f'reply-{index}'))
+    history.append(message('user', 'what did the last call return?', message_id='current'))
+
+    unbounded = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences={'agent': 'model-a'},
+        runtime='deepseek',
+        budget=1_000_000,
+        recent_turns=200,
+    )
+    assert unbounded.stats['bytes'] > 15_000
+    selection = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences={'agent': 'model-a'},
+        runtime='deepseek',
+        budget=15_000,
+    )
+
+    stats = selection.stats
+    assert stats['strategy'] == 'summary'
+    assert stats['bytes'] + stats['reserve'] <= stats['limit']
+    assert stats['recentTurns'] == 4
+    assert stats['summaryTurns'] == 196
+    assert stats['omittedTurns'] == 196
+    assert stats['layerOrder'] == list(LAYER_ORDER)
+    assert list(stats['layers']) == list(LAYER_ORDER)
+    assert abs(sum(layer['share'] for layer in stats['layers'].values()) - 1) < 0.001
+    assert all(layer['ratio'] == layer['share'] for layer in stats['layers'].values())
+    assert stats['layers']['summary']['tokens'] > 0
+    assert stats['layers']['recent']['tokens'] > 0
+    assert stats['layers']['current']['tokens'] > 0
+    assert stats['layers']['system']['tokens'] > 0
+
+    assert selection.summary is not None
+    assert set(selection.summary['sections']) == set(SUMMARY_SECTIONS)
+    assert 'Progress(Done·In Progress·Blocked)' in SUMMARY_SECTIONS
+    assert selection.summary_ref == {
+        'id': selection.summary['id'],
+        'throughTurnId': 'user-195',
+        'turnCount': 196,
+    }
+    assert selection.summary_changed is True
+    assert selection.rebuild is True
+
+    messages = selection.messages
+    assert messages[-1]['role'] == 'user'
+    assert 'Rolling summary checkpoint:' in messages[0]['content']
+    assert 'turn 0 remember task 0' in messages[0]['content']
+    assert sum('User model preferences' in item['content'] for item in messages) == 1
+    assert 'User model preferences' in messages[-1]['content']
+
+    rendered = '\n'.join(item['content'] for item in messages)
+    assert 'END-LATEST' in rendered
+    assert 'Tool receipts:' in rendered
+    assert 'END-RECENT' not in rendered
+    assert 'END-OLD' not in rendered
+    assert 'Execution summary:' in rendered
+    assert 'opendirector asset preview: status=failed; code=rate_limited; objectId=asset-recent' in rendered
+    assert 'opendirector generation submit: status=failed; code=provider_rejected; objectId=job-old' in rendered
+
+
+def test_status_filtering_marks_interrupted_replies_and_attaches_preferences_to_user_messages(tmp_path):
+    history = [
+        message('user', 'older request'),
+        message('assistant', 'older reply'),
+        message('user', 'queued instruction', status='queued'),
+        message('user', 'cancelled instruction', status='cancelled'),
+        message('assistant', '', status='stopped'),
+        message('assistant', 'halfway', status='interrupted'),
+        message('assistant', '', status='complete'),
+        message('assistant', 'still streaming', status='streaming'),
+        message('user', 'current request', message_id='current'),
+    ]
+    selection = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences={'image': 'model-b'},
+        runtime='deepseek',
+        budget=100_000,
+    )
+    contents = [item['content'] for item in selection.messages]
+    rendered = '\n'.join(contents)
+    assert 'queued instruction' not in rendered
+    assert 'cancelled instruction' not in rendered
+    assert 'still streaming' not in rendered
+    assert '[interrupted]\n[status: stopped]' in contents
+    assert 'halfway\n[status: interrupted]' in contents
+    assert '[empty reply]' in contents
+    assert selection.messages[-1] == {
+        'role': 'user',
+        'content': contents[-1],
+    }
+    assert 'current request' in contents[-1]
+    assert 'User model preferences' in contents[-1]
+    assert sum('User model preferences' in content for content in contents) == 1
+    assert all('User model preferences' not in item['content']
+               for item in selection.messages if item['role'] == 'assistant')
+
+
+def test_frozen_references_validate_and_render_tombstones_for_deleted_or_changed_assets(tmp_path):
+    valid = Asset(name='portrait.png')
+    renamed = Asset(asset_id=valid.id, revision=2, fingerprint=valid.fingerprint,
+                    name='portrait-renamed.png')
+    mismatch = Asset(name='mismatch.png')
+    legacy = Asset(name='legacy.png')
+    missing_id = str(uuid4())
+    first_ref = {'id': str(uuid4()), 'name': 'missing source',
+                 'asset': {'assetId': missing_id, 'revision': 1,
+                           'fingerprint': 'sha256:' + 'b' * 64, 'kind': 'image'}}
+    history = [
+        message('user', 'use valid', assets=[attachment(valid)]),
+        message('assistant', 'ok'),
+        message('user', 'use changed', assets=[
+            attachment(mismatch, assetRef={
+                **frozen(mismatch), 'fingerprint': 'sha256:' + 'c' * 64,
+            }),
+        ], turnReferences=[first_ref]),
+        message('assistant', 'ok'),
+        message('user', 'use legacy', assets=[{'id': str(legacy.id), 'name': legacy.name}]),
+        message('assistant', 'ok'),
+        message('user', 'use deleted', assets=[{
+            'id': missing_id,
+            'name': 'deleted.png',
+            'revision': 1,
+            'kind': 'image',
+            'assetRef': {
+                'assetId': missing_id,
+                'revision': 1,
+                'fingerprint': 'sha256:' + 'd' * 64,
+                'kind': 'image',
+            },
+        }], message_id='current'),
+    ]
+    assets = {
+        str(renamed.id): renamed,
+        str(mismatch.id): mismatch,
+        str(legacy.id): legacy,
+    }
+    selection = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets=assets,
+        directory=tmp_path,
+        preferences=None,
+        runtime='deepseek',
+        budget=100_000,
+    )
+    rendered = '\n'.join(item['content'] for item in selection.messages)
+    assert str(valid.id) in rendered
+    assert str(tmp_path / renamed.path) in rendered
+    assert 'tombstone' in rendered
+    assert 'fingerprint_mismatch' in rendered
+    assert 'asset_missing' in rendered
+    assert missing_id in rendered
+    assert str(legacy.id) in rendered
+    assert selection.stats['tombstones'] == 3
+    valid_block = next(item['content'] for item in selection.messages if 'use valid' in item['content'])
+    references = json.loads(valid_block.split('Referenced project assets: ', 1)[1].split('\n', 1)[0])
+    assert references == [{
+        'id': str(valid.id),
+        'name': valid.name,
+        'kind': 'image',
+        'path': str((tmp_path / renamed.path).resolve()),
+        'metadata': {'mimeType': 'image/png', 'size': 12},
+    }]
+
+
+def test_unfinished_work_state_is_rendered_with_jobs_specs_and_change_cursor(tmp_path):
+    job_id, spec_id = uuid4(), uuid4()
+    unfinished = SimpleNamespace(
+        id=job_id,
+        status='running',
+        phase='poll',
+        execution=SimpleNamespace(kind='video'),
+        inputSnapshot=SimpleNamespace(spec=SimpleNamespace(id=spec_id)),
+        originItemId=None,
+        externalTaskId='task-123',
+    )
+    finished = SimpleNamespace(id=uuid4(), status='succeeded')
+    spec = SimpleNamespace(
+        id=spec_id,
+        kind='video',
+        purpose='generation',
+        modelConfigId=uuid4(),
+        prompt='make a clip',
+        currentResultId=None,
+    )
+    snapshot = SimpleNamespace(jobs=[unfinished, finished], generationSpecs=[spec], eventCursor=42)
+    selection = select_context(
+        [message('user', 'continue')],
+        snapshot=snapshot,
+        assets={},
+        directory=tmp_path,
+        preferences=None,
+        runtime='deepseek',
+        budget=100_000,
+    )
+    state = selection.messages[0]
+    assert state['role'] == 'system'
+    assert state['content'].startswith('Unfinished work state: ')
+    payload = json.loads(state['content'].removeprefix('Unfinished work state: '))
+    assert payload['unfinishedJobs'] == [{
+        'id': str(job_id),
+        'kind': 'video',
+        'status': 'running',
+        'phase': 'poll',
+        'specId': str(spec_id),
+        'originItemId': None,
+        'externalTaskId': 'task-123',
+    }]
+    assert payload['specs'] == [{
+        'id': str(spec_id),
+        'kind': 'video',
+        'purpose': 'generation',
+        'modelConfigId': str(spec.modelConfigId),
+        'prompt': 'make a clip',
+        'currentResultId': None,
+    }]
+    assert payload['eventCursor'] == payload['changeCursor'] == 42
+    assert selection.stats['layers']['state']['bytes'] > 0
+
+
+def test_budget_degrades_tool_receipts_then_shrinks_recent_turns(tmp_path):
+    history = []
+    for index in range(8):
+        history.append(message('user', f'request {index} ' + 'u' * 300))
+        tools = [{
+            'id': f'tool-{index}',
+            'name': 'generate',
+            'status': 'complete',
+            'result': 'R' * 3000 if index == 7 else 'ok',
+        }]
+        history.append(message('assistant', f'reply {index} ' + 'a' * 300, tools=tools))
+    history.append(message('user', 'current question ' + 'q' * 50))
+
+    full = select_context(history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+                          preferences=None, runtime='deepseek', budget=1_000_000)
+    folded = select_context(history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+                            preferences=None, runtime='deepseek',
+                            budget=full.stats['bytes'] - 1000)
+    assert folded.stats['strategy'] == 'folded_tools'
+    assert folded.stats['degradation'] == ['folded_tools']
+    assert 'Tool receipts:' not in '\n'.join(item['content'] for item in folded.messages)
+    assert 'Execution summary:' in '\n'.join(item['content'] for item in folded.messages)
+
+    shrunk = select_context(history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+                            preferences=None, runtime='deepseek',
+                            budget=folded.stats['bytes'] - 500)
+    assert shrunk.stats['strategy'] == 'shrunk_recent'
+    assert shrunk.stats['recentTurns'] == 2
+    assert shrunk.stats['summaryTurns'] == 6
+    assert shrunk.stats['degradation'][:2] == ['folded_tools', 'shrunk_recent']
+    assert shrunk.summary_ref['turnCount'] == 6
+    assert shrunk.summary_changed is True
+
+
+def test_a_prior_summary_from_a_removed_turn_is_not_reused(tmp_path):
+    prior = {
+        'id': 'stale',
+        'version': 1,
+        'throughTurnId': 'missing-turn',
+        'turnCount': 9,
+        'sections': {'Goal': ['STALE GOAL']},
+    }
+    selection = select_context(
+        [message('user', 'fresh start', message_id='current')],
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences=None,
+        runtime='deepseek',
+        budget=100_000,
+        prior_summaries=[prior],
+    )
+    assert selection.summary is None
+    assert selection.summary_ref is None
+    assert selection.stats['strategy'] == 'full'
+    assert 'STALE GOAL' not in '\n'.join(item['content'] for item in selection.messages)
+
+
+def test_budget_compresses_the_rolling_summary_before_failing(tmp_path):
+    prior = {
+        'id': 'prior',
+        'version': 1,
+        'throughTurnId': None,
+        'turnCount': 10,
+        'sections': {'Goal': ['G' * 10_000]},
+    }
+    history = [message('user', 'current', message_id='current')]
+    selection = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences=None,
+        runtime='deepseek',
+        budget=1200,
+        prior_summaries=[prior],
+    )
+    assert selection.stats['strategy'] == 'compressed_summary'
+    assert selection.stats['degradation'] == ['compressed_summary']
+    assert selection.messages[0]['role'] == 'system'
+    assert selection.messages[0]['content'].startswith('Rolling summary checkpoint:')
+    assert selection.messages[0]['content'].endswith('…')
+    assert selection.stats['bytes'] + selection.stats['reserve'] <= selection.stats['limit']
+
+    too_small = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences=None,
+        runtime='deepseek',
+        budget=5000,
+        prior_summaries=[prior],
+    )
+    with pytest.raises(ContextBudgetError) as caught:
+        select_context(
+            history,
+            snapshot=empty_snapshot(),
+            assets={},
+            directory=tmp_path,
+            preferences=None,
+            runtime='deepseek',
+            budget=10,
+            prior_summaries=[prior],
+        )
+    failure = caught.value
+    assert failure.code == 'context_budget_exceeded'
+    assert failure.stats['strategy'] == 'budget_exceeded'
+    assert failure.stats['layers']['current']['tokens'] > 0
+    assert failure.stats['layerOrder'] == list(LAYER_ORDER)
+    assert too_small.stats['strategy'] == 'compressed_summary'

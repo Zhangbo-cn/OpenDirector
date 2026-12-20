@@ -228,6 +228,7 @@ export const canvasNodes = {
   "canvasNodes.assets.role.editorDocument": "Editor documents",
   "canvasNodes.assets.role.assetProvenance": "Asset provenance",
   "canvasNodes.assets.role.undoHistory": "Canvas undo/redo history",
+  "canvasNodes.assets.role.conversationReference": "Conversation references",
   "canvasNodes.assets.role.unresolvedReference": "Unresolved references",
   "canvasNodes.assets.title": "Asset list",
   "canvasNodes.assets.deleteTitle": "Delete assets permanently",

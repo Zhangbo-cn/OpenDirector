@@ -1006,6 +1006,132 @@ def check_image_reference_reaches_runtime_with_media_metadata(assistant):
     assert contexts[-1][0]['content'].split('\nReferenced project assets: ', 1)[1].split('\n', 1)[0] == json.dumps(references, ensure_ascii=False)
 
 
+def test_selector_persists_rolling_summary_and_records_author_and_frozen_reference(assistant, monkeypatch, tmp_path):
+    from io import BytesIO
+    from PIL import Image
+    from opendirector.agent.context_selector import SUMMARY_SECTIONS
+
+    client, path, _ = assistant
+    base = path.removesuffix('/assistant')
+    handle = str(uuid4())
+    image = BytesIO()
+    Image.new('RGB', (11, 6), 'orange').save(image, format='PNG')
+    uploaded = client.put(base + '/uploads/' + handle, content=image.getvalue(),
+        headers={'X-Asset-Name': 'frozen.png'})
+    assert uploaded.status_code == 200, uploaded.text
+    imported = client.post(base + '/commands', json={'type': 'asset.import',
+        'commandId': str(uuid4()), 'projectId': base.rsplit('/', 1)[-1],
+        'payload': {'uploadHandle': handle, 'name': 'frozen.png', 'expectedKind': 'image'}})
+    assert imported.status_code == 200, imported.text
+    asset, = client.get(base).json()['assets']
+    cid = client.get(path).json()['conversationId']
+    seen = []
+
+    async def stream(self, run):
+        seen.append(run.messages)
+        yield {'type': 'delta', 'text': f'reply {len(seen)}'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    headers = {'X-OpenDirector-Client-Partition': 'client-alpha'}
+    user_ids = []
+    for index in range(1, 8):
+        turn_id = str(uuid4())
+        user_ids.append(turn_id)
+        response = client.post(path + '/turns', headers=headers, json={
+            'id': turn_id, 'runtime': 'default', 'conversationId': cid,
+            'text': f'turn {index}',
+            **({'assets': [asset['id']]} if index == 1 else {}),
+        })
+        assert response.status_code == 200, response.text
+        assert frames(response)[-1]['error'] is None
+
+    messages = client.get(path).json()['messages']
+    first_user, first_reply = messages[0], messages[1]
+    assert first_user['author'] == 'client-alpha'
+    assert first_reply['author'] == 'assistant'
+    assert first_user['assets'][0]['assetRef'] == {
+        'assetId': asset['id'],
+        'revision': asset['revision'],
+        'fingerprint': asset['fingerprint'],
+        'kind': 'image',
+    }
+    assert first_user['assets'][0]['revision'] == asset['revision']
+    assert first_user['assets'][0]['kind'] == 'image'
+    summary_blocks = [block['summary'] for block in (
+        json.loads(line) for line in conversation_stream_path(tmp_path).read_text(encoding='utf-8').splitlines())
+        if block.get('type') == 'summary']
+    assert len(summary_blocks) == 2
+    assert summary_blocks[0]['throughTurnId'] == user_ids[0]
+    assert summary_blocks[0]['turnCount'] == 1
+    assert set(summary_blocks[0]['sections']) == set(SUMMARY_SECTIONS)
+    assert summary_blocks[1]['throughTurnId'] == user_ids[1]
+    assert summary_blocks[1]['turnCount'] == 2
+    assert any('turn 1' in line for line in summary_blocks[1]['sections']['Goal'].splitlines())
+    assert messages[-1]['summaryRef'] == {
+        'id': summary_blocks[1]['id'],
+        'throughTurnId': user_ids[1],
+        'turnCount': 2,
+    }
+    assert seen[-1][0]['role'] == 'system'
+    assert 'Rolling summary checkpoint:' in seen[-1][0]['content']
+    assert 'turn 1' in seen[-1][0]['content']
+
+
+def test_deleted_chat_referenced_asset_is_reported_and_rendered_as_tombstone(assistant, monkeypatch):
+    from io import BytesIO
+    from PIL import Image
+
+    client, path, _ = assistant
+    base = path.removesuffix('/assistant')
+    handle = str(uuid4())
+    image = BytesIO()
+    Image.new('RGB', (8, 8), 'teal').save(image, format='PNG')
+    uploaded = client.put(base + '/uploads/' + handle, content=image.getvalue(),
+        headers={'X-Asset-Name': 'chat-ref.png'})
+    assert uploaded.status_code == 200, uploaded.text
+    imported = client.post(base + '/commands', json={'type': 'asset.import',
+        'commandId': str(uuid4()), 'projectId': base.rsplit('/', 1)[-1],
+        'payload': {'uploadHandle': handle, 'name': 'chat-ref.png', 'expectedKind': 'image'}})
+    assert imported.status_code == 200, imported.text
+    asset, = client.get(base).json()['assets']
+    cid = client.get(path).json()['conversationId']
+    first = client.post(path + '/turns', json={
+        'id': str(uuid4()), 'runtime': 'default', 'conversationId': cid,
+        'text': 'use this', 'assets': [asset['id']]})
+    assert first.status_code == 200 and frames(first)[-1]['error'] is None
+    preview = client.post(base + '/asset-delete-preview', json={'assetIds': [asset['id']]})
+    assert preview.status_code == 200, preview.text
+    impact = preview.json()
+    assert impact['canDelete'] is True
+    usage = impact['usage'][0]
+    assert usage['used'] is True
+    assert {'type': 'conversation_reference', 'id': cid} in usage['reasons']
+    deleted = client.post(base + '/commands', json={
+        'type': 'asset.delete', 'commandId': str(uuid4()), 'projectId': base.rsplit('/', 1)[-1],
+        'payload': {'assetIds': [asset['id']], 'clearHistory': impact['clearsAllUndoRedo']},
+        'expectedVersions': [{'objectType': 'asset', 'id': asset['id'], 'revision': asset['revision']}],
+        'expectedPreview': impact['fingerprint'],
+    })
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json()['status'] == 'applied'
+    seen = []
+
+    async def stream(self, run):
+        seen.append(run.messages)
+        yield {'type': 'delta', 'text': 'after delete'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    second = client.post(path + '/turns', json={
+        'id': str(uuid4()), 'runtime': 'default', 'conversationId': cid, 'text': 'what happened?'})
+    assert second.status_code == 200 and frames(second)[-1]['error'] is None
+    prompt = '\n'.join(item['content'] for item in seen[-1])
+    assert 'tombstone' in prompt
+    assert 'asset_missing' in prompt
+    assert asset['id'] in prompt
+    assert asset['fingerprint'] in prompt
+    assert 'Referenced project assets:' in prompt
+
+
 @pytest.mark.parametrize('failure', ['timeout', 'nonzero', 'still_running', 'bridge_open'])
 def test_windows_stop_bounds_failed_taskkill(assistant, monkeypatch, tmp_path, failure):
     import os
