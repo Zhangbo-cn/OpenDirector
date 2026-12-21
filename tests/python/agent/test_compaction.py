@@ -241,6 +241,80 @@ def test_summary_failure_then_budget_drops_oldest_complete_turns(tmp_path, monke
                for event in selection.compaction_events)
 
 
+def test_native_fallback_without_summary_emits_no_compaction_events(tmp_path):
+    history = [
+        message('user', 'previous request', message_id='u0', runtime='pi',
+                modelConfigId='m1', model='model-a', runtimeModel='model-a'),
+        message('assistant', 'previous reply', message_id='a0'),
+        message('user', 'current', message_id='current', runtime='claude',
+                modelConfigId='m2', model='model-b', runtimeModel='model-b'),
+    ]
+    config = compaction.CompactionConfig(
+        mode='native', buffer_tokens=100, keep_tokens=100_000,
+        effective_window_tokens=1000)
+    selection = select_context(
+        history, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+        preferences=None, runtime='claude', budget=100_000, compaction=config)
+    assert selection.summary is None
+    assert selection.stats['compaction']['fallback'] == 'provider_changed'
+    assert selection.stats['compaction']['triggered'] is False
+    assert not [event for event in selection.compaction_events
+                if event.get('source') == 'local']
+    assert not [event for event in selection.compaction_events
+                if event.get('type') == 'session.rebuild']
+
+
+def test_budget_dropped_summary_rolls_back_local_compaction_events(tmp_path, monkeypatch):
+    history = []
+    for index in range(4):
+        history.append(message('user', f'request {index} ' + 'u' * 300,
+                               message_id=f'u{index}'))
+        history.append(message('assistant', f'reply {index} ' + 'a' * 300,
+                               message_id=f'a{index}'))
+    history.append(message('user', 'current', message_id='current'))
+    big = valid_summary()
+    big['sections']['Goal'] = 'G' * 10_000
+    monkeypatch.setattr(context_selector, '_build_summary',
+                        lambda *args, **kwargs: (big, True))
+    config = compaction.CompactionConfig(
+        buffer_tokens=100, keep_tokens=100, effective_window_tokens=1000)
+    dropped = None
+    for budget in range(2500, 10, -10):
+        try:
+            candidate = select_context(
+                history, snapshot=empty_snapshot(), assets={},
+                directory=tmp_path, preferences=None, runtime='deepseek',
+                budget=budget, compaction=config)
+        except context_selector.ContextBudgetError:
+            continue
+        if 'dropped_summary' in candidate.stats['degradation']:
+            dropped = candidate
+            break
+    assert dropped is not None
+    assert dropped.summary is None
+    assert dropped.stats['compaction']['triggered'] is False
+    assert not [event for event in dropped.compaction_events
+                if event.get('phase') in {'compacted', 'fallback'}
+                or event.get('type') == 'session.rebuild']
+    failures = [event for event in dropped.compaction_events
+                if event.get('phase') == 'failed']
+    assert len(failures) == 1
+    assert failures[0]['error'] == 'summary exceeded context budget'
+    assert failures[0]['counted'] is False
+    with pytest.raises(context_selector.ContextBudgetError) as caught:
+        select_context(
+            history, snapshot=empty_snapshot(), assets={},
+            directory=tmp_path, preferences=None, runtime='deepseek',
+            budget=10, compaction=config)
+    error_events = caught.value.stats['compactionEvents']
+    assert not [event for event in error_events
+                if event.get('phase') in {'compacted', 'fallback'}
+                or event.get('type') == 'session.rebuild']
+    assert caught.value.stats['compaction']['triggered'] is False
+    assert any(event.get('error') == 'summary exceeded context budget'
+               for event in error_events)
+
+
 def test_native_mode_uses_provider_compaction_until_provider_or_model_changes(tmp_path):
     history = []
     for index in range(4):
@@ -614,6 +688,16 @@ def test_fingerprints_detect_rewrites_and_provider_changes():
     assert compaction.provider_change(switched) == 'provider_changed'
     model_switched = [first, message('assistant', 'one'), dict(second, runtimeModel='b')]
     assert compaction.provider_change(model_switched) == 'model_changed'
+
+
+def test_cache_cost_subtracts_openai_cached_prompt_tokens():
+    cost = compaction.cache_cost({
+        'prompt_tokens': 1000,
+        'prompt_tokens_details': {'cached_tokens': 750},
+    })
+    assert cost['inputTokens'] == 250
+    assert cost['cacheReadTokens'] == 750
+    assert cost['cacheHitRatio'] == 0.75
 
 
 def test_cache_cost_preserves_zero_tokens():
@@ -1015,6 +1099,19 @@ def test_api_summary_write_failure_keeps_conversation_and_records_event(
     assert budget['summaryRef'] is None
     assert budget['strategy'] in {'shrunk_recent', 'current_only'}
     assert budget['compaction']['triggered'] is False
+    assert budget['summaryTurns'] == 0
+    assert budget['tokensEstimate'] == budget['bytes'] // 4
+    summary_message = next(
+        item for item in contexts[-1]
+        if item.get('role') == 'system'
+        and 'omitted after summary failure' in str(item.get('content') or ''))
+    expected_summary_bytes = len(json.dumps(summary_message, ensure_ascii=False).encode('utf-8'))
+    assert budget['layers']['summary']['bytes'] == expected_summary_bytes
+    assert budget['layers']['summary']['tokens'] == expected_summary_bytes // 4
+    layer_total = sum(layer['bytes'] for layer in budget['layers'].values())
+    for layer in budget['layers'].values():
+        assert layer['share'] == round(layer['bytes'] / layer_total, 6)
+        assert layer['ratio'] == layer['share']
     assert not [event for event in budget['compactionEvents']
                 if event.get('phase') == 'compacted'
                 or event.get('type') == 'session.rebuild']

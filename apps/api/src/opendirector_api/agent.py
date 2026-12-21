@@ -21,7 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
 from opendirector.agent import memory as agent_memory
 from opendirector.agent import compaction, native, timing as agent_timing
-from opendirector.agent.budget import ContextBudgetError
+from opendirector.agent.budget import ContextBudgetError, estimate_context
 from opendirector.agent.context_selector import DEFAULT_RECENT_TURNS, select_context
 from opendirector.agent.conversations import ConversationIndex, conversation_summary, reused_ids, superseded_turn_ids
 from opendirector.agent.catalog import model_choices
@@ -1874,6 +1874,7 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                     nested_compaction['triggered'] = False
                     nested_compaction['events'] = [dict(event) for event in snapshot_events]
                 omitted = int(selection.stats.get('summaryTurns') or 0)
+                summary_bytes = 0
                 for index, item in enumerate(context):
                     if (item.get('role') == 'system'
                             and str(item.get('content') or '').startswith('Rolling summary checkpoint:')):
@@ -1881,9 +1882,29 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                             label = 'turn' if omitted == 1 else 'turns'
                             item['content'] = (
                                 f'Earlier {omitted} {label} omitted after summary failure.')
+                            summary_bytes = len(json.dumps(item, ensure_ascii=False).encode('utf-8'))
                         else:
                             del context[index]
                         break
+                estimate = estimate_context(context)
+                selection.stats['bytes'] = estimate.bytes
+                selection.stats['tokensEstimate'] = estimate.tokens
+                selection.stats['summaryTurns'] = 0
+                layers = selection.stats.get('layers')
+                if isinstance(layers, dict):
+                    summary_layer = layers.get('summary')
+                    if isinstance(summary_layer, dict):
+                        summary_layer['bytes'] = summary_bytes
+                        summary_layer['tokens'] = summary_bytes // 4
+                    denominator = sum(
+                        int(entry.get('bytes') or 0) for entry in layers.values()
+                        if isinstance(entry, dict)) or 1
+                    for entry in layers.values():
+                        if not isinstance(entry, dict):
+                            continue
+                        share = round(int(entry.get('bytes') or 0) / denominator, 6)
+                        entry['share'] = share
+                        entry['ratio'] = share
 
             if selection.summary_changed and selection.summary and chain.conversation_id:
                 problem = compaction.summary_problem(selection.summary)

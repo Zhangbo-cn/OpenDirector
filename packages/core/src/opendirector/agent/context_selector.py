@@ -705,7 +705,7 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
     reference_id = (reference_message or {}).get('id')
     current_id = current.get('id')
     current_is_last = reference_id is not None and reference_id == current_id
-    trailing = _segment_and_reference_content(
+    trailing, segment_references, segment_tombstones = _segment_and_reference_content(
         history, current_segment, reference_message, assets, directory, current_is_last)
     if trailing:
         current = {**current, 'text': (current.get('text') or '') + trailing}
@@ -714,7 +714,9 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
                                        decisions_by_message=decisions_by_message)
     current_content = current_rendered['message']['content'] + _preferences_suffix(preferences)
     current_message = {'role': 'user', 'content': current_content}
-    current_refs_bytes = len(current_rendered['references'].encode('utf-8'))
+    current_refs_bytes = (len(current_rendered['references'].encode('utf-8'))
+                          + len(segment_references.encode('utf-8')))
+    current_tombstones = [*current_rendered['tombstones'], *segment_tombstones]
     events: list[dict] = []
     native_mode = config.mode in {'native', 'provider', 'provider-native', 'provider_native'}
     fallback_reason = compaction_runtime.provider_change(history) if native_mode else None
@@ -726,7 +728,6 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
             source='local', phase='fallback', harness=runtime, reason=fallback_reason,
             evidence={'source': 'local', 'mode': 'native', 'fallbackReason': fallback_reason},
             session_rebuild=True, counted=False)
-        events.append(local_event)
 
     def turn_tokens(turn: list[dict]) -> int:
         records = _render_turn(turn, full_tools=False, assets=assets, directory=directory,
@@ -821,7 +822,7 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
             len(summary_turns) or int((prior or {}).get('turnCount') or 0),
             revalidation_turns=summary_turns if summary_turns else None)
     local_success = summary_failure is None and isinstance(summary, dict)
-    if fallback_reason and local_event is not None:
+    if fallback_reason and local_success and local_event is not None:
         evidence = {
             'source': 'local',
             'mode': config.mode,
@@ -837,6 +838,7 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
         local_event['counted'] = True
         local_event['evidence'].update(evidence)
         local_event['beforeTokens'] = full_tokens
+        events.append(local_event)
         events.append(compaction_runtime.session_rebuild_event(
             source='local', harness=runtime, reason=local_event['reason'],
             evidence=dict(local_event['evidence'])))
@@ -861,21 +863,6 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
             evidence=dict(local_event['evidence'])))
     system_bytes = len(runtime_instructions(runtime).encode('utf-8'))
     state_msg = _state_message(snapshot)
-    reference_id = (reference_message or {}).get('id')
-    current_id = current.get('id')
-    current_is_last = reference_id is not None and reference_id == current_id
-    trailing, segment_references, segment_tombstones = _segment_and_reference_content(
-        history, current_segment, reference_message, assets, directory, current_is_last)
-    if trailing:
-        current = {**current, 'text': (current.get('text') or '') + trailing}
-    current_rendered = _render_message(current, full_tools=False, assets=assets,
-                                       directory=directory,
-                                       decisions_by_message=decisions_by_message)
-    current_content = current_rendered['message']['content'] + _preferences_suffix(preferences)
-    current_message = {'role': 'user', 'content': current_content}
-    current_refs_bytes = (len(current_rendered['references'].encode('utf-8'))
-                          + len(segment_references.encode('utf-8')))
-    current_tombstones = [*current_rendered['tombstones'], *segment_tombstones]
     limit = context_budget_bytes() if budget is None else budget
     reserved = max(0, reserve)
     degradation: list[str] = []
@@ -920,7 +907,8 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
     def compaction_stats() -> dict:
         return {
             **config.as_dict(),
-            'triggered': bool(summary_failure is None and (triggered or fallback_reason)),
+            'triggered': bool(summary_failure is None and isinstance(summary, dict)
+                              and (triggered or fallback_reason)),
             'fallback': fallback_reason,
             'events': [dict(event) for event in events],
         }
@@ -1022,6 +1010,7 @@ def select_context(history: list[dict], *, snapshot: Any, assets: dict[str, Any]
                 return finish(messages, tags, 'compressed_summary', tombstones)
     if summary is not None:
         degradation.append('dropped_summary')
+        fail_summary(ValueError('summary exceeded context budget'))
         summary = None
         summary_changed = False
     if state_msg is not None:

@@ -392,15 +392,23 @@ def cache_cost(usage: object) -> dict | None:
     prompt_details = usage.get('prompt_tokens_details') or usage.get('input_tokens_details') or {}
     if not isinstance(prompt_details, dict):
         prompt_details = {}
-    input_tokens = _first_token(
-        usage.get('inputTokens'), usage.get('dedupInputTokens'),
-        usage.get('cacheMissPromptTokens'),
-        usage.get('promptTokens'), usage.get('prompt_tokens'),
-        usage.get('input_tokens'))
     read_tokens = _first_token(
         usage.get('cacheReadTokens'), usage.get('dedupCacheReadTokens'),
         usage.get('cachedPromptTokens'), prompt_details.get('cached_tokens'),
         usage.get('cache_read_input_tokens'), usage.get('prompt_cache_hit_tokens'))
+    explicit_input = _first_token(
+        usage.get('inputTokens'), usage.get('dedupInputTokens'),
+        usage.get('cacheMissPromptTokens'))
+    if explicit_input is not None:
+        input_tokens = explicit_input
+    else:
+        total_input = _first_token(
+            usage.get('promptTokens'), usage.get('prompt_tokens'),
+            usage.get('input_tokens'))
+        if total_input is not None and read_tokens is not None:
+            input_tokens = max(0, total_input - read_tokens)
+        else:
+            input_tokens = total_input
     creation_tokens = _first_token(
         usage.get('cacheCreationTokens'), usage.get('dedupCacheCreationTokens'),
         usage.get('cacheWritePromptTokens'), usage.get('cache_creation_input_tokens'))
