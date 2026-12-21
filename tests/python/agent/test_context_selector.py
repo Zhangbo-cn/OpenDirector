@@ -505,3 +505,73 @@ def test_unique_append_respects_small_section_limits(limit, expected_length):
         assert merged[-1] == 'f'
     if limit in {1, 2, 3}:
         assert any('earlier entries omitted' in line for line in merged)
+
+def test_decisions_are_rendered_with_questions_and_completed_answers(tmp_path):
+    decision = {
+        'requestId': 'req-1',
+        'status': 'completed',
+        'questions': [{'id': 'duration', 'question': 'How long?'}],
+        'answers': [{'questionId': 'duration', 'source': 'custom', 'customText': '12 seconds'}],
+    }
+    history = [
+        message('user', 'Make a video', message_id='user-1'),
+        message('assistant', 'How long should it be?', message_id='reply-1'),
+        message('user', 'Use 12 seconds', message_id='current'),
+    ]
+    selection = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences=None,
+        runtime='deepseek',
+        budget=100_000,
+        decisions_by_message={'reply-1': decision},
+    )
+    contents = [item['content'] for item in selection.messages]
+    rendered = '\n'.join(contents)
+    assert 'Asked user decision (req-1): [{"id": "duration", "question": "How long?"}]' in rendered
+    assert 'Previous answers to decision (req-1):' in rendered
+    assert '"customText": "12 seconds"' in rendered
+    assistant_index = next(index for index, content in enumerate(contents)
+                           if 'Asked user decision (req-1)' in content)
+    assert contents[assistant_index + 1].startswith('Previous answers to decision (req-1):')
+
+
+def test_continuation_segment_block_keeps_original_request_and_preferences_on_current(tmp_path):
+    task = {
+        'taskId': 'task-1',
+        'latestTurnId': 'task-1',
+        'mode': 'ask',
+        'planRevision': 1,
+        'plan': {'summary': 'Draft', 'steps': []},
+        'acceptedReceipts': [],
+    }
+    decision = {
+        'requestId': 'req-1',
+        'continuationId': 'continuation-1',
+        'questions': [],
+        'answers': [],
+    }
+    history = [
+        message('user', 'Original plan request', message_id='task-1'),
+        message('assistant', 'Waiting for your answer', message_id='reply-1'),
+    ]
+    selection = select_context(
+        history,
+        snapshot=empty_snapshot(),
+        assets={},
+        directory=tmp_path,
+        preferences={'video': 'model-v'},
+        runtime='deepseek',
+        budget=100_000,
+        current_segment={'kind': 'continuation', 'task': task, 'decision': decision},
+        reference_message={},
+    )
+    assert selection.messages[-1]['role'] == 'user'
+    current = selection.messages[-1]['content']
+    assert 'ask_user_answer_continuation' in current
+    assert 'Original request for this task:\nOriginal plan request' in current
+    assert 'User model preferences for this turn:' in current
+    assert sum('User model preferences' in item['content'] for item in selection.messages) == 1
+    assert selection.stats['recentTurns'] == 1

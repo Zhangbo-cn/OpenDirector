@@ -33,8 +33,6 @@ from opendirector.agent.decisions import (
     InteractionMode,
     PlanAdjustInput,
     PlanConfirmInput,
-    build_continuation_prompt_block,
-    build_execution_prompt_block,
 )
 from opendirector.domain.creation.chat import ChatCanvasLink
 from opendirector.agent.references import TurnReference, resolve_turn_references
@@ -1051,88 +1049,6 @@ class Chain:
     last: dict | None = None
     client_id: str | None = None
     queued_clients: dict[str, str | None] = field(default_factory=dict)
-
-
-def _build_context_messages(
-    directory: Path,
-    messages: list[dict],
-    assets: dict,
-    preferences: dict,
-    decisions_by_message: dict[str, dict],
-    *,
-    current_segment: dict | None = None,
-    reference_message: dict,
-) -> list[dict]:
-    context: list[dict] = []
-    task = current_segment['task'] if current_segment else None
-    original_request = refinement_request = None
-    current_sources = ''
-    for message in messages:
-        if message['role'] == 'user':
-            text = message['text'] or '(empty reply)'
-            sources = ''
-            bound = [TurnReference.model_validate(ref).observation() for ref in message.get('turnReferences', [])]
-            if bound:
-                sources += '\nProject references in chat order: ' + json.dumps(bound, ensure_ascii=False)
-            references = []
-            for attachment in message.get('assets', []):
-                asset = assets.get(attachment['id'])
-                if asset is not None:
-                    references.append({
-                        'id': str(asset.id),
-                        'name': attachment['name'],
-                        'kind': asset.kind,
-                        'path': str((directory / asset.path).resolve()),
-                        'metadata': asset.metadata.model_dump(mode='json', exclude_none=True),
-                    })
-            if references:
-                sources += '\nReferenced project assets: ' + json.dumps(references, ensure_ascii=False)
-                sources += '\nThese are asset references, not visual observations. Inspect media with available tools before describing its contents.'
-            context.append({'role': 'user', 'content': text + sources})
-            if message is reference_message:
-                current_sources = sources
-            if task and message['id'] == task['taskId']:
-                original_request = text
-            elif task and message['id'] == task.get('latestTurnId'):
-                refinement_request = text
-        elif message['role'] == 'assistant':
-            content = message.get('text') or '(empty reply)'
-            decision = decisions_by_message.get(message['id'])
-            if decision is not None:
-                content += '\nAsked user decision (' + decision['requestId'] + '): ' + json.dumps(
-                    decision.get('questions', []), ensure_ascii=False
-                )
-            context.append({'role': 'assistant', 'content': content})
-            if decision is not None and decision['status'] == 'completed':
-                context.append({
-                    'role': 'user',
-                    'content': 'Previous answers to decision (' + decision['requestId'] + '): ' + json.dumps(
-                        decision['answers'], ensure_ascii=False
-                    ),
-                })
-
-    if current_segment is not None:
-        block = (
-            build_continuation_prompt_block(task, current_segment['decision'])
-            if current_segment['kind'] == 'continuation' else build_execution_prompt_block(task)
-        )
-        if original_request:
-            block += '\n\nOriginal request for this task:\n' + original_request
-        if refinement_request:
-            block += '\n\nLatest user refinement request for this decision:\n' + refinement_request
-        context.append({'role': 'user', 'content': block})
-
-    if current_sources and (current_segment or reference_message is not messages[-1]):
-        context[-1]['content'] += '\n\nCurrent task inputs:' + current_sources
-
-    if preferences and context and context[-1]['role'] == 'user':
-        context[-1]['content'] += '\nUser model preferences for this turn: ' + json.dumps(preferences, ensure_ascii=False)
-        context[-1]['content'] += (
-            '\nUse these models for new generation unless the user explicitly requests another. '
-            'If unavailable or unsuitable, explain and ask before substituting. '
-            'Keep existing nodes on their configured models unless the user requests a change.'
-        )
-    return context
 
 
 def _live_reply(projects, project_id, value, active_turn_id):
