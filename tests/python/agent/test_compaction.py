@@ -474,8 +474,9 @@ def test_harness_compaction_events_are_normalized_deduplicated_and_counted():
     assert tracker.count == 1
     assert len([event for event in tracker.events
                 if event['type'] == 'session.rebuild']) == 1
-    assert tracker.evidence[0]['kind'] == 'pi.start'
+    assert tracker.evidence[0]['kind'] == 'pi.end'
     assert tracker.evidence[0]['tokensBefore'] == 50000
+    assert tracker.events[0]['counted'] is False
 
     entry = compaction.CompactionTracker()
     entry.observe('pi', {'type': 'compaction', 'summary': 'old', 'firstKeptEntryId': 'e1',
@@ -547,7 +548,7 @@ HARNESS_COMPACTION_FIXTURES = [
              'result': {'tokensBefore': 8000}},
         ],
         1,
-        'pi.start',
+        'pi.end',
         True,
     ),
     (
@@ -700,6 +701,23 @@ def test_cache_cost_subtracts_openai_cached_prompt_tokens():
     assert cost['cacheHitRatio'] == 0.75
 
 
+def test_cache_cost_does_not_subtract_anthropic_uncached_input_tokens():
+    cost = compaction.cache_cost({
+        'input_tokens': 100,
+        'cache_read_input_tokens': 900,
+    })
+    assert cost['inputTokens'] == 100
+    assert cost['cacheReadTokens'] == 900
+    assert cost['cacheHitRatio'] == 0.9
+    responses = compaction.cache_cost({
+        'input_tokens': 1000,
+        'input_tokens_details': {'cached_tokens': 750},
+    })
+    assert responses['inputTokens'] == 250
+    assert responses['cacheReadTokens'] == 750
+    assert responses['cacheHitRatio'] == 0.75
+
+
 def test_cache_cost_preserves_zero_tokens():
     cost = compaction.cache_cost({
         'inputTokens': 0, 'cacheReadTokens': 0, 'cacheCreationTokens': 10})
@@ -724,6 +742,32 @@ def test_events_omit_cache_cost_when_usage_is_absent():
     tracker = compaction.CompactionTracker()
     observed = tracker.observe('pi', {'type': 'compaction_start', 'reason': 'threshold'})
     assert all('cacheCost' not in record for record in observed)
+
+
+def test_aborted_or_failed_pi_compaction_is_not_counted_or_rebuilt():
+    for end in (
+        {'type': 'compaction_end', 'reason': 'threshold', 'aborted': True},
+        {'type': 'compaction_end', 'reason': 'threshold', 'aborted': False,
+         'errorMessage': 'summarization failed'},
+    ):
+        tracker = compaction.CompactionTracker()
+        tracker.observe('pi', {'type': 'compaction_start', 'reason': 'threshold',
+                               'tokensBefore': 8000,
+                               'usage': {'inputTokens': 200, 'cacheReadTokens': 600}})
+        tracker.observe('pi', end)
+        assert tracker.count == 0
+        assert tracker.rebuild_required is False
+        assert tracker.evidence == []
+        assert not [event for event in tracker.events
+                    if event.get('type') == 'session.rebuild'
+                    or event.get('counted') is True]
+
+
+def test_opencode_nested_properties_part_session_id():
+    raw = {'type': 'message.part.updated', 'properties': {
+        'part': {'sessionID': 'nested-part'}}}
+    assert native._opencode_session_id(raw, None) == 'nested-part'
+    assert native._opencode_session_id({'type': 'text'}, 'previous') == 'previous'
 
 
 def test_pi_stray_end_and_deepseek_distinct_compactions_are_counted_once():
@@ -882,12 +926,14 @@ def test_native_pi_compaction_trace_events_and_session_invalidation(
     assert any(event.get('type') == 'delta' for event in events)
     assert [event['type'] for event in first.compaction_events] == [
         'compaction', 'session.rebuild', 'compaction']
-    assert first.compaction_events[0]['counted'] is True
+    assert first.compaction_events[0]['counted'] is False
     assert first.compaction_events[0]['evidence']['kind'] == 'pi.start'
-    assert first.compaction_events[0]['sessionRebuild'] is True
+    assert first.compaction_events[0]['sessionRebuild'] is False
     assert first.compaction_events[1]['type'] == 'session.rebuild'
     assert first.compaction_events[2]['evidence']['kind'] == 'pi.end'
-    assert first.compaction_events[2]['counted'] is False
+    assert first.compaction_events[2]['counted'] is True
+    assert first.compaction_events[2]['sessionRebuild'] is True
+    assert first.compaction_events[2]['evidence']['tokensBefore'] == 8000
     assert not first.native_session_path().joinpath('session.json').exists()
     trace = next(directory.glob(
         f'agent-runs/{first.turn_id}.pi.jsonl')).read_text().splitlines()
@@ -1130,6 +1176,74 @@ def test_api_summary_write_failure_keeps_conversation_and_records_event(
             if message['role'] == 'user'] == [
         'first request ' + 'a' * 600, 'second request ' + 'b' * 600,
         'third request ' + 'c' * 600]
+
+
+def test_api_summary_failure_rolls_back_compressed_summary_stats(
+        compression_assistant, monkeypatch, tmp_path):
+    client, path, contexts, runs = compression_assistant
+    monkeypatch.setenv('OPENDIRECTOR_COMPACTION_BUFFER_TOKENS', '120')
+    monkeypatch.setenv('OPENDIRECTOR_COMPACTION_KEEP_TOKENS', '100')
+    monkeypatch.setenv('OPENDIRECTOR_COMPACTION_EFFECTIVE_WINDOW_TOKENS', '2000')
+
+    def fail_summary(*args, **kwargs):
+        raise OSError('disk full during compressed summary write')
+
+    monkeypatch.setattr(agent.Conversations, 'append_summary', fail_summary)
+    real_select = agent.select_context
+    expected = {}
+
+    def select_with_compressed_summary(*args, **kwargs):
+        selection = real_select(*args, **kwargs)
+        if selection.summary is None:
+            return selection
+        expected['tombstones'] = int(selection.stats.get('tombstones') or 0)
+        sections = dict(selection.summary['sections'])
+        critical = sections.get('Critical Context') or ''
+        sections['Critical Context'] = (
+            f'{critical}\ntombstone asset-1: asset_missing' if critical
+            else 'tombstone asset-1: asset_missing')
+        bad = {**selection.summary, 'sections': sections}
+        messages = []
+        for item in selection.messages:
+            if (item.get('role') == 'system'
+                    and str(item.get('content') or '').startswith('Rolling summary checkpoint:')):
+                messages.append({**item, 'content': (
+                    str(item.get('content') or '')
+                    + '\ntombstone asset-1: asset_missing')})
+            else:
+                messages.append(item)
+        selection.stats['strategy'] = 'compressed_summary'
+        selection.stats['degradation'] = ['compressed_summary']
+        selection.stats['tombstones'] = expected['tombstones'] + 1
+        return replace(
+            selection, summary=bad, messages=messages,
+            summary_ref={'id': bad['id'], 'throughTurnId': bad['throughTurnId'],
+                         'turnCount': bad['turnCount']},
+            summary_changed=True)
+
+    monkeypatch.setattr(agent, 'select_context', select_with_compressed_summary)
+    cid = client.get(path).json()['conversationId']
+    send_turn(client, path, cid, 'first request ' + 'a' * 600)
+    send_turn(client, path, cid, 'second request ' + 'b' * 600)
+    turn_id = str(uuid4())
+    response = send_turn(client, path, cid, 'third request ' + 'c' * 600, turn_id=turn_id)
+    events = [json.loads(line[6:]) for line in response.text.splitlines()
+              if line.startswith('data: ')]
+    reply = events[-1]['conversation']['messages'][-1]
+    assert reply['status'] == 'complete'
+    assert 'summaryRef' not in reply
+    timing = json.loads(next(tmp_path.glob(f'**/agent-runs/timing/{turn_id}.json')).read_text())
+    budget = timing['summary']['contextBudget']
+    assert budget['summaryRef'] is None
+    assert budget['strategy'] in {'shrunk_recent', 'current_only'}
+    assert 'compressed_summary' not in budget['degradation']
+    assert 'dropped_summary' in budget['degradation']
+    assert budget['tombstones'] == expected['tombstones']
+    assert budget['compaction']['triggered'] is False
+    assert not any('tombstone asset-1' in str(item.get('content') or '')
+                   for item in contexts[-1])
+    assert any('omitted after summary failure' in str(item.get('content') or '')
+               for item in contexts[-1])
 
 
 def test_api_rejected_summary_rolls_back_selection_and_keeps_native_session(

@@ -290,6 +290,18 @@ def reported_model(runtime: str, raw: dict) -> str | None:
     return model if isinstance(model, str) and model else None
 
 
+def _opencode_session_id(raw: dict, previous: str | None = None) -> str | None:
+    properties = raw.get('properties') if isinstance(raw.get('properties'), dict) else {}
+    part = raw.get('part') if isinstance(raw.get('part'), dict) else {}
+    properties_part = (properties.get('part')
+                       if isinstance(properties.get('part'), dict) else {})
+    return (raw.get('sessionID')
+            or properties.get('sessionID')
+            or part.get('sessionID')
+            or properties_part.get('sessionID')
+            or previous)
+
+
 def event_like(runtime: str, raw: dict) -> bool:
     kind = raw.get('event') if runtime == 'antigravity' else raw.get('type')
     if not isinstance(kind, str):
@@ -637,12 +649,7 @@ class NativeRuntime:
                                 if runtime == 'codex' and raw['type'] == 'thread.started':
                                     reported_session = raw.get('thread_id')
                                 elif runtime == 'opencode':
-                                    properties = raw.get('properties') if isinstance(raw.get('properties'), dict) else {}
-                                    part = raw.get('part') if isinstance(raw.get('part'), dict) else {}
-                                    reported_session = (raw.get('sessionID')
-                                                        or properties.get('sessionID')
-                                                        or part.get('sessionID')
-                                                        or reported_session)
+                                    reported_session = _opencode_session_id(raw, reported_session)
                                 elif runtime in CLAUDE_PROTOCOL:
                                     reported_session = raw.get('session_id') or reported_session
                                 elif runtime == 'pi' and raw['type'] == 'session':

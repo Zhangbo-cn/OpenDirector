@@ -403,12 +403,20 @@ def cache_cost(usage: object) -> dict | None:
         input_tokens = explicit_input
     else:
         total_input = _first_token(
-            usage.get('promptTokens'), usage.get('prompt_tokens'),
-            usage.get('input_tokens'))
-        if total_input is not None and read_tokens is not None:
-            input_tokens = max(0, total_input - read_tokens)
+            usage.get('promptTokens'), usage.get('prompt_tokens'))
+        if total_input is not None:
+            if read_tokens is not None:
+                input_tokens = max(0, total_input - read_tokens)
+            else:
+                input_tokens = total_input
         else:
-            input_tokens = total_input
+            input_tokens = _first_token(usage.get('input_tokens'))
+            anthropic_style = (
+                'cache_read_input_tokens' in usage
+                or 'cache_creation_input_tokens' in usage)
+            if (input_tokens is not None and read_tokens is not None
+                    and not anthropic_style):
+                input_tokens = max(0, input_tokens - read_tokens)
     creation_tokens = _first_token(
         usage.get('cacheCreationTokens'), usage.get('dedupCacheCreationTokens'),
         usage.get('cacheWritePromptTokens'), usage.get('cache_creation_input_tokens'))
@@ -666,6 +674,7 @@ class CompactionTracker:
         self._pi_open = 0
         self._pi_pairs = 0
         self._pi_entries = 0
+        self._pi_pending: dict | None = None
         self.rebuild_required = False
 
     @property
@@ -683,12 +692,22 @@ class CompactionTracker:
             if self._pi_open == 0:
                 self._pi_open = 1
                 self._pi_pairs += 1
-                return True
+                self._pi_pending = {
+                    key: value for key, value in entry.items()
+                    if key not in {'kind', 'phase', 'active'}
+                }
             return False
         if kind == 'pi.compaction_end':
-            if self._pi_open > 0:
-                self._pi_open -= 1
-            return False
+            if self._pi_open == 0:
+                return False
+            self._pi_open -= 1
+            pending, self._pi_pending = self._pi_pending or {}, None
+            for key, value in pending.items():
+                if key not in entry or entry.get(key) is None:
+                    entry[key] = value
+            if entry.get('aborted') is True or entry.get('errorMessage'):
+                return False
+            return True
         if kind == 'pi.compaction':
             if self._pi_pairs > 0 or self._pi_entries > 0:
                 return False
@@ -759,16 +778,19 @@ class CompactionTracker:
                 session_rebuild=self.rebuild_required,
                 cache_cost_value=cost, counted=counted,
             )
-            self.events.append(record)
-            records.append(record)
             if counted:
                 rebuilt = session_rebuild_event(
                     source='harness', harness=normalized_runtime,
                     reason=entry.get('reason'), evidence=entry,
                     cache_cost_value=cost,
                 )
-                self.events.append(rebuilt)
-                records.append(rebuilt)
+                ordered = ([rebuilt, record] if kind == 'pi.compaction_end'
+                           else [record, rebuilt])
+                self.events.extend(ordered)
+                records.extend(ordered)
+            else:
+                self.events.append(record)
+                records.append(record)
         return records
 
 

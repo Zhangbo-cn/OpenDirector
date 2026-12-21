@@ -1864,7 +1864,7 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                     selection, summary=None, summary_ref=None, summary_changed=False,
                     rebuild=False, compaction_events=tuple(snapshot_events))
                 selection.stats['summaryRef'] = None
-                if selection.stats.get('strategy') == 'summary':
+                if selection.stats.get('strategy') in {'summary', 'compressed_summary'}:
                     selection.stats['strategy'] = (
                         'shrunk_recent' if int(selection.stats.get('recentTurns') or 0)
                         else 'current_only')
@@ -1875,9 +1875,13 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                     nested_compaction['events'] = [dict(event) for event in snapshot_events]
                 omitted = int(selection.stats.get('summaryTurns') or 0)
                 summary_bytes = 0
+                old_summary_tombstones = 0
                 for index, item in enumerate(context):
                     if (item.get('role') == 'system'
                             and str(item.get('content') or '').startswith('Rolling summary checkpoint:')):
+                        old_summary_tombstones = sum(
+                            1 for line in str(item.get('content') or '').splitlines()
+                            if line.startswith('tombstone '))
                         if omitted > 0:
                             label = 'turn' if omitted == 1 else 'turns'
                             item['content'] = (
@@ -1890,6 +1894,14 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                 selection.stats['bytes'] = estimate.bytes
                 selection.stats['tokensEstimate'] = estimate.tokens
                 selection.stats['summaryTurns'] = 0
+                selection.stats['tombstones'] = max(
+                    0, int(selection.stats.get('tombstones') or 0) - old_summary_tombstones)
+                degradation = selection.stats.get('degradation')
+                if isinstance(degradation, list):
+                    degradation[:] = [
+                        entry for entry in degradation if entry != 'compressed_summary']
+                    if 'dropped_summary' not in degradation:
+                        degradation.append('dropped_summary')
                 layers = selection.stats.get('layers')
                 if isinstance(layers, dict):
                     summary_layer = layers.get('summary')
