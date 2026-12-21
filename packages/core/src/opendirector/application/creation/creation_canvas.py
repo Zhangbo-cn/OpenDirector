@@ -1341,7 +1341,8 @@ class CreationCanvas:
             return history.asset_list(query.projectId, text=query.text, offset=query.offset, limit=query.limit)
         if query.type == 'asset.usage':
             assets = [a for a in snapshot.assets if query.objectId is None or a.id == query.objectId]
-            return [history.usage(snapshot, a.id) for a in assets[query.offset:query.offset+query.limit]]
+            page = assets[query.offset:query.offset+query.limit]
+            return history.usage_many(snapshot, [a.id for a in page])
         def find(state):
             for (kind, object_id), value in object_index(state).items():
                 if (object_id == query.objectId

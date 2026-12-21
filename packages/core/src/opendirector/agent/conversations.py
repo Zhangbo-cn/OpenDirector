@@ -229,12 +229,22 @@ def conversation_asset_references(directory):
                 try:
                     blocks.append(json.loads(line))
                 except json.JSONDecodeError:
-                    break
+                    continue
             messages, _ = _fold_blocks(blocks)
         except Exception:
             continue
+        gone = superseded_turn_ids(messages)
+        reply_ids = set()
+        for turn_id in gone:
+            try:
+                reply_ids.add(str(uuid5(UUID(turn_id), 'assistant')))
+            except (TypeError, ValueError):
+                continue
         for message in messages:
             if not isinstance(message, dict):
+                continue
+            message_id = str(message.get('id'))
+            if message_id in gone or message_id in reply_ids:
                 continue
             for asset_id in _message_asset_ids(message):
                 result.setdefault(asset_id, set()).add(str(conversation_id))

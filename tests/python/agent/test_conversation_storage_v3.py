@@ -1311,3 +1311,39 @@ def test_memory_extraction_waits_for_active_conversation_publication(project_env
     assert not reopened.journal_file.exists()
     assert [message['id'] for message in reopened.get(cid)['messages'] if message['role'] == 'user'] == [
         turn_id, second_turn]
+
+
+def test_conversation_asset_references_skip_superseded_turns_and_partial_lines(tmp_path):
+    from opendirector.agent.conversations import conversation_asset_references
+    streams = tmp_path / 'agent-runs' / 'conversations' / 'streams'
+    streams.mkdir(parents=True)
+    cid = str(uuid4())
+    old_turn, new_turn = str(uuid4()), str(uuid4())
+    old_asset, new_asset, queued_asset = str(uuid4()), str(uuid4()), str(uuid4())
+    old_reply = str(uuid5(UUID(old_turn), 'assistant'))
+    blocks = [
+        {'v': 1, 'type': 'append', 'messages': [
+            {'id': old_turn, 'role': 'user', 'text': 'old', 'status': 'complete',
+             'assets': [{'id': old_asset}]},
+            {'id': old_reply, 'role': 'assistant', 'text': 'reply', 'status': 'complete',
+             'publishedAssets': {'assets': [{'id': old_asset}]}},
+        ]},
+        {'v': 1, 'type': 'append', 'messages': [
+            {'id': new_turn, 'role': 'user', 'text': 'new', 'status': 'complete',
+             'revisionOf': old_turn, 'assets': [{'id': new_asset}]},
+            {'id': str(uuid4()), 'role': 'user', 'text': 'queued', 'status': 'queued',
+             'assets': [{'id': queued_asset}]},
+        ]},
+    ]
+    lines = [json.dumps(block) for block in blocks]
+    lines.append('{"v": 1, "type": "append", "messages": [')
+    lines.append(json.dumps({'v': 1, 'type': 'append', 'messages': [
+        {'id': str(uuid4()), 'role': 'user', 'text': 'after', 'status': 'complete',
+         'assets': [{'id': str(uuid4())}]},
+    ]}))
+    (streams / f'{cid}.jsonl').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    refs = conversation_asset_references(tmp_path)
+    assert new_asset in refs and cid in refs[new_asset]
+    assert old_asset not in refs
+    assert queued_asset not in refs
+    assert len(refs) == 2

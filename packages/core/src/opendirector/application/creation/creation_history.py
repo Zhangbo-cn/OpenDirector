@@ -367,6 +367,11 @@ class CreationHistory:
         asset_id = UUID(str(asset_id))
         return self._usage_many(snapshot, [asset_id], include_history=include_history)[asset_id]
 
+    def usage_many(self, snapshot, asset_ids, *, include_history=True):
+        ids = [UUID(str(asset_id)) for asset_id in asset_ids]
+        statuses = self._usage_many(snapshot, ids, include_history=include_history)
+        return [statuses[asset_id] for asset_id in ids]
+
     def _usage_many(self, snapshot, asset_ids, *, include_history=True, records=None):
         """Build dependencies once per query; never cache mutable usage across requests."""
         statuses = {key: dict(assetId=str(key), used=False, reasons=[], hiddenItemIds=[]) for key in asset_ids}
@@ -449,7 +454,8 @@ class CreationHistory:
         try:
             from opendirector.agent.conversations import conversation_asset_references
             project_path = self.projects._published_manifest(snapshot.project.id)[0]
-            conversation_refs = conversation_asset_references(project_path)
+            with self.projects._conv_lock(snapshot.project.id):
+                conversation_refs = conversation_asset_references(project_path)
         except Exception:
             conversation_refs = {}
         for key, status in statuses.items():

@@ -8,6 +8,7 @@ from opendirector.agent.budget import ContextBudgetError
 from opendirector.agent.context_selector import (
     LAYER_ORDER,
     SUMMARY_SECTIONS,
+    _summary_text,
     _unique_append,
     select_context,
 )
@@ -575,3 +576,129 @@ def test_continuation_segment_block_keeps_original_request_and_preferences_on_cu
     assert 'User model preferences for this turn:' in current
     assert sum('User model preferences' in item['content'] for item in selection.messages) == 1
     assert selection.stats['recentTurns'] == 1
+
+
+def test_prior_summary_revalidates_frozen_references_into_tombstones(tmp_path):
+    asset = Asset(name='summarized.png')
+    history = [
+        message('user', 'use summarized asset', message_id='turn-0', assets=[attachment(asset)]),
+        message('assistant', 'done 0', message_id='reply-0'),
+        message('user', 'turn 1', message_id='turn-1'),
+        message('assistant', 'done 1', message_id='reply-1'),
+        message('user', 'turn 2', message_id='turn-2'),
+        message('assistant', 'done 2', message_id='reply-2'),
+        message('user', 'turn 3', message_id='turn-3'),
+        message('assistant', 'done 3', message_id='reply-3'),
+        message('user', 'turn 4', message_id='turn-4'),
+        message('assistant', 'done 4', message_id='reply-4'),
+        message('user', 'current', message_id='current'),
+    ]
+    first = select_context(
+        history, snapshot=empty_snapshot(), assets={str(asset.id): asset},
+        directory=tmp_path, preferences=None, runtime='deepseek', budget=100_000)
+    assert first.summary is not None
+    assert first.summary_ref['throughTurnId'] == 'turn-0'
+    assert first.stats['tombstones'] == 0
+    assert 'tombstone' not in first.messages[0]['content']
+
+    extended = history[:-1] + [
+        message('assistant', 'reply to current'),
+        message('user', 'after delete', message_id='after-delete'),
+    ]
+    second = select_context(
+        extended, snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+        preferences=None, runtime='deepseek', budget=100_000,
+        prior_summaries=[first.summary])
+    summary_text = second.messages[0]['content']
+    assert 'tombstone' in summary_text
+    assert 'asset_missing' in summary_text
+    assert asset.name in summary_text
+    assert second.stats['tombstones'] >= 1
+    assert second.summary_changed is True
+
+
+def test_segment_task_inputs_report_reference_layer_and_tombstones(tmp_path):
+    asset = Asset(name='missing.png')
+    task = {
+        'taskId': 'task-1',
+        'latestTurnId': 'task-1',
+        'mode': 'ask',
+        'planRevision': 1,
+        'plan': {'summary': 'Draft', 'steps': []},
+        'acceptedReceipts': [],
+    }
+    decision = {
+        'requestId': 'req-1',
+        'continuationId': 'continuation-1',
+        'questions': [],
+        'answers': [],
+    }
+    reference = {
+        'id': 'reference-1',
+        'role': 'user',
+        'text': 'use it',
+        'turnReferences': [{'id': str(uuid4()), 'name': asset.name, 'asset': frozen(asset)}],
+    }
+    selection = select_context(
+        [
+            message('user', 'Original plan request', message_id='task-1'),
+            message('assistant', 'Waiting for your answer', message_id='reply-1'),
+        ],
+        snapshot=empty_snapshot(), assets={}, directory=tmp_path,
+        preferences=None, runtime='deepseek', budget=100_000,
+        current_segment={'kind': 'continuation', 'task': task, 'decision': decision},
+        reference_message=reference,
+    )
+    current = selection.messages[-1]['content']
+    assert 'Current task inputs:' in current
+    assert 'asset_missing' in current
+    assert selection.stats['tombstones'] == 1
+    assert selection.stats['layers']['references']['bytes'] > 0
+    assert selection.stats['layers']['current']['bytes'] < len(current.encode('utf-8'))
+
+
+def test_dropped_summary_with_state_keeps_omitted_notice_and_never_reports_summary(tmp_path):
+    spec = SimpleNamespace(
+        id=uuid4(), kind='video', purpose='generation',
+        modelConfigId=uuid4(), prompt='make a clip', currentResultId=None)
+    snapshot = SimpleNamespace(jobs=[], generationSpecs=[spec], eventCursor=42)
+    prior = {
+        'id': 'prior',
+        'version': 1,
+        'throughTurnId': 'old-0',
+        'turnCount': 1,
+        'sections': {'Goal': ['G' * 10_000]},
+    }
+    history = [
+        message('user', 'old request', message_id='old-0'),
+        message('assistant', 'old reply'),
+        message('user', 'current', message_id='current'),
+    ]
+    degraded = None
+    for budget in range(1500, 100, -25):
+        try:
+            candidate = select_context(
+                history, snapshot=snapshot, assets={}, directory=tmp_path,
+                preferences=None, runtime='deepseek', budget=budget,
+                prior_summaries=[prior])
+        except ContextBudgetError:
+            continue
+        if 'dropped_summary' in candidate.stats['degradation']:
+            degraded = candidate
+            break
+    assert degraded is not None
+    assert degraded.summary is None
+    assert degraded.stats['strategy'] != 'summary'
+    assert degraded.stats['degradation'][-1] == 'dropped_summary' or 'dropped_summary' in degraded.stats['degradation']
+    assert degraded.messages[-1]['role'] == 'user'
+    if len(degraded.messages) > 1:
+        assert degraded.messages[0]['role'] == 'system'
+        assert degraded.messages[0]['content'].startswith('Unfinished work state: ')
+    assert 'Earlier 1 turn omitted' in degraded.messages[-1]['content']
+
+
+def test_summary_text_limit_is_measured_in_utf8_bytes():
+    text = _summary_text({'sections': {'Goal': ['汉' * 400]}}, limit=600)
+    assert len(text.encode('utf-8')) <= 600
+    assert text.endswith('…')
+    assert '汉' * 170 in text
