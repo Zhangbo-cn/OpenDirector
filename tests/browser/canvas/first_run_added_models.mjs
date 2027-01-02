@@ -19,8 +19,9 @@ assert.ok(create.ok, await create.text());
 
 const browser = await launchBrowser();
 const configuredIds = [];
+let page;
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.addInitScript(() => {
     if (localStorage.getItem("opendirector.locale.v1") === null)
       localStorage.setItem("opendirector.locale.v1", "en-US");
@@ -199,6 +200,7 @@ try {
   assert.deepEqual(errors, []);
   console.log("First-run multi-model current selection and edit path passed");
 } finally {
+  if (page && !page.isClosed()) await page.unrouteAll({ behavior: "wait" });
   await browser.close();
   for (const id of configuredIds) await fetch(base + "/api/model-configs/" + id, { method: "DELETE", headers });
 }
